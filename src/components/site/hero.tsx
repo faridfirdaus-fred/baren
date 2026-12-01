@@ -54,12 +54,6 @@ export async function Hero() {
       </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2f180a]/90 via-[#2f180a]/65 to-[#2f180a]/95" />
       <div className="container-baren flex flex-col items-center py-14 text-center lg:py-20">
-        {/* Eyebrow Badge Pill */}
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f59e0b]/40 bg-[#1f1007]/80 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#f59e0b] shadow-md backdrop-blur-md">
-          <span className="text-[#c83820]">●</span> PARTY GAME LOKAL 2 VS 2 •
-          SEGERA DI STEAM
-        </div>
-
         {/* 3D BAREN Wordmark */}
         <Image
           src="/brand/baren-wordmark.png"

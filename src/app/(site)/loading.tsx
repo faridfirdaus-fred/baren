@@ -13,10 +13,6 @@ export default function SiteLoading() {
         <div className="container-baren flex flex-col items-center py-14 text-center lg:py-20">
           <Skeleton
             variant="admin"
-            className="mb-6 h-8 w-72 rounded-full bg-white/10"
-          />
-          <Skeleton
-            variant="admin"
             className="h-20 w-[clamp(180px,26vw,340px)] rounded-2xl bg-white/10"
           />
           <Skeleton
