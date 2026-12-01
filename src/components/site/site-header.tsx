@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { cta, nav, site } from "@/content/baren";
 import { BrandLogo } from "./brand-logo";
@@ -14,18 +15,24 @@ export type SiteHeaderProps = {
   accountSlot?: ReactNode;
 };
 
+/**
+ * E5-1/E5-3/E5-4/E12-6 — Header publik Nusantara.
+ * Fixed h-20, transparan di atas hero beranda → solid saat scroll (>24px),
+ * menu mobile terbuka, atau saat berada di sub-halaman (/berita, /faq, dll.).
+ */
 export function SiteHeader({
   brandName = site.name,
   logoSrc = "/brand/baren-mark.svg",
   accountSlot,
 }: SiteHeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -50,37 +57,40 @@ export function SiteHeader({
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const isSolid = scrolled || menuOpen || pathname !== "/";
+
+  const linkCls =
+    "flex items-center gap-1 px-3 py-1.5 rounded-full text-xs lg:text-[13px] font-bold uppercase tracking-[0.08em] text-[#faf6ee] transition-all hover:text-[#f59e0b] hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b]";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-16 transition-all duration-200 sm:h-18 ${
-        scrolled || menuOpen
-          ? "border-b border-zinc-200/80 bg-white/95 shadow-xs backdrop-blur-md"
-          : "border-b border-zinc-100 bg-white/85 backdrop-blur-md"
+      className={`fixed inset-x-0 top-0 z-50 h-20 transition-all duration-300 ${
+        isSolid
+          ? "border-b border-[#422310] bg-[#2f180a]/95 shadow-lg backdrop-blur-md"
+          : "bg-transparent"
       }`}
     >
       <div className="container-baren flex h-full items-center justify-between gap-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <Link
           href="/#top"
-          className="flex min-w-0 items-center gap-2.5 justify-self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-          aria-label={`${brandName} — kembali ke beranda`}
+          className="flex min-w-0 items-center gap-3 justify-self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+          aria-label={`${brandName} — kembali ke atas`}
         >
-          <BrandLogo src={logoSrc} size={30} className="shrink-0 rounded-lg" />
-          <span className="truncate text-lg font-extrabold tracking-tight text-zinc-950">
+          <BrandLogo src={logoSrc} size={32} className="shrink-0" />
+          <span className="truncate font-display text-xl uppercase tracking-wide text-sand">
             {brandName}
           </span>
         </Link>
-
         <nav
           aria-label="Navigasi utama"
-          className="hidden justify-self-center lg:block"
+          className="hidden justify-self-center md:block"
         >
-          <ul className="flex items-center gap-0.5">
+          <ul className="flex items-center gap-0.5 lg:gap-1">
             {nav.map((n) => (
               <li key={n.label}>
-                <Link
+                <a
                   href={n.href}
-                  className="flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                  className={linkCls}
                   target={n.external ? "_blank" : undefined}
                   rel={n.external ? "noopener noreferrer" : undefined}
                 >
@@ -90,19 +100,18 @@ export function SiteHeader({
                   ) : n.hasMenu ? (
                     <IconChevronDown className="h-3 w-3" aria-hidden="true" />
                   ) : null}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-
-        <div className="flex items-center gap-2.5 justify-self-end">
+        <div className="flex items-center gap-3 justify-self-end">
           {accountSlot ?? (
             <Link
               href="/#wishlist"
-              className="hidden rounded-full bg-[#c83820] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#a72d18] md:inline-flex"
+              className="hidden rounded-none bg-ember-700 px-5 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-sand transition-colors hover:bg-ember-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember md:inline-flex"
             >
-              {cta.joinWishlist}
+              {cta.login}
             </Link>
           )}
           <button
@@ -112,17 +121,16 @@ export function SiteHeader({
             aria-expanded={menuOpen}
             aria-controls="menu-seluler"
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-700 transition-colors hover:bg-zinc-100 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-none text-sand transition-colors hover:bg-ink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember md:hidden"
           >
             {menuOpen ? (
-              <IconClose className="h-5 w-5" aria-hidden="true" />
+              <IconClose className="h-6 w-6" aria-hidden="true" />
             ) : (
-              <IconMenu className="h-5 w-5" aria-hidden="true" />
+              <IconMenu className="h-6 w-6" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
-
       {menuOpen && (
         <div
           ref={menuRef}
@@ -131,34 +139,31 @@ export function SiteHeader({
           aria-modal="true"
           aria-label="Menu navigasi"
           tabIndex={-1}
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-zinc-200 bg-white focus:outline-none lg:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-ink-700 bg-ink focus:outline-none md:hidden"
         >
-          <div className="container-baren py-5">
+          <div className="container-baren py-6">
             <ul className="flex flex-col gap-1">
               {nav.map((n) => (
                 <li key={n.label}>
-                  <Link
+                  <a
                     href={n.href}
                     onClick={closeMenu}
                     target={n.external ? "_blank" : undefined}
                     rel={n.external ? "noopener noreferrer" : undefined}
-                    className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950"
+                    className="block py-3 text-sm font-semibold uppercase tracking-[0.08em] text-sand transition-colors hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                   >
                     {n.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
-            <div
-              className="mt-4 border-t border-zinc-100 pt-4"
-              onClick={closeMenu}
-            >
+            <div className="mt-4" onClick={closeMenu}>
               {accountSlot ?? (
                 <Link
                   href="/#wishlist"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-[#c83820] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#a72d18]"
+                  className="inline-flex w-full items-center justify-center rounded-none bg-ember-700 px-5 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-sand transition-colors hover:bg-ember-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                 >
-                  {cta.joinWishlist}
+                  {cta.login}
                 </Link>
               )}
             </div>

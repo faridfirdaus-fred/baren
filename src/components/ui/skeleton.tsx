@@ -5,20 +5,27 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "light" | "admin";
 }
 
+const variantBg: Record<NonNullable<SkeletonProps["variant"]>, string> = {
+  default: "bg-zinc-200/70",
+  light: "bg-[#2f180a]/10",
+  admin: "bg-zinc-200/70",
+};
+
 /**
- * Komponen Skeleton untuk visual loading state (Putih Modern Minimalis).
+ * Komponen Skeleton untuk visual loading state.
+ * - admin: abu-abu terang di atas panel admin putih
+ * - default/light: nuansa hangat Nusantara di atas latar krem #faf6ee
  */
 export function Skeleton({
   className,
   variant = "default",
   ...props
 }: SkeletonProps) {
-  void variant;
   return (
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      className={cn("animate-pulse rounded-xl bg-zinc-200/70", className)}
+      className={cn("animate-pulse rounded-xl", variantBg[variant], className)}
       {...props}
     />
   );

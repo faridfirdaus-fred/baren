@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 
-describe("Admin Login Page & Form (Putih Modern Minimalis)", async () => {
+describe("Admin Login Page & Form (Split Nusantara)", async () => {
   const pageSource = await readFile("src/app/admin/login/page.tsx", "utf8");
   const formSource = await readFile(
     "src/components/admin/login-form.tsx",
@@ -33,10 +33,11 @@ describe("Admin Login Page & Form (Putih Modern Minimalis)", async () => {
     assert.match(formSource, /accessDenied/);
   });
 
-  it("menerapkan desain putih minimalis dengan logo proporsional", () => {
+  it("menampilkan banner utuh tanpa terpotong dan kartu form putih", () => {
     assert.match(pageSource, /Kembali ke Situs/);
     assert.match(pageSource, /baren-mark\.svg/);
-    assert.doesNotMatch(pageSource, /baren-village-keyart/);
+    assert.match(pageSource, /baren-village-keyart\.jpg/);
+    assert.match(pageSource, /object-contain/);
     assert.match(pageSource, /bg-white/);
   });
 });

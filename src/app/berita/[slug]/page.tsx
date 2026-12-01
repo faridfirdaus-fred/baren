@@ -67,28 +67,28 @@ export default async function NewsDetailPage({ params }: PageProps) {
   }));
 
   return (
-    <div className="bg-white pt-24 pb-20 sm:pt-28">
+    <div className="bg-[#faf6ee] pt-28 pb-20 text-[#2f180a] sm:pt-32">
       <article className="container-baren max-w-4xl">
-        <div className="mb-6 flex items-center gap-3 text-xs font-semibold text-zinc-500">
-          <Link href="/berita" className="hover:text-zinc-900">
+        <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#8c7b6d]">
+          <Link href="/berita" className="text-[#c83820] hover:text-[#a72d18]">
             &larr; Semua Berita
           </Link>
-          <span aria-hidden="true" className="text-zinc-300">
+          <span aria-hidden="true" className="text-[#2f180a]/25">
             /
           </span>
-          <Link href="/" className="hover:text-zinc-900">
+          <Link href="/" className="hover:text-[#2f180a]">
             Beranda
           </Link>
         </div>
 
-        <h1 className="text-3xl leading-tight font-extrabold tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.6rem]">
+        <h1 className="text-3xl leading-tight font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-[2.6rem]">
           {item.title}
         </h1>
 
         {item.publishedAt && (
           <time
             dateTime={item.publishedAt}
-            className="mt-3 block text-xs font-medium text-zinc-400"
+            className="mt-3 block text-xs font-bold uppercase tracking-wider text-[#8c7b6d]"
           >
             {new Intl.DateTimeFormat("id-ID", {
               dateStyle: "long",
@@ -97,13 +97,13 @@ export default async function NewsDetailPage({ params }: PageProps) {
         )}
 
         {item.excerpt && (
-          <p className="mt-4 text-base leading-relaxed font-medium text-zinc-600 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed font-medium text-[#542d14] sm:text-lg">
             {item.excerpt}
           </p>
         )}
 
         {coverSrc && (
-          <div className="relative my-8 aspect-video w-full overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100">
+          <div className="relative my-8 aspect-video w-full overflow-hidden rounded-3xl border-2 border-[#2f180a]/12 bg-[#2f180a] shadow-md">
             <Image
               src={coverSrc}
               alt={item.title}
@@ -117,22 +117,26 @@ export default async function NewsDetailPage({ params }: PageProps) {
         )}
 
         {story && (
-          <div className="mt-6 space-y-4 text-base leading-relaxed whitespace-pre-wrap text-zinc-700">
+          <div className="mt-6 space-y-4 text-base leading-relaxed whitespace-pre-wrap text-[#542d14]">
             {story}
           </div>
         )}
 
         {eventGalleryItems.length > 0 && (
-          <section className="mt-12 border-t border-zinc-200 pt-10">
+          <section className="mt-12 border-t border-[#2f180a]/12 pt-10">
             <div className="mb-6">
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-950">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#2f180a]">
                 Galeri Foto Event BAREN
               </h2>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p className="mt-1 text-sm text-[#542d14]">
                 Klik foto untuk memperbesar tampilan penuh.
               </p>
             </div>
-            <GalleryGrid items={eventGalleryItems} showCaptions={false} />
+            <GalleryGrid
+              items={eventGalleryItems}
+              showCaptions={false}
+              variant="light"
+            />
           </section>
         )}
       </article>

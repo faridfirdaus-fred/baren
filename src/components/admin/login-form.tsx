@@ -5,15 +5,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Eye, EyeOff, Loader2, ShieldAlert } from "lucide-react";
-import {
-  adminErrorClass,
-  adminInputClass,
-  adminInputWithActionClass,
-  adminLabelClass,
-} from "./form-styles";
 
 import { adminLoginSchema, type AdminLoginInput } from "@/lib/auth-validation";
 import { loginAdminAction } from "@/app/admin/login/actions";
+
+const loginFieldBase =
+  "w-full min-h-11 rounded-xl border border-[#2f180a]/15 bg-[#faf6ee]/45 py-2.5 text-sm text-[#2f180a] transition-all [color-scheme:light] placeholder:text-[#8c7b6d] hover:border-[#2f180a]/30 focus:border-[#c83820] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c83820]/15 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function AdminLoginForm({
   accessDenied = false,
@@ -54,14 +51,14 @@ export function AdminLoginForm({
       {accessDenied && !dismissAccessDenied && !serverError ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
+          className="flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-[#2f180a]"
         >
           <ShieldAlert
             className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
             aria-hidden="true"
           />
           <div>
-            <p className="font-semibold text-amber-900">Akses Ditolak</p>
+            <p className="font-bold text-amber-900">Akses Ditolak</p>
             <p className="mt-0.5 text-amber-800">
               Akun Anda tidak memiliki izin administrator. Silakan masuk
               menggunakan akun admin.
@@ -73,10 +70,10 @@ export function AdminLoginForm({
       {serverError ? (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700"
+          className="flex items-center gap-2 rounded-xl border border-[#c83820]/30 bg-[#c83820]/10 p-3 text-xs font-semibold text-[#a72d18]"
         >
           <AlertCircle
-            className="h-4 w-4 shrink-0 text-red-600"
+            className="h-4 w-4 shrink-0 text-[#c83820]"
             aria-hidden="true"
           />
           <span>{serverError}</span>
@@ -84,7 +81,10 @@ export function AdminLoginForm({
       ) : null}
 
       <div>
-        <label htmlFor="email" className={adminLabelClass}>
+        <label
+          htmlFor="email"
+          className="mb-1.5 block text-xs font-bold text-[#2f180a]"
+        >
           Email
         </label>
         <input
@@ -94,17 +94,20 @@ export function AdminLoginForm({
           placeholder="admin@baren.game"
           {...register("email")}
           aria-invalid={Boolean(errors.email)}
-          className={adminInputClass}
+          className={`${loginFieldBase} px-3.5`}
         />
         {errors.email ? (
-          <p role="alert" className={adminErrorClass}>
+          <p role="alert" className="mt-1.5 text-xs font-medium text-[#c83820]">
             {errors.email.message}
           </p>
         ) : null}
       </div>
 
       <div>
-        <label htmlFor="password" className={adminLabelClass}>
+        <label
+          htmlFor="password"
+          className="mb-1.5 block text-xs font-bold text-[#2f180a]"
+        >
           Kata sandi
         </label>
         <div className="relative flex items-center">
@@ -115,7 +118,7 @@ export function AdminLoginForm({
             placeholder="Masukkan kata sandi"
             {...register("password")}
             aria-invalid={Boolean(errors.password)}
-            className={adminInputWithActionClass}
+            className={`${loginFieldBase} pr-11 pl-3.5`}
           />
           <button
             type="button"
@@ -124,7 +127,7 @@ export function AdminLoginForm({
               showPassword ? "Sembunyikan sandi" : "Perlihatkan sandi"
             }
             aria-pressed={showPassword}
-            className="absolute right-2 flex h-7 w-7 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+            className="absolute right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#8c7b6d] transition-colors hover:bg-[#faf6ee] hover:text-[#2f180a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c83820]"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +137,7 @@ export function AdminLoginForm({
           </button>
         </div>
         {errors.password ? (
-          <p role="alert" className={adminErrorClass}>
+          <p role="alert" className="mt-1.5 text-xs font-medium text-[#c83820]">
             {errors.password.message}
           </p>
         ) : null}
@@ -144,7 +147,7 @@ export function AdminLoginForm({
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-zinc-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+        className="mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#c83820] px-6 py-3 text-sm font-black uppercase tracking-[0.08em] text-white shadow-md transition-all duration-150 hover:bg-[#a72d18] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c83820] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? (
           <>

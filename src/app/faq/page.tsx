@@ -22,19 +22,22 @@ export default async function FaqPage() {
   const faqCopy = resolveFaqCopy(settings);
 
   return (
-    <div className="bg-white pt-24 pb-20 sm:pt-28">
+    <div className="bg-[#faf6ee] pt-28 pb-20 text-[#2f180a] sm:pt-32">
       <div className="container-baren max-w-4xl">
-        <div className="mb-10 border-b border-zinc-200 pb-6">
+        <div className="mb-10 border-b border-[#2f180a]/12 pb-6">
           <Link
             href="/#faq"
-            className="inline-block text-xs font-semibold text-zinc-500 transition-colors hover:text-zinc-900"
+            className="inline-block text-xs font-bold uppercase tracking-wider text-[#c83820] transition-colors hover:text-[#a72d18]"
           >
             &larr; Kembali ke Beranda
           </Link>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl">
+          <div className="mt-3">
+            <span className="pill-eyebrow">FAQ</span>
+          </div>
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl">
             {faqCopy.title || "Pertanyaan yang Sering Muncul"}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#542d14] sm:text-base">
             Informasi seputar aturan bermain 2 vs 2, dukungan perangkat di
             Steam, dan pendaftaran wishlist game BAREN.
           </p>

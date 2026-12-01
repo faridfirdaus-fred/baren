@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Play } from "lucide-react";
 import { ScrollRevealWrapper } from "@/components/site/scroll-reveal-wrapper";
 import type {
   HowToPlayContent,
@@ -52,29 +53,34 @@ const DEFAULT_STEPS: HowToPlayStep[] = [
 
 export function HowToPlay({ content, title }: Props) {
   const resolvedTitle = title?.trim() || "Mudah dipelajari dalam semenit";
+
   const stepsToDisplay =
     content.steps.length > 0 ? content.steps : DEFAULT_STEPS;
 
   return (
     <ScrollRevealWrapper>
-      <section id="cara-main" className="w-full bg-white py-16 sm:py-24">
+      <section
+        id="cara-main"
+        className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+      >
         <div className="container-baren">
-          <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-14">
-            <h2 className="text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-4xl">
+          <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
+            <span className="pill-eyebrow">CARA MAIN</span>
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
               {resolvedTitle}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Showcase Video / Visual Mekanisme */}
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 p-2 shadow-lg shadow-zinc-900/5">
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-zinc-900">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Kolom Kiri: Video Demo Gameplay */}
+            <div className="relative lg:col-span-6">
+              <div className="group relative overflow-hidden rounded-3xl border-4 border-[#542d14] bg-[#422310] p-3 shadow-2xl">
+                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#2f180a]">
                   {content.videoUrl ? (
                     <video
                       className="h-full w-full object-cover"
                       controls
-                      poster="/art/feature-2.jpg"
+                      poster="/media/baren-village-keyart.jpg"
                     >
                       <source
                         src={
@@ -83,43 +89,51 @@ export function HowToPlay({ content, title }: Props) {
                         }
                         type="video/mp4"
                       />
-                      Peramban Anda tidak mendukung pemutaran video.
+                      Browser Anda tidak mendukung video demo.
                     </video>
                   ) : (
-                    <Image
-                      src="/art/feature-2.jpg"
-                      alt="Mekanisme Tag dan Zona Tahanan BAREN"
-                      fill
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover"
-                      unoptimized
-                    />
+                    <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2f180a] to-[#1f1007] p-6 text-center">
+                      <Image
+                        src="/media/baren-village-keyart.jpg"
+                        alt="Demo Gameplay BAREN"
+                        fill
+                        className="object-cover opacity-60"
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-[#2f180a]/40 backdrop-blur-[1px]" />
+                      <div className="relative z-10 flex flex-col items-center">
+                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#c83820] text-white shadow-lg transition-transform hover:scale-110">
+                          <Play className="ml-1 h-8 w-8 fill-white" />
+                        </div>
+                        <span className="rounded-full border border-white/20 bg-[#2f180a]/80 px-4 py-1 text-xs font-black uppercase tracking-wider text-white">
+                          VIDEO DEMO GAMEPLAY
+                        </span>
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Daftar Langkah */}
-            <div className="flex flex-col gap-3.5 lg:col-span-6">
+            {/* Kolom Kanan: 4 Langkah Bernomor */}
+            <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-6">
               {stepsToDisplay.map((step, idx) => (
                 <div
                   key={step.id || idx}
-                  className="flex items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 sm:p-5"
+                  className="flex items-start gap-4 rounded-2xl border-2 border-[#2f180a]/12 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-sm font-bold text-white">
-                    {String(step.step || idx + 1).padStart(2, "0")}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#c83820] text-lg font-black text-white shadow-md sm:h-11 sm:w-11">
+                    {step.step || idx + 1}
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-bold tracking-tight text-zinc-950">
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <h3 className="text-base font-black tracking-tight text-[#2f180a] sm:text-lg">
                       {step.title}
                     </h3>
-                    {step.description && (
-                      <p className="mt-1 text-sm leading-relaxed text-zinc-600">
-                        {step.description}
-                      </p>
-                    )}
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#542d14] sm:text-sm">
+                      {step.description}
+                    </p>
                     {step.mediaUrl && (
-                      <div className="relative mt-3 aspect-video w-full max-w-xs overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                      <div className="relative mt-3 aspect-video w-full max-w-xs overflow-hidden rounded-xl border border-[#2f180a]/15 bg-[#faf6ee]">
                         <Image
                           src={
                             resolvePublicAssetUrl(step.mediaUrl) ||

@@ -10,9 +10,9 @@ import { resolvePublicAssetUrl } from "@/lib/assets-url";
 import { IconChevronLeft, IconChevronRight, IconClose, IconPlay } from "./icon";
 
 const LABEL_JENIS: Record<GalleryItem["kind"], string> = {
-  image: "Foto",
-  screenshot: "Gameplay",
-  artwork: "Dokumentasi",
+  image: "Gambar",
+  screenshot: "Screenshot",
+  artwork: "Artwork",
   banner: "Banner",
   video: "Video",
 };
@@ -21,16 +21,18 @@ function labelItem(item: GalleryItem, posisi: number): string {
   const judul = item.title?.trim();
   if (judul) return judul;
   return item.kind === "video"
-    ? `Video BAREN ${posisi + 1}`
-    : `Dokumentasi BAREN ${posisi + 1}`;
+    ? `Video galeri BAREN ${posisi + 1}`
+    : `Gambar galeri BAREN ${posisi + 1}`;
 }
 
 export function GalleryGrid({
   items,
   showCaptions = true,
+  variant = "dark",
 }: {
   items: GalleryItem[];
   showCaptions?: boolean;
+  variant?: "dark" | "light";
 }) {
   const [terpilih, setTerpilih] = useState<number | null>(null);
   const pemicuRef = useRef<HTMLElement | null>(null);
@@ -90,10 +92,15 @@ export function GalleryGrid({
   }, [dialogTerbuka, total]);
 
   const aktif = terpilih === null ? null : items[terpilih];
+  const isLight = variant === "light";
 
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${
+          showCaptions ? "mt-10 sm:gap-8" : ""
+        }`}
+      >
         {items.map((item, i) => {
           const label = labelItem(item, i);
           const video = item.kind === "video";
@@ -104,9 +111,17 @@ export function GalleryGrid({
                 onClick={() => buka(i)}
                 aria-haspopup="dialog"
                 aria-label={`Perbesar ${label}`}
-                className="group block w-full cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                className={`group block w-full cursor-pointer overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 hover:scale-[1.02] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f59e0b] ${
+                  isLight
+                    ? "border-[#2f180a]/12 bg-white shadow-sm"
+                    : "border-[#542d14] bg-[#1f1007]"
+                }`}
               >
-                <span className="relative block aspect-video overflow-hidden bg-zinc-100">
+                <span
+                  className={`relative block aspect-video overflow-hidden ${
+                    isLight ? "bg-[#f0e6d2]" : "bg-[#2f180a]"
+                  }`}
+                >
                   {video ? (
                     <>
                       <video
@@ -122,10 +137,10 @@ export function GalleryGrid({
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 flex items-center justify-center bg-zinc-950/30 transition-colors group-hover:bg-zinc-950/20"
+                        className="absolute inset-0 flex items-center justify-center bg-black/40 transition-colors group-hover:bg-black/20"
                       >
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-zinc-900 shadow-md transition-transform group-hover:scale-105">
-                          <IconPlay className="ml-0.5 h-5 w-5" />
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#c83820] text-white shadow-lg transition-transform group-hover:scale-110">
+                          <IconPlay className="ml-0.5 h-6 w-6" />
                         </span>
                       </span>
                     </>
@@ -141,11 +156,25 @@ export function GalleryGrid({
                   )}
                 </span>
                 {showCaptions && (
-                  <span className="block p-4">
-                    <span className="inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
+                  <span
+                    className={`block p-4 sm:p-5 ${
+                      isLight ? "bg-white" : "bg-[#1f1007]"
+                    }`}
+                  >
+                    <span
+                      className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                        isLight
+                          ? "bg-[#c83820]/10 text-[#c83820]"
+                          : "bg-[#f59e0b]/10 text-[#f59e0b]"
+                      }`}
+                    >
                       {LABEL_JENIS[item.kind]}
                     </span>
-                    <span className="mt-1.5 line-clamp-1 block text-sm font-semibold text-zinc-900">
+                    <span
+                      className={`line-clamp-1 block text-base leading-snug font-bold sm:text-lg ${
+                        isLight ? "text-[#2f180a]" : "text-[#faf6ee]"
+                      }`}
+                    >
                       {label}
                     </span>
                   </span>
@@ -162,33 +191,33 @@ export function GalleryGrid({
           onClick={(e) => {
             if (e.target === e.currentTarget) tutup();
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4"
         >
           <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label={labelItem(aktif, terpilih ?? 0)}
-            className="w-full max-w-5xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl"
+            className="w-full max-w-5xl border border-sand/20 bg-ink-800"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-zinc-100 px-5 py-3.5">
-              <p className="min-w-0 flex-1 truncate text-sm font-bold text-zinc-900">
+            <div className="flex items-center justify-between gap-4 border-b border-sand/15 p-4">
+              <p className="min-w-0 flex-1 truncate font-display text-lg uppercase text-sand">
                 {labelItem(aktif, terpilih ?? 0)}
               </p>
-              <p aria-live="polite" className="shrink-0 text-xs text-zinc-500">
-                {(terpilih ?? 0) + 1} / {total}
+              <p aria-live="polite" className="shrink-0 text-sm text-sand/70">
+                {(terpilih ?? 0) + 1} dari {total}
               </p>
               <button
                 ref={tutupRef}
                 type="button"
                 onClick={tutup}
                 aria-label="Tutup pratinjau"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 transition-colors hover:bg-zinc-200 hover:text-zinc-950"
+                className="shrink-0 cursor-pointer bg-ember p-3 text-sand transition-colors hover:bg-ember-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand"
               >
-                <IconClose className="h-4 w-4" />
+                <IconClose className="h-5 w-5" />
               </button>
             </div>
-            <div className="relative bg-zinc-950">
+            <div className="relative bg-black">
               {aktif.kind === "video" ? (
                 <video
                   key={aktif.id}
@@ -196,7 +225,7 @@ export function GalleryGrid({
                   controls
                   preload="metadata"
                   aria-label={labelItem(aktif, terpilih ?? 0)}
-                  className="max-h-[72vh] w-full"
+                  className="max-h-[70vh] w-full"
                 >
                   Maaf, peramban Anda tidak mendukung pemutaran video.
                 </video>
@@ -208,12 +237,12 @@ export function GalleryGrid({
                   width={1600}
                   height={900}
                   sizes="100vw"
-                  className="max-h-[72vh] w-full object-contain"
+                  className="max-h-[70vh] w-full object-contain"
                 />
               )}
               {total > 1 ? (
                 <>
-                  <div className="absolute inset-y-0 left-0 flex items-center p-3">
+                  <div className="absolute inset-y-0 left-0 flex items-center p-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -222,12 +251,12 @@ export function GalleryGrid({
                         )
                       }
                       aria-label="Tampilkan media sebelumnya"
-                      className="cursor-pointer rounded-full bg-white/90 p-2.5 text-zinc-900 shadow-md transition-colors hover:bg-white"
+                      className="cursor-pointer bg-ink/70 p-3 text-sand transition-colors hover:bg-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                     >
                       <IconChevronLeft className="h-5 w-5" />
                     </button>
                   </div>
-                  <div className="absolute inset-y-0 right-0 flex items-center p-3">
+                  <div className="absolute inset-y-0 right-0 flex items-center p-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -236,7 +265,7 @@ export function GalleryGrid({
                         )
                       }
                       aria-label="Tampilkan media berikutnya"
-                      className="cursor-pointer rounded-full bg-white/90 p-2.5 text-zinc-900 shadow-md transition-colors hover:bg-white"
+                      className="cursor-pointer bg-ink/70 p-3 text-sand transition-colors hover:bg-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                     >
                       <IconChevronRight className="h-5 w-5" />
                     </button>
@@ -244,6 +273,9 @@ export function GalleryGrid({
                 </>
               ) : null}
             </div>
+            <p className="p-4 text-sm leading-6 text-sand/70">
+              Tekan Escape untuk menutup.
+            </p>
           </div>
         </div>
       )}

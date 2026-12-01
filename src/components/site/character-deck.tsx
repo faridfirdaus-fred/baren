@@ -126,7 +126,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
   return (
     <section
       id="karakter"
-      className="w-full border-y border-zinc-100 bg-zinc-50/80 py-16 select-none sm:py-24"
+      className="w-full border-y border-[#2f180a]/10 bg-white py-16 select-none sm:py-24"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") prevChar();
         if (e.key === "ArrowRight") nextChar();
@@ -172,11 +172,11 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                   }}
                   className={`overflow-hidden rounded-3xl border bg-white transition-all ${
                     isCenter
-                      ? "z-20 w-[270px] shrink-0 border-zinc-300 shadow-xl shadow-zinc-900/8 sm:w-[300px]"
-                      : "hidden w-[240px] shrink-0 scale-95 border-zinc-200 opacity-65 hover:opacity-95 md:block"
+                      ? "z-20 w-[270px] shrink-0 border-zinc-200 shadow-xl shadow-zinc-900/8 sm:w-[300px]"
+                      : "hidden w-[240px] shrink-0 scale-95 border-zinc-200/80 opacity-65 hover:opacity-95 md:block"
                   }`}
                 >
-                  <div className="relative aspect-4/4 w-full overflow-hidden bg-zinc-100">
+                  <div className="relative aspect-square w-full overflow-hidden bg-zinc-50">
                     <Image
                       src={item.imageUrl}
                       alt={item.name}
@@ -233,7 +233,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
               key={item.id}
               type="button"
               onClick={() => setActiveIndex(i)}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-2 cursor-pointer rounded-full transition-all ${
                 safeActive === i
                   ? "w-7 bg-[#c83820]"
                   : "w-2 bg-zinc-300 hover:bg-zinc-400"

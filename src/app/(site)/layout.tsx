@@ -41,11 +41,11 @@ export default async function SiteLayout({
   return (
     <div
       id="top"
-      className="flex min-h-dvh flex-col overflow-x-clip bg-white text-zinc-900"
+      className="flex min-h-dvh flex-col overflow-x-clip bg-ink text-sand"
     >
       <a
         href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-zinc-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-zinc-900"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-none focus:bg-sand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-ember"
       >
         Lewati ke konten utama
       </a>
