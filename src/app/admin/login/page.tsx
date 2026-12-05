@@ -44,19 +44,16 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#2f180a]/85 via-[#1f1007]/80 to-[#150b04]/95" />
 
-          <div className="relative z-10 mx-auto w-full max-w-lg">
-            <div className="overflow-hidden rounded-3xl border-2 border-[#f59e0b]/25 bg-[#2f180a] shadow-2xl">
-              <Image
-                src="/media/baren-village-keyart.jpg"
-                alt="Banner Desa BAREN"
-                width={1920}
-                height={1080}
-                priority
-                sizes="(min-width: 1024px) 512px, 100vw"
-                className="h-auto w-full object-contain"
-                unoptimized
-              />
-            </div>
+          <div className="relative z-10 mx-auto flex w-full max-w-lg items-center justify-center">
+            <Image
+              src="/brand/baren-logo.webp"
+              alt="Logo BAREN"
+              width={512}
+              height={384}
+              priority
+              sizes="(min-width: 1024px) 512px, 100vw"
+              className="h-auto w-full object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
+            />
           </div>
         </div>
 
@@ -72,17 +69,16 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
           </div>
 
           <div className="mx-auto my-auto w-full max-w-md">
-            {/* Banner ringkas di layar kecil/tablet (utuh tanpa terpotong) */}
-            <div className="mb-6 overflow-hidden rounded-2xl border-2 border-[#2f180a]/12 bg-[#2f180a] shadow-md lg:hidden">
+            {/* Logo ringkas di layar kecil/tablet */}
+            <div className="mb-6 flex justify-center lg:hidden">
               <Image
-                src="/media/baren-village-keyart.jpg"
-                alt="Banner Desa BAREN"
-                width={1920}
-                height={1080}
+                src="/brand/baren-logo.webp"
+                alt="Logo BAREN"
+                width={512}
+                height={384}
                 priority
-                sizes="(max-width: 1024px) 100vw, 448px"
-                className="h-auto w-full object-contain"
-                unoptimized
+                sizes="(max-width: 1024px) 256px, 512px"
+                className="h-auto w-56 object-contain drop-shadow-md sm:w-64"
               />
             </div>
 
@@ -90,12 +86,11 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
               <div className="mb-6 flex flex-col items-center text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2f180a] p-2 shadow-md">
                   <Image
-                    src="/brand/baren-logo.webp"
+                    src="/brand/baren-mark.svg"
                     alt="Logo BAREN"
-                    width={512}
-                    height={384}
+                    width={32}
+                    height={32}
                     priority
-                    className="h-8 w-8 object-contain"
                   />
                 </div>
                 <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#10b981]/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#059669]">
