@@ -242,7 +242,8 @@ export function CommentsSection({
                 className="flex max-h-[36rem] flex-col gap-3.5 overflow-y-auto overscroll-contain pr-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b] sm:gap-4 sm:pr-2"
               >
                 {comments.map((comment, index) => {
-                  const avatarColor = AVATAR_COLORS[index % AVATAR_COLORS.length];
+                  const avatarColor =
+                    AVATAR_COLORS[index % AVATAR_COLORS.length];
                   return (
                     <div
                       key={comment.id}

@@ -75,7 +75,9 @@ export function HeroManager() {
         return;
       }
       if (json.data?.hero) {
-        const h = json.data.hero as HeroData & { isPublished?: boolean | number };
+        const h = json.data.hero as HeroData & {
+          isPublished?: boolean | number;
+        };
         setFormData({
           title: h.title ?? "",
           subtitle: h.subtitle ?? "",

@@ -81,9 +81,7 @@ export function acceptedLabel(purpose: string): string {
   const mimes = acceptedMimeTypes(purpose);
   const labels: string[] = [];
   if (
-    mimes.some((m) =>
-      ["image/jpeg", "image/png", "image/webp"].includes(m),
-    )
+    mimes.some((m) => ["image/jpeg", "image/png", "image/webp"].includes(m))
   ) {
     labels.push("JPG, PNG, WebP");
   }
