@@ -17,7 +17,7 @@ export default async function NewsIndexPage() {
   const items = await getAllPublishedNews();
 
   return (
-    <div className="bg-[#faf6ee] pt-28 pb-20 text-[#2f180a] sm:pt-32">
+    <div className="bg-[#f2eadc] pt-28 pb-20 text-[#2f180a] sm:pt-32">
       <div className="container-baren">
         <div className="mb-10 border-b border-[#2f180a]/12 pb-6">
           <Link
@@ -39,7 +39,7 @@ export default async function NewsIndexPage() {
         </div>
 
         {items.length === 0 ? (
-          <div className="rounded-3xl border-2 border-dashed border-[#2f180a]/15 bg-white p-12 text-center text-sm font-medium text-[#8c7b6d]">
+          <div className="rounded-3xl border-2 border-dashed border-[#2f180a]/15 bg-[#faf6ee] p-12 text-center text-sm font-medium text-[#8c7b6d]">
             Belum ada artikel yang dipublikasikan.
           </div>
         ) : (
@@ -53,7 +53,7 @@ export default async function NewsIndexPage() {
                 <Link
                   key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-3xl border-2 border-[#2f180a]/12 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+                  className="group flex flex-col overflow-hidden rounded-3xl border-2 border-[#2f180a]/12 bg-[#faf6ee] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="relative aspect-video overflow-hidden bg-[#2f180a]">
                     <Image

@@ -28,6 +28,10 @@ const emptyLandingCopy = {
   contactEmailLabel: null,
   contactSocialTitle: null,
   contactSocialEmptyMessage: null,
+  footerNavTitle: null,
+  footerLinks: null,
+  footerContactTitle: null,
+  footerTagline: null,
 };
 
 function fakeDb(awal = {}) {

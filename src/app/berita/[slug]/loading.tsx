@@ -5,7 +5,7 @@ export default function NewsDetailLoading() {
     <div
       role="status"
       aria-label="Memuat detail berita"
-      className="bg-[#faf6ee] pt-28 pb-20 sm:pt-32"
+      className="bg-[#f2eadc] pt-28 pb-20 sm:pt-32"
     >
       <article className="container-baren max-w-4xl space-y-5">
         <Skeleton variant="light" className="h-4 w-36" />

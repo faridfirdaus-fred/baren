@@ -5,7 +5,7 @@ export default function NewsIndexLoading() {
     <div
       role="status"
       aria-label="Memuat artikel berita"
-      className="bg-[#faf6ee] pt-28 pb-20 sm:pt-32"
+      className="bg-[#f2eadc] pt-28 pb-20 sm:pt-32"
     >
       <div className="container-baren">
         <div className="mb-10 space-y-3 border-b border-[#2f180a]/12 pb-6">
@@ -18,7 +18,7 @@ export default function NewsIndexLoading() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="overflow-hidden rounded-3xl border-2 border-[#2f180a]/10 bg-white"
+              className="overflow-hidden rounded-3xl border-2 border-[#2f180a]/10 bg-[#faf6ee]"
             >
               <Skeleton
                 variant="light"

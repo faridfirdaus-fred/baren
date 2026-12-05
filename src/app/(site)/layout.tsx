@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { getSiteBranding } from "@/lib/branding";
+import { resolveFooterCopy } from "@/lib/landing-content";
 import { getSocialItems } from "@/lib/links-content";
+import { getLandingSettings } from "@/lib/settings-content";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { WishlistMenu } from "@/components/site/wishlist-menu";
@@ -33,10 +35,12 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [branding, socialLinks] = await Promise.all([
+  const [branding, socialLinks, settings] = await Promise.all([
     getSiteBranding(),
     getSocialItems(),
+    getLandingSettings(),
   ]);
+  const footerCopy = resolveFooterCopy(settings);
 
   return (
     <div
@@ -67,6 +71,10 @@ export default async function SiteLayout({
         contactEmail={branding.contactEmail}
         logoSrc={branding.logoSrc}
         socialLinks={socialLinks}
+        navTitle={footerCopy.navTitle}
+        links={footerCopy.links}
+        contactTitle={footerCopy.contactTitle}
+        tagline={footerCopy.tagline}
       />
     </div>
   );

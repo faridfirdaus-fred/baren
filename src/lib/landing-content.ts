@@ -57,6 +57,59 @@ export function resolveCommentsCopy(
   };
 }
 
+export type FooterLinkItem = {
+  label: string;
+  href: string;
+};
+
+export const DEFAULT_FOOTER_LINKS: FooterLinkItem[] = [
+  { label: "Tentang", href: "/#tentang" },
+  { label: "Fitur", href: "/#fitur" },
+  { label: "Galeri", href: "/#galeri" },
+  { label: "Berita", href: "/#berita" },
+];
+
+export function parseFooterLinks(
+  raw: string | null | undefined,
+): FooterLinkItem[] | null {
+  if (!raw || !raw.trim()) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    const valid = parsed
+      .filter(
+        (item): item is FooterLinkItem =>
+          typeof item === "object" &&
+          item !== null &&
+          typeof (item as FooterLinkItem).label === "string" &&
+          typeof (item as FooterLinkItem).href === "string" &&
+          (item as FooterLinkItem).label.trim().length > 0 &&
+          (item as FooterLinkItem).href.trim().length > 0 &&
+          !/^javascript:/i.test((item as FooterLinkItem).href.trim()),
+      )
+      .map((item) => ({
+        label: item.label.trim(),
+        href: item.href.trim(),
+      }));
+    return valid;
+  } catch {
+    return null;
+  }
+}
+
+export function resolveFooterCopy(
+  settings: SettingsBranding | null | undefined,
+) {
+  const parsedLinks = parseFooterLinks(settings?.footerLinks);
+  return {
+    navTitle: settings?.footerNavTitle?.trim() || "Jelajahi",
+    links: parsedLinks ?? DEFAULT_FOOTER_LINKS,
+    contactTitle: settings?.footerContactTitle?.trim() || "Kontak",
+    tagline:
+      settings?.footerTagline?.trim() || "Dibuat dengan semangat Nusantara 🇮🇩",
+  };
+}
+
 export function resolveContactCopy(
   settings: SettingsBranding | null | undefined,
 ) {

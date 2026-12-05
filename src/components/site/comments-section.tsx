@@ -102,7 +102,7 @@ export function CommentsSection({
     <section
       ref={ref}
       id="komentar"
-      className="scroll-reveal relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+      className="scroll-reveal relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
     >
       <div className="container-baren">
         <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
@@ -117,7 +117,7 @@ export function CommentsSection({
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Kiri: Form Tinggalkan Komentar */}
           <div className="flex flex-col lg:col-span-5">
-            <div className="rounded-3xl border-2 border-[#2f180a]/12 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border-2 border-[#2f180a]/12 bg-[#faf6ee] p-6 shadow-sm sm:p-8">
               <h3 className="mb-4 text-xl font-black text-[#2f180a]">
                 Tinggalkan komentar
               </h3>
@@ -152,7 +152,7 @@ export function CommentsSection({
                       value={body}
                       onChange={(e) => setBody(e.target.value)}
                       placeholder="Tulis pendapat atau masukanmu untuk game BAREN..."
-                      className="w-full resize-none rounded-2xl border-2 border-[#2f180a]/12 bg-[#faf6ee]/50 p-4 text-sm text-[#2f180a] transition-all placeholder:text-[#8c7b6d] focus:border-[#f59e0b] focus:bg-white focus:outline-none"
+                      className="w-full resize-none rounded-2xl border-2 border-[#2f180a]/12 bg-[#f2eadc]/50 p-4 text-sm text-[#2f180a] transition-all placeholder:text-[#8c7b6d] focus:border-[#f59e0b] focus:bg-[#faf6ee] focus:outline-none"
                       rows={4}
                       maxLength={500}
                       disabled={submitting}
@@ -190,7 +190,7 @@ export function CommentsSection({
                     <textarea
                       placeholder="Tulis pendapat atau masukanmu untuk game BAREN..."
                       disabled
-                      className="w-full resize-none rounded-2xl border-2 border-[#2f180a]/10 bg-[#faf6ee]/40 p-4 text-sm text-[#8c7b6d] opacity-80 placeholder:text-[#8c7b6d]/70"
+                      className="w-full resize-none rounded-2xl border-2 border-[#2f180a]/10 bg-[#f2eadc]/40 p-4 text-sm text-[#8c7b6d] opacity-80 placeholder:text-[#8c7b6d]/70"
                       rows={3}
                     />
                   </div>
@@ -198,7 +198,7 @@ export function CommentsSection({
                     <form action={joinWishlistAction}>
                       <button
                         type="submit"
-                        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#2f180a]/20 bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#2f180a] shadow-sm transition-all hover:border-[#c83820] hover:shadow"
+                        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-[#2f180a]/20 bg-[#faf6ee] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#2f180a] shadow-sm transition-all hover:border-[#c83820] hover:shadow"
                       >
                         <svg className="h-4 w-4" viewBox="0 0 24 24">
                           <path
@@ -228,59 +228,65 @@ export function CommentsSection({
           </div>
 
           {/* Kolom Kanan: Stream Komentar */}
-          <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-7">
+          <div className="lg:col-span-7">
             {comments.length === 0 ? (
-              <div className="rounded-3xl border-2 border-dashed border-[#2f180a]/15 bg-white p-8 text-center">
+              <div className="rounded-3xl border-2 border-dashed border-[#2f180a]/15 bg-[#faf6ee] p-8 text-center">
                 <p className="text-sm font-bold text-[#8c7b6d]">
                   {resolvedEmptyMessage}
                 </p>
               </div>
             ) : (
-              comments.map((comment, index) => {
-                const avatarColor = AVATAR_COLORS[index % AVATAR_COLORS.length];
-                return (
-                  <div
-                    key={comment.id}
-                    className="flex gap-4 rounded-2xl border-2 border-[#2f180a]/12 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
-                  >
-                    {comment.userPhotoUrl ? (
-                      <Image
-                        src={comment.userPhotoUrl}
-                        width={44}
-                        height={44}
-                        className="h-11 w-11 shrink-0 rounded-full border-2 border-[#2f180a]/15 object-cover"
-                        alt={comment.userName}
-                      />
-                    ) : (
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-black shadow-sm ${avatarColor}`}
-                      >
-                        {(comment.userName || "P")[0]?.toUpperCase()}
+              <div
+                tabIndex={0}
+                aria-label="Daftar komentar komunitas"
+                className="flex max-h-[36rem] flex-col gap-3.5 overflow-y-auto overscroll-contain pr-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b] sm:gap-4 sm:pr-2"
+              >
+                {comments.map((comment, index) => {
+                  const avatarColor = AVATAR_COLORS[index % AVATAR_COLORS.length];
+                  return (
+                    <div
+                      key={comment.id}
+                      className="flex shrink-0 gap-4 rounded-2xl border-2 border-[#2f180a]/12 bg-[#faf6ee] p-5 shadow-sm transition-shadow hover:shadow-md"
+                    >
+                      {comment.userPhotoUrl ? (
+                        <Image
+                          src={comment.userPhotoUrl}
+                          width={44}
+                          height={44}
+                          className="h-11 w-11 shrink-0 rounded-full border-2 border-[#2f180a]/15 object-cover"
+                          alt={comment.userName}
+                        />
+                      ) : (
+                        <div
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-black shadow-sm ${avatarColor}`}
+                        >
+                          {(comment.userName || "P")[0]?.toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1 flex items-center gap-2">
+                          <span className="text-sm font-black text-[#2f180a]">
+                            {comment.userName}
+                          </span>
+                          <span className="text-xs font-bold text-[#8c7b6d]">
+                            •{" "}
+                            {new Date(comment.createdAt).toLocaleDateString(
+                              "id-ID",
+                              {
+                                day: "numeric",
+                                month: "short",
+                              },
+                            )}
+                          </span>
+                        </div>
+                        <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-[#542d14]">
+                          {comment.body}
+                        </p>
                       </div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1 flex items-center gap-2">
-                        <span className="text-sm font-black text-[#2f180a]">
-                          {comment.userName}
-                        </span>
-                        <span className="text-xs font-bold text-[#8c7b6d]">
-                          •{" "}
-                          {new Date(comment.createdAt).toLocaleDateString(
-                            "id-ID",
-                            {
-                              day: "numeric",
-                              month: "short",
-                            },
-                          )}
-                        </span>
-                      </div>
-                      <p className="text-sm leading-relaxed break-words whitespace-pre-wrap text-[#542d14]">
-                        {comment.body}
-                      </p>
                     </div>
-                  </div>
-                );
-              })
+                  );
+                })}
+              </div>
             )}
           </div>
         </div>

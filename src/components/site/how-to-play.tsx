@@ -61,7 +61,7 @@ export function HowToPlay({ content, title }: Props) {
     <ScrollRevealWrapper>
       <section
         id="cara-main"
-        className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+        className="relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
       >
         <div className="container-baren">
           <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
@@ -120,7 +120,7 @@ export function HowToPlay({ content, title }: Props) {
               {stepsToDisplay.map((step, idx) => (
                 <div
                   key={step.id || idx}
-                  className="flex items-start gap-4 rounded-2xl border-2 border-[#2f180a]/12 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+                  className="flex items-start gap-4 rounded-2xl border-2 border-[#2f180a]/12 bg-[#faf6ee] p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#c83820] text-lg font-black text-white shadow-md sm:h-11 sm:w-11">
                     {step.step || idx + 1}
@@ -133,7 +133,7 @@ export function HowToPlay({ content, title }: Props) {
                       {step.description}
                     </p>
                     {step.mediaUrl && (
-                      <div className="relative mt-3 aspect-video w-full max-w-xs overflow-hidden rounded-xl border border-[#2f180a]/15 bg-[#faf6ee]">
+                      <div className="relative mt-3 aspect-video w-full max-w-xs overflow-hidden rounded-xl border border-[#2f180a]/15 bg-[#f2eadc]">
                         <Image
                           src={
                             resolvePublicAssetUrl(step.mediaUrl) ||

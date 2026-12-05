@@ -12,7 +12,7 @@ export function DownloadSection({
     <ScrollRevealWrapper>
       <section
         id="unduh"
-        className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+        className="relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
       >
         <div id="wishlist" className="container-baren">
           <div className="relative overflow-hidden rounded-3xl border-4 border-[#422310] bg-[#2f180a] p-8 text-white shadow-2xl sm:p-12 lg:p-16">

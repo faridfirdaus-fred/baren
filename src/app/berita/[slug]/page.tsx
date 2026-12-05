@@ -67,7 +67,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
   }));
 
   return (
-    <div className="bg-[#faf6ee] pt-28 pb-20 text-[#2f180a] sm:pt-32">
+    <div className="bg-[#f2eadc] pt-28 pb-20 text-[#2f180a] sm:pt-32">
       <article className="container-baren max-w-4xl">
         <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#8c7b6d]">
           <Link href="/berita" className="text-[#c83820] hover:text-[#a72d18]">

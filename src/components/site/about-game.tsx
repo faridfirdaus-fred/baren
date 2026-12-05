@@ -29,7 +29,7 @@ export function AboutGame({
   return (
     <section
       id="tentang"
-      className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+      className="relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
     >
       <div className="container-baren">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -47,7 +47,7 @@ export function AboutGame({
 
             {/* 3 Stat Cards */}
             <div className="grid w-full max-w-lg grid-cols-3 gap-3 pt-4 sm:gap-4">
-              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-white p-3.5 text-center shadow-sm sm:p-4">
+              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-[#faf6ee] p-3.5 text-center shadow-sm sm:p-4">
                 <span className="text-lg font-black text-[#c83820] sm:text-2xl">
                   2 vs 2
                 </span>
@@ -55,7 +55,7 @@ export function AboutGame({
                   TIM SERU
                 </span>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-white p-3.5 text-center shadow-sm sm:p-4">
+              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-[#faf6ee] p-3.5 text-center shadow-sm sm:p-4">
                 <span className="text-lg font-black text-[#2f180a] sm:text-2xl">
                   Lokal
                 </span>
@@ -63,7 +63,7 @@ export function AboutGame({
                   MAIN BARENG
                 </span>
               </div>
-              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-white p-3.5 text-center shadow-sm sm:p-4">
+              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#2f180a]/15 bg-[#faf6ee] p-3.5 text-center shadow-sm sm:p-4">
                 <span className="text-lg font-black text-[#f59e0b] sm:text-2xl">
                   Steam
                 </span>

@@ -126,7 +126,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
   return (
     <section
       id="karakter"
-      className="w-full border-y border-[#2f180a]/10 bg-white py-16 select-none sm:py-24"
+      className="w-full border-y border-[#2f180a]/10 bg-[#f2eadc] py-16 select-none sm:py-24"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") prevChar();
         if (e.key === "ArrowRight") nextChar();
@@ -170,7 +170,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                       : undefined,
                     transition: isDragging ? "none" : "all 0.3s ease",
                   }}
-                  className={`overflow-hidden rounded-3xl border bg-white transition-all ${
+                  className={`overflow-hidden rounded-3xl border bg-[#faf6ee] transition-all ${
                     isCenter
                       ? "z-20 w-[270px] shrink-0 border-zinc-200 shadow-xl shadow-zinc-900/8 sm:w-[300px]"
                       : "hidden w-[240px] shrink-0 scale-95 border-zinc-200/80 opacity-65 hover:opacity-95 md:block"
@@ -211,7 +211,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                 type="button"
                 onClick={prevChar}
                 aria-label="Geser jagoan sebelumnya"
-                className="absolute top-1/2 left-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-800 shadow-md transition-all hover:bg-zinc-50 sm:left-4"
+                className="absolute top-1/2 left-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:left-4"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -219,7 +219,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                 type="button"
                 onClick={nextChar}
                 aria-label="Geser jagoan selanjutnya"
-                className="absolute top-1/2 right-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-800 shadow-md transition-all hover:bg-zinc-50 sm:right-4"
+                className="absolute top-1/2 right-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:right-4"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 const {
+  DEFAULT_FOOTER_LINKS,
   resolveGameFeaturesCopy,
   resolveGalleryCopy,
   resolveNewsCopy,
@@ -9,6 +10,7 @@ const {
   resolveHowToPlayCopy,
   resolveCommentsCopy,
   resolveContactCopy,
+  resolveFooterCopy,
 } = await import("./landing-content.ts");
 
 describe("landing-content resolvers", () => {
@@ -125,6 +127,27 @@ describe("landing-content resolvers", () => {
       contactEmail: null,
       socialTitle: null,
       socialEmptyMessage: null,
+    });
+  });
+
+  it("resolves footer copy with defaults and custom links", () => {
+    const defaults = resolveFooterCopy(null);
+    assert.equal(defaults.navTitle, "Jelajahi");
+    assert.equal(defaults.contactTitle, "Kontak");
+    assert.deepEqual(defaults.links, DEFAULT_FOOTER_LINKS);
+
+    const custom = resolveFooterCopy({
+      ...customSettings,
+      footerNavTitle: "Navigasi",
+      footerContactTitle: "Hubungi",
+      footerTagline: "Karya Anak Bangsa",
+      footerLinks: JSON.stringify([{ label: "Berita", href: "/berita" }]),
+    });
+    assert.deepEqual(custom, {
+      navTitle: "Navigasi",
+      contactTitle: "Hubungi",
+      tagline: "Karya Anak Bangsa",
+      links: [{ label: "Berita", href: "/berita" }],
     });
   });
 });

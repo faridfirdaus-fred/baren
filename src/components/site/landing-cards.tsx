@@ -35,7 +35,7 @@ export function LandingCards({ cards }: Props) {
             className={`relative w-full py-16 sm:py-20 ${
               isDark
                 ? "bg-[#2f180a] text-[#faf6ee]"
-                : "bg-[#faf6ee] text-[#2f180a]"
+                : "bg-[#f2eadc] text-[#2f180a]"
             }`}
           >
             <div className="container-baren">

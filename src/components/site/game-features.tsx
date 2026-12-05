@@ -62,7 +62,7 @@ export function GameFeatures({
     <ScrollRevealWrapper>
       <section
         id="fitur"
-        className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+        className="relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
       >
         <div className="container-baren">
           <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
@@ -84,11 +84,11 @@ export function GameFeatures({
               return (
                 <article
                   key={feature.id}
-                  className="flex flex-col rounded-3xl border-2 border-[#2f180a]/12 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl sm:p-8"
+                  className="flex flex-col rounded-3xl border-2 border-[#2f180a]/12 bg-[#faf6ee] p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl sm:p-8"
                 >
                   <div className="mb-6 flex items-center justify-between">
                     {hasCustomIcon ? (
-                      <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-[#2f180a]/10 bg-[#faf6ee]">
+                      <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-[#2f180a]/10 bg-[#f2eadc]">
                         <Image
                           src={
                             (feature.iconUrl &&
@@ -109,7 +109,7 @@ export function GameFeatures({
                         <IconComp className="h-7 w-7" />
                       </div>
                     )}
-                    <span className="rounded-full border border-[#2f180a]/10 bg-[#faf6ee] px-3 py-1 text-sm font-black text-[#8c7b6d]">
+                    <span className="rounded-full border border-[#2f180a]/10 bg-[#f2eadc] px-3 py-1 text-sm font-black text-[#8c7b6d]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>

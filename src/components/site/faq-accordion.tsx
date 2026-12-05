@@ -59,7 +59,7 @@ export function FaqAccordion({
         return (
           <div
             key={f.question}
-            className="overflow-hidden rounded-2xl border-2 border-[#2f180a]/12 bg-white shadow-sm transition-all duration-200"
+            className="overflow-hidden rounded-2xl border-2 border-[#2f180a]/12 bg-[#faf6ee] shadow-sm transition-all duration-200"
           >
             <button
               type="button"
@@ -67,7 +67,7 @@ export function FaqAccordion({
               aria-expanded={open}
               aria-controls={`faq-panel-${i}`}
               id={`faq-trigger-${i}`}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-[#faf6ee]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b] sm:p-6"
+              className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-[#f2eadc]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f59e0b] sm:p-6"
             >
               <span className="text-base font-black tracking-tight text-[#2f180a] sm:text-lg">
                 {f.question}
@@ -76,7 +76,7 @@ export function FaqAccordion({
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${
                   open
                     ? "rotate-180 bg-[#c83820] text-white"
-                    : "border border-[#2f180a]/15 bg-[#faf6ee] text-[#2f180a]"
+                    : "border border-[#2f180a]/15 bg-[#f2eadc] text-[#2f180a]"
                 }`}
               >
                 <ChevronDown className="h-4 w-4 stroke-[2.5]" />
@@ -113,7 +113,7 @@ export function FaqAccordion({
     <section
       ref={ref}
       id="faq"
-      className="scroll-reveal relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+      className="scroll-reveal relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
     >
       <div className="container-baren">
         <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">

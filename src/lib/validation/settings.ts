@@ -111,6 +111,39 @@ export const settingsUpdateSchema = z
     contactEmailLabel: requiredText("Label email kontak", 100),
     contactSocialTitle: requiredText("Judul sosial kontak", 200),
     contactSocialEmptyMessage: optionalText("Pesan sosial kosong", 500),
+    footerNavTitle: optionalText("Judul navigasi footer", 100),
+    footerLinks: z.preprocess(
+      emptyToNull,
+      z
+        .string()
+        .trim()
+        .max(2000, "Daftar tautan footer maksimal 2000 karakter.")
+        .refine((v) => {
+          try {
+            const parsed: unknown = JSON.parse(v);
+            if (!Array.isArray(parsed) || parsed.length > 12) return false;
+            return parsed.every(
+              (item) =>
+                typeof item === "object" &&
+                item !== null &&
+                typeof (item as { label?: unknown }).label === "string" &&
+                (item as { label: string }).label.trim().length > 0 &&
+                (item as { label: string }).label.trim().length <= 60 &&
+                typeof (item as { href?: unknown }).href === "string" &&
+                /^(?:\/|#|[a-z]+:\/\/)/i.test(
+                  (item as { href: string }).href.trim(),
+                ) &&
+                !/^javascript:/i.test((item as { href: string }).href.trim()),
+            );
+          } catch {
+            return false;
+          }
+        }, "Format daftar tautan footer tidak valid.")
+        .nullable()
+        .optional(),
+    ),
+    footerContactTitle: optionalText("Judul kontak footer", 100),
+    footerTagline: optionalText("Tagline footer", 200),
   })
   .strict()
   .refine((v) => Object.keys(v).length > 0, "Minimal satu kolom harus diisi.");

@@ -113,7 +113,7 @@ export function GalleryGrid({
                 aria-label={`Perbesar ${label}`}
                 className={`group block w-full cursor-pointer overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 hover:scale-[1.02] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f59e0b] ${
                   isLight
-                    ? "border-[#2f180a]/12 bg-white shadow-sm"
+                    ? "border-[#2f180a]/12 bg-[#faf6ee] shadow-sm"
                     : "border-[#542d14] bg-[#1f1007]"
                 }`}
               >
@@ -158,7 +158,7 @@ export function GalleryGrid({
                 {showCaptions && (
                   <span
                     className={`block p-4 sm:p-5 ${
-                      isLight ? "bg-white" : "bg-[#1f1007]"
+                      isLight ? "bg-[#faf6ee]" : "bg-[#1f1007]"
                     }`}
                   >
                     <span

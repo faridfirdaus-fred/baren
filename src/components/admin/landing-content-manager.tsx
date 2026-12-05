@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { AssetUploader } from "./asset-uploader";
 import { adminButtonClass } from "./button-styles";
 import {
@@ -15,9 +15,20 @@ import { Toast } from "./toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import {
+  DEFAULT_FOOTER_LINKS,
+  parseFooterLinks,
+  type FooterLinkItem,
+} from "@/lib/landing-content";
 
 type SectionKey =
-  "about" | "features" | "howToPlay" | "gallery" | "news" | "faqComments";
+  | "about"
+  | "features"
+  | "howToPlay"
+  | "gallery"
+  | "news"
+  | "faqComments"
+  | "footer";
 
 interface AboutState {
   title: string;
@@ -38,6 +49,10 @@ interface LandingSettingsState {
   faqTitle: string;
   commentsTitle: string;
   emailKontak: string;
+  footerNavTitle: string;
+  footerContactTitle: string;
+  footerTagline: string;
+  footerLinks: FooterLinkItem[];
 }
 
 const defaultSettings: LandingSettingsState = {
@@ -53,6 +68,10 @@ const defaultSettings: LandingSettingsState = {
   faqTitle: "",
   commentsTitle: "",
   emailKontak: "",
+  footerNavTitle: "",
+  footerContactTitle: "",
+  footerTagline: "",
+  footerLinks: DEFAULT_FOOTER_LINKS,
 };
 
 const defaultAbout: AboutState = {
@@ -100,8 +119,13 @@ const SECTIONS: Array<{
   },
   {
     key: "faqComments",
-    title: "FAQ, Komentar & Kontak",
-    desc: "Judul FAQ, judul komentar, serta email kontak footer",
+    title: "FAQ & Komentar",
+    desc: "Judul FAQ dan judul seksi komentar komunitas",
+  },
+  {
+    key: "footer",
+    title: "Footer",
+    desc: "Judul kolom, daftar tautan navigasi footer, email kontak, & tagline",
   },
 ];
 
@@ -148,6 +172,10 @@ export function LandingContentManager() {
         faqTitle: d.faqTitle || "",
         commentsTitle: d.commentsTitle || "",
         emailKontak: d.emailKontak || "",
+        footerNavTitle: d.footerNavTitle || "",
+        footerContactTitle: d.footerContactTitle || "",
+        footerTagline: d.footerTagline || "",
+        footerLinks: parseFooterLinks(d.footerLinks) ?? DEFAULT_FOOTER_LINKS,
       });
 
       const a = (aboutJson.data?.about || null) as Partial<AboutState> | null;
@@ -235,6 +263,14 @@ export function LandingContentManager() {
       faqTitle: formData.faqTitle.trim() || "Pertanyaan yang sering muncul",
       commentsTitle: formData.commentsTitle.trim() || "Bagaimana pendapatmu?",
       emailKontak: formData.emailKontak.trim(),
+      footerNavTitle: formData.footerNavTitle.trim(),
+      footerContactTitle: formData.footerContactTitle.trim(),
+      footerTagline: formData.footerTagline.trim(),
+      footerLinks: JSON.stringify(
+        formData.footerLinks
+          .map((l) => ({ label: l.label.trim(), href: l.href.trim() }))
+          .filter((l) => l.label.length > 0 && l.href.length > 0),
+      ),
     };
 
     try {
@@ -697,6 +733,200 @@ export function LandingContentManager() {
                     {formErrors.emailKontak && (
                       <p className={adminErrorClass}>
                         {formErrors.emailKontak[0]}
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {activeSection === "footer" && (
+                <>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="footerNavTitle"
+                        className={adminLabelClass}
+                      >
+                        Judul Kolom Tautan
+                      </label>
+                      <input
+                        id="footerNavTitle"
+                        type="text"
+                        value={formData.footerNavTitle}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            footerNavTitle: e.target.value,
+                          })
+                        }
+                        placeholder="Jelajahi"
+                        className={adminInputClass}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="footerContactTitle"
+                        className={adminLabelClass}
+                      >
+                        Judul Kolom Kontak
+                      </label>
+                      <input
+                        id="footerContactTitle"
+                        type="text"
+                        value={formData.footerContactTitle}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            footerContactTitle: e.target.value,
+                          })
+                        }
+                        placeholder="Kontak"
+                        className={adminInputClass}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="footerEmailKontak"
+                      className={adminLabelClass}
+                    >
+                      Email Kontak Resmi
+                    </label>
+                    <input
+                      id="footerEmailKontak"
+                      type="email"
+                      value={formData.emailKontak}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          emailKontak: e.target.value,
+                        })
+                      }
+                      placeholder="halo@baren.game"
+                      className={adminInputClass}
+                    />
+                    {formErrors.emailKontak && (
+                      <p className={adminErrorClass}>
+                        {formErrors.emailKontak[0]}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="footerTagline" className={adminLabelClass}>
+                      Tagline Bawah Footer
+                    </label>
+                    <input
+                      id="footerTagline"
+                      type="text"
+                      value={formData.footerTagline}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          footerTagline: e.target.value,
+                        })
+                      }
+                      placeholder="Dibuat dengan semangat Nusantara 🇮🇩"
+                      className={adminInputClass}
+                    />
+                  </div>
+
+                  <div>
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className={adminLabelClass}>
+                        Daftar Tautan Footer ({formData.footerLinks.length}/12)
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFormData({
+                              ...formData,
+                              footerLinks: DEFAULT_FOOTER_LINKS,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-50"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Reset Default
+                        </button>
+                        <button
+                          type="button"
+                          disabled={formData.footerLinks.length >= 12}
+                          onClick={() =>
+                            setFormData({
+                              ...formData,
+                              footerLinks: [
+                                ...formData.footerLinks,
+                                { label: "", href: "/#" },
+                              ],
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50"
+                        >
+                          <Plus className="h-3 w-3" />
+                          Tambah Tautan
+                        </button>
+                      </div>
+                    </div>
+
+                    {formData.footerLinks.length === 0 ? (
+                      <p className="rounded-xl border border-dashed border-zinc-200 p-4 text-center text-xs text-zinc-500">
+                        Tidak ada tautan — kolom tautan di footer akan
+                        disembunyikan agar lebih ringkas.
+                      </p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {formData.footerLinks.map((link, idx) => (
+                          <div
+                            key={idx}
+                            className="flex flex-col gap-2 rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 sm:flex-row sm:items-center"
+                          >
+                            <input
+                              type="text"
+                              value={link.label}
+                              onChange={(e) => {
+                                const next = [...formData.footerLinks];
+                                next[idx] = { ...link, label: e.target.value };
+                                setFormData({ ...formData, footerLinks: next });
+                              }}
+                              placeholder="Label (mis. Tentang)"
+                              className={`${adminInputClass} sm:flex-1`}
+                            />
+                            <input
+                              type="text"
+                              value={link.href}
+                              onChange={(e) => {
+                                const next = [...formData.footerLinks];
+                                next[idx] = { ...link, href: e.target.value };
+                                setFormData({ ...formData, footerLinks: next });
+                              }}
+                              placeholder="URL atau anchor (mis. /#tentang)"
+                              className={`${adminInputClass} sm:flex-1`}
+                            />
+                            <button
+                              type="button"
+                              aria-label={`Hapus tautan ${link.label || idx + 1}`}
+                              onClick={() =>
+                                setFormData({
+                                  ...formData,
+                                  footerLinks: formData.footerLinks.filter(
+                                    (_, i) => i !== idx,
+                                  ),
+                                })
+                              }
+                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-red-200 text-red-600 transition-colors hover:bg-red-50"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {formErrors.footerLinks && (
+                      <p className={adminErrorClass}>
+                        {formErrors.footerLinks[0]}
                       </p>
                     )}
                   </div>

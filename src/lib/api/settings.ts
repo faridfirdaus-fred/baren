@@ -42,6 +42,10 @@ export type SettingsBranding = {
   contactEmailLabel: string | null;
   contactSocialTitle: string | null;
   contactSocialEmptyMessage: string | null;
+  footerNavTitle: string | null;
+  footerLinks: string | null;
+  footerContactTitle: string | null;
+  footerTagline: string | null;
 };
 
 export type LandingSettings = SettingsBranding;
@@ -76,6 +80,10 @@ const KEY_OF = {
   contactEmailLabel: "contact_email_label",
   contactSocialTitle: "contact_social_title",
   contactSocialEmptyMessage: "contact_social_empty_message",
+  footerNavTitle: "footer_nav_title",
+  footerLinks: "footer_links",
+  footerContactTitle: "footer_contact_title",
+  footerTagline: "footer_tagline",
 } as const;
 
 type SettingsKey = keyof typeof KEY_OF;

@@ -27,7 +27,7 @@ export function LatestNews({ items, title, ctaLabel }: Props) {
     <ScrollRevealWrapper>
       <section
         id="berita"
-        className="relative w-full overflow-hidden bg-[#faf6ee] py-16 text-[#2f180a] sm:py-24"
+        className="relative w-full overflow-hidden bg-[#f2eadc] py-16 text-[#2f180a] sm:py-24"
       >
         <div className="container-baren">
           <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
@@ -39,7 +39,7 @@ export function LatestNews({ items, title, ctaLabel }: Props) {
             </div>
             <Link
               href="/berita"
-              className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-[#2f180a]/15 bg-white px-5 py-2.5 text-sm font-black uppercase tracking-wider text-[#c83820] shadow-sm transition-all hover:text-[#a72d18] hover:shadow sm:self-auto"
+              className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-[#2f180a]/15 bg-[#faf6ee] px-5 py-2.5 text-sm font-black uppercase tracking-wider text-[#c83820] shadow-sm transition-all hover:text-[#a72d18] hover:shadow sm:self-auto"
             >
               {resolvedCta}
               <ArrowUpRight className="h-4 w-4" />
@@ -57,7 +57,7 @@ export function LatestNews({ items, title, ctaLabel }: Props) {
                 <Link
                   key={item.id}
                   href={`/berita/${item.slug}`}
-                  className="group flex flex-col rounded-3xl border-2 border-[#2f180a]/12 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl sm:p-5"
+                  className="group flex flex-col rounded-3xl border-2 border-[#2f180a]/12 bg-[#faf6ee] p-4 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl sm:p-5"
                 >
                   <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-2xl bg-[#2f180a]">
                     <Image
