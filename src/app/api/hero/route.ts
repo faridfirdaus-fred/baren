@@ -2,6 +2,7 @@
 
 import { asc, eq } from "drizzle-orm";
 
+import { auth } from "@/auth";
 import { getDb } from "@/db";
 import { hero, heroBanners } from "@/db/schema";
 import { requireAdminResponse } from "@/lib/api/guard";
@@ -92,10 +93,28 @@ function bannerLister(db: Db): { list(): Promise<BannerRow[]> } {
   };
 }
 
-/** Publik: hero terbit + banners berurutan. */
+/** Publik: hero terbit + banners berurutan; admin: termasuk draf & isPublished. */
 export async function GET(): Promise<Response> {
   try {
     const db = getDb();
+    const session = await auth().catch(() => null);
+    const isAdmin =
+      (session?.user as { role?: string } | undefined)?.role === "admin";
+    if (isAdmin) {
+      const [row, banners] = await Promise.all([
+        heroStore(db).get(),
+        bannerLister(db).list(),
+      ]);
+      return fromResult({
+        ok: true,
+        data: {
+          hero: row ? { ...row, isPublished: row.isPublished === 1 } : null,
+          banners: [...banners].sort(
+            (a, b) => a.sortOrder - b.sortOrder || a.id - b.id,
+          ),
+        },
+      });
+    }
     return fromResult({
       ok: true,
       data: await readPublicHome(heroStore(db), bannerLister(db)),

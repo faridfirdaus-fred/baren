@@ -74,12 +74,22 @@ export function HeroManager() {
         return;
       }
       if (json.data?.hero) {
+        const h = json.data.hero as HeroData & { isPublished?: boolean | number };
         setFormData({
-          ...json.data.hero,
-          backgroundUrl:
-            json.data.hero.backgroundUrl || "/media/hero-poster.jpg",
-          primaryCtaLabel: json.data.hero.primaryCtaLabel || "Gabung Wishlist",
-          primaryCtaUrl: json.data.hero.primaryCtaUrl || "#daftar",
+          title: h.title ?? "",
+          subtitle: h.subtitle ?? "",
+          backgroundUrl: h.backgroundUrl || "/media/hero-poster.jpg",
+          videoUrl: h.videoUrl ?? "",
+          primaryCtaLabel: h.primaryCtaLabel || "Gabung Wishlist",
+          primaryCtaUrl: h.primaryCtaUrl || "#daftar",
+          secondaryCtaLabel: h.secondaryCtaLabel ?? "",
+          secondaryCtaUrl: h.secondaryCtaUrl ?? "",
+          isPublished:
+            typeof h.isPublished === "boolean"
+              ? h.isPublished
+              : h.isPublished === 0
+                ? false
+                : true,
         });
       }
     } catch (err) {
@@ -121,11 +131,15 @@ export function HeroManager() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
+          title: formData.title,
+          subtitle: formData.subtitle,
           backgroundUrl: formData.backgroundUrl || "/media/hero-poster.jpg",
-          videoUrl: formData.videoUrl.trim() || "/media/hero-loop.mp4",
+          videoUrl: (formData.videoUrl ?? "").trim() || "/media/hero-loop.mp4",
           primaryCtaLabel: formData.primaryCtaLabel || "Gabung Wishlist",
           primaryCtaUrl: formData.primaryCtaUrl || "#daftar",
+          secondaryCtaLabel: formData.secondaryCtaLabel,
+          secondaryCtaUrl: formData.secondaryCtaUrl,
+          isPublished: Boolean(formData.isPublished),
         }),
       });
       const json = (await res.json()) as ApiResponse;
@@ -133,12 +147,11 @@ export function HeroManager() {
       if (!json.ok) {
         if (json.fields) {
           setFormErrors(json.fields);
-        } else {
-          setToast({
-            message: json.message || "Gagal menyimpan hero",
-            type: "error",
-          });
         }
+        setToast({
+          message: json.message || "Gagal menyimpan hero",
+          type: "error",
+        });
         return;
       }
 
