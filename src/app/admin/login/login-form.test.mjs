@@ -35,7 +35,8 @@ describe("Admin Login Page & Form (Split Nusantara)", async () => {
 
   it("menampilkan banner utuh tanpa terpotong dan kartu form putih", () => {
     assert.match(pageSource, /Kembali ke Situs/);
-    assert.match(pageSource, /baren-mark\.svg/);
+    assert.match(pageSource, /baren-logo\.webp/);
+    assert.doesNotMatch(pageSource, /baren-mark\.svg/);
     assert.match(pageSource, /baren-village-keyart\.jpg/);
     assert.match(pageSource, /object-contain/);
     assert.match(pageSource, /bg-white/);

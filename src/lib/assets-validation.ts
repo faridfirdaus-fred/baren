@@ -17,6 +17,7 @@ export const IMAGE_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
+  "image/gif",
 ] as const;
 
 export const SVG_MIME_TYPE = "image/svg+xml" as const;
@@ -28,6 +29,7 @@ export const EXTENSION_TO_MIME: Record<string, string> = {
   jpeg: "image/jpeg",
   png: "image/png",
   webp: "image/webp",
+  gif: "image/gif",
   svg: "image/svg+xml",
   mp4: "video/mp4",
 };
@@ -74,7 +76,7 @@ export function validateAssetRequest(input: {
   }
   const limit = maxBytesForMime(input.mimeType);
   if (limit === null) {
-    return "Tipe berkas tidak didukung. Gunakan JPG, PNG, WebP, SVG (logo/ikon), atau MP4.";
+    return "Tipe berkas tidak didukung. Gunakan JPG, PNG, WebP, GIF, SVG (logo/ikon), atau MP4.";
   }
   if (input.mimeType === SVG_MIME_TYPE && !isSvgPurpose(purpose)) {
     return "SVG hanya diizinkan untuk logo atau ikon.";

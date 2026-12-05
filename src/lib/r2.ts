@@ -23,6 +23,7 @@ const MIME_TO_EXTENSION: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
+  "image/gif": "gif",
   "image/svg+xml": "svg",
   "video/mp4": "mp4",
 };
@@ -32,6 +33,7 @@ const EXTENSION_TO_MIME: Record<string, string> = {
   jpeg: "image/jpeg",
   png: "image/png",
   webp: "image/webp",
+  gif: "image/gif",
   svg: "image/svg+xml",
   mp4: "video/mp4",
 };

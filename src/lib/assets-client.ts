@@ -52,9 +52,9 @@ export type ClientFileCheck = { ok: true } | { ok: false; message: string };
 const ACCEPT_BY_PURPOSE: Record<string, string[]> = {
   gallery: ["image/jpeg", "image/png", "image/webp", "video/mp4"],
   galeri: ["image/jpeg", "image/png", "image/webp", "video/mp4"],
-  hero: ["image/jpeg", "image/png", "image/webp", "video/mp4"],
-  "hero-video": ["video/mp4"],
-  "hero-background": ["image/jpeg", "image/png", "image/webp"],
+  hero: ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4"],
+  "hero-video": ["video/mp4", "image/gif"],
+  "hero-background": ["image/jpeg", "image/png", "image/webp", "image/gif"],
   "how-to-play-video": ["video/mp4"],
   "how-to-play-media": ["image/jpeg", "image/png", "image/webp", "video/mp4"],
   "landing-image": ["image/jpeg", "image/png", "image/webp"],
@@ -80,7 +80,14 @@ export function acceptedAttr(purpose: string): string {
 export function acceptedLabel(purpose: string): string {
   const mimes = acceptedMimeTypes(purpose);
   const labels: string[] = [];
-  if (mimes.some((m) => m.startsWith("image/"))) labels.push("JPG, PNG, WebP");
+  if (
+    mimes.some((m) =>
+      ["image/jpeg", "image/png", "image/webp"].includes(m),
+    )
+  ) {
+    labels.push("JPG, PNG, WebP");
+  }
+  if (mimes.includes("image/gif")) labels.push("GIF");
   if (mimes.includes("image/svg+xml")) labels.push("SVG");
   if (mimes.includes("video/mp4")) labels.push("MP4");
   return labels.join(" / ") || "JPG, PNG, WebP";

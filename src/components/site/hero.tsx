@@ -7,6 +7,7 @@ import { getHeroContent } from "@/lib/hero-content";
 import { getHeroBanners } from "@/lib/hero-banners";
 import { getSiteBranding } from "@/lib/branding";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import { isGifUrl } from "@/lib/hero-media";
 
 export async function Hero() {
   const [content, banners, session, branding] = await Promise.all([
@@ -32,27 +33,38 @@ export async function Hero() {
       ? { label: content.secondaryCtaLabel, href: content.secondaryCtaUrl }
       : null;
 
+  const resolvedVideoSrc =
+    resolvePublicAssetUrl(content.videoSrc) || content.videoSrc;
+  const resolvedPosterSrc =
+    resolvePublicAssetUrl(content.poster) ||
+    content.poster ||
+    "/media/baren-village-keyart.jpg";
+  const isGifBackground = isGifUrl(content.videoSrc);
+
   return (
     <section className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-ink pt-20">
-      <video
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster={
-          resolvePublicAssetUrl(content.poster) ||
-          content.poster ||
-          "/media/baren-village-keyart.jpg"
-        }
-        aria-hidden="true"
-      >
-        <source
-          src={resolvePublicAssetUrl(content.videoSrc) || content.videoSrc}
-          type="video/mp4"
+      {isGifBackground ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={resolvedVideoSrc}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-      </video>
+      ) : (
+        <video
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={resolvedPosterSrc}
+          aria-hidden="true"
+        >
+          <source src={resolvedVideoSrc} type="video/mp4" />
+        </video>
+      )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2f180a]/90 via-[#2f180a]/65 to-[#2f180a]/95" />
       <div className="container-baren flex flex-col items-center py-14 text-center lg:py-20">
         <HeroBrandLogo

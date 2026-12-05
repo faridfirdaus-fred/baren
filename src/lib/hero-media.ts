@@ -26,6 +26,12 @@ export type HeroContent = {
   secondaryCtaUrl: string | null;
 };
 
+/** Cek apakah URL mengarah ke animasi GIF. */
+export function isGifUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  return /\.gif(?:[?#]|$)/i.test(url.trim());
+}
+
 /** URL admin hanya dipakai bila https:// atau path lokal /... */
 export function isValidMediaUrl(url: string | null | undefined): boolean {
   if (!url) return false;

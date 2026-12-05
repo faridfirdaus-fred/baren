@@ -15,6 +15,7 @@ import {
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import { isGifUrl } from "@/lib/hero-media";
 
 interface HeroData {
   title: string;
@@ -83,7 +84,8 @@ export function HeroManager() {
           primaryCtaLabel: h.primaryCtaLabel || "Gabung Wishlist",
           primaryCtaUrl: h.primaryCtaUrl || "#daftar",
           secondaryCtaLabel: h.secondaryCtaLabel ?? "",
-          secondaryCtaUrl: h.secondaryCtaUrl ?? "",
+          secondaryCtaUrl:
+            h.secondaryCtaUrl === "#" ? "" : (h.secondaryCtaUrl ?? ""),
           isPublished:
             typeof h.isPublished === "boolean"
               ? h.isPublished
@@ -419,28 +421,40 @@ export function HeroManager() {
 
           <div className="border-t border-zinc-100 pt-3">
             <span className={adminLabelClass}>
-              Video Gameplay Latar (MP4 Opsional)
+              Video / Animasi Latar (MP4 / GIF Opsional)
             </span>
             {formData.videoUrl.trim() ? (
               <div className="mb-2.5 space-y-2">
-                <video
-                  src={
-                    resolvePublicAssetUrl(formData.videoUrl) ||
-                    formData.videoUrl
-                  }
-                  preload="metadata"
-                  muted
-                  playsInline
-                  controls
-                  className="max-h-36 w-full rounded-xl border border-zinc-200"
-                  aria-label="Pratinjau video hero"
-                />
+                {isGifUrl(formData.videoUrl) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={
+                      resolvePublicAssetUrl(formData.videoUrl) ||
+                      formData.videoUrl
+                    }
+                    alt="Pratinjau animasi GIF hero"
+                    className="max-h-36 w-full rounded-xl border border-zinc-200 object-cover"
+                  />
+                ) : (
+                  <video
+                    src={
+                      resolvePublicAssetUrl(formData.videoUrl) ||
+                      formData.videoUrl
+                    }
+                    preload="metadata"
+                    muted
+                    playsInline
+                    controls
+                    className="max-h-36 w-full rounded-xl border border-zinc-200"
+                    aria-label="Pratinjau video hero"
+                  />
+                )}
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, videoUrl: "" })}
                   className="text-xs font-medium text-red-600 hover:underline"
                 >
-                  Hapus video (pakai gambar saja)
+                  Hapus video / animasi (pakai gambar saja)
                 </button>
               </div>
             ) : null}
