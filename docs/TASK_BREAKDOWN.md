@@ -52,7 +52,8 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 | **E17**   | **Panduan Skenario QA CMS Admin**                      | P0        | 3        | Done     | 100%     | FR-ADM-01..32, NFR-MNT-01/03                                     |
 | **E18**   | **Perbaikan Integrasi CMS & Sinkronisasi Publik**      | P0        | 14       | Done     | 100%     | FR-ADM-08/15/20/21/31, FR-PUB-01/08/12/26, NFR-MNT-03            |
 | **E19**   | **Revisi Desain Putih Minimalis, CMS Simpel & Event**  | P0        | 21       | Done     | 100%     | DG-01..10, FR-ADM-01/07..25, FR-PUB-01..16, NFR-ACC-01           |
-| **Total** |                                                        |           | **419**  | **Done** | **100%** |                                                                  |
+| **E20**   | **Logo Admin, FAQ & Hero**                             | P0        | 6        | Done     | 100%     | FR-ADM-08/09/20, FR-PUB-01/15, DG-01/08, NFR-ACC/PRF/USE/MNT-03  |
+| **Total** |                                                        |           | **425**  | **Done** | **100%** |                                                                  |
 
 > **Progress dihitung:** jumlah SP task `Done` ÷ total SP epik × 100%.
 
@@ -418,11 +419,27 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 
 ---
 
+## E20 — Logo Admin, Penyederhanaan FAQ & Perbaikan Hero (Issue #11)
+
+**Tujuan:** Memakai aset logo BAREN resmi yang dioptimalkan pada area admin, menghapus tindakan FAQ yang redundan, serta menyelaraskan logo Hero publik dengan Branding dinamis tanpa mengubah perilaku Hero lain.
+
+**Sumber acuan:** [`docs/superpowers/plans/archive/2026-12-05-logo-admin-faq-hero.md`](superpowers/plans/archive/2026-12-05-logo-admin-faq-hero.md), [GitHub Issue #11](https://github.com/faridfirdaus-fred/baren/issues/11).
+
+| ID    | Task                               | Detail                                                                                                                | FR/Terkait                                    | Prio | SP  | Dep     | Status | Catatan                                                                                                                                                   |
+| ----- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---- | --- | ------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E20-1 | Logo bawaan Panel Admin            | Optimalkan/nama aset logo BAREN; pakai pada login dan seluruh shell admin; jadikan fallback branding publik yang sama | FR-ADM-08, DG-08, NFR-PRF-03                  | P0   | 2   | E19-2/3 | Done   | 2026-12-05: `baren-logo.webp` 512×384/52 KB, diterapkan di login + shell admin dan fallback publik; lint/typecheck/format/build/preview lulus.            |
+| E20-2 | Hapus tombol FAQ redundan          | Hapus tombol **Pertanyaan Baru**; pertahankan form Tambah/Edit FAQ dan semua perilaku CRUD                            | FR-ADM-20, NFR-ACC-01                         | P1   | 1   | E19-4   | Done   | 2026-12-05: tombol dan impor `Plus` dihapus; form Tambah/Edit dan route guard tetap diverifikasi.                                                         |
+| E20-3 | Logo Hero dinamis dan proporsional | Hero memakai logo Branding dengan fallback aset baru, rata tengah, responsif; perilaku Hero lain tidak berubah        | FR-PUB-01/15, FR-ADM-09, DG-01/08, NFR-USE-01 | P0   | 3   | E20-1   | Done   | 2026-12-05: Hero memakai Branding CMS, fallback saat aset gagal dimuat, dan visual 390/1280 px tanpa overflow; lint/typecheck/format/build/preview lulus. |
+
+**Kriteria Selesai E20:** Logo admin baru tampil proporsional pada login/sidebar/topbar/drawer; logo CMS publik tetap dinamis pada header/footer/Hero; tombol FAQ redundan hilang sementara form CRUD tetap berfungsi; Hero responsif 360–1920 px tanpa overflow; lint, typecheck, format, build, serta uji terdampak lulus.
+
+---
+
 ## 2. Matriks Ketertelusuran (Requirement → Task)
 
 | Requirement                                              | Task Utama                         |
 | -------------------------------------------------------- | ---------------------------------- |
-| FR-PUB-01/02                                             | E6-1, E12-5                        |
+| FR-PUB-01/02                                             | E6-1, E12-5, E20-3                 |
 | FR-PUB-03                                                | E6-2                               |
 | FR-PUB-04                                                | E6-3                               |
 | FR-PUB-05                                                | E6-4                               |
@@ -437,7 +454,7 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 | FR-ADM-31 (baru: hapus komentar)                         | E13-2/3, E15-3, E16-3              |
 | FR-PUB-13                                                | E7-4                               |
 | FR-PUB-14                                                | E7-5                               |
-| FR-PUB-15                                                | E5-2                               |
+| FR-PUB-15                                                | E5-2, E20-3                        |
 | FR-PUB-16                                                | E5-3, E12-6                        |
 | FR-PUB-17                                                | E5-4                               |
 | FR-PUB-18                                                | E11-4                              |
@@ -453,13 +470,13 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 | FR-ADM-05                                                | E2-5                               |
 | FR-ADM-06                                                | E2-6                               |
 | FR-ADM-07                                                | E8-1, E16-2, E16-4                 |
-| FR-ADM-08                                                | E8-2                               |
-| FR-ADM-09/10                                             | E8-3                               |
+| FR-ADM-08                                                | E8-2, E20-1                        |
+| FR-ADM-09/10                                             | E8-3, E20-3                        |
 | FR-ADM-11/12                                             | E8-4, E16-1                        |
 | FR-ADM-13/14                                             | E8-5                               |
 | FR-ADM-15/16/17                                          | E4-2/3/6, E8-6                     |
 | FR-ADM-18/19                                             | E8-7, E15-1, E15-2                 |
-| FR-ADM-20                                                | E8-8                               |
+| FR-ADM-20                                                | E8-8, E20-2                        |
 | FR-ADM-21/22/23                                          | E8-9                               |
 | FR-ADM-24                                                | E3-9, E8-11                        |
 | FR-ADM-25                                                | E3-9                               |
@@ -474,21 +491,21 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 | EI-04/05/06                                              | E4-1/2/3                           |
 | EI-07                                                    | E7-6                               |
 | EI-08                                                    | E11-1                              |
-| DG-01                                                    | E12-5                              |
+| DG-01                                                    | E12-5, E20-3                       |
 | DG-02                                                    | E12-1                              |
 | DG-03                                                    | E12-2                              |
 | DG-04                                                    | E12-3                              |
 | DG-05                                                    | E12-5, E12-4                       |
 | DG-06                                                    | E12-6                              |
 | DG-07                                                    | E12-7                              |
-| DG-08                                                    | E12-4                              |
+| DG-08                                                    | E12-4, E20-1, E20-3                |
 | DG-09/10                                                 | E12-8                              |
 | NFR-PRF-01/02                                            | E9-1                               |
-| NFR-PRF-03                                               | E4-4, E9-2                         |
-| NFR-USE-01                                               | E5-5                               |
+| NFR-PRF-03                                               | E4-4, E9-2, E20-1                  |
+| NFR-USE-01                                               | E5-5, E20-3                        |
 | NFR-USE-02                                               | E9-4                               |
 | NFR-USE-03                                               | E11-10                             |
-| NFR-ACC-01                                               | E9-3, E12-8, E16-2                 |
+| NFR-ACC-01                                               | E9-3, E12-8, E16-2, E20-2          |
 | NFR-CMP-01                                               | E10-4                              |
 | NFR-SEC-01                                               | E2-2                               |
 | NFR-SEC-02                                               | E3-9                               |
@@ -499,7 +516,7 @@ Dokumen ini menjabarkan pekerjaan teknis dari **docs/PRD.md** dan **docs/SRS.md*
 | NFR-SEC-07                                               | E11-10                             |
 | NFR-MNT-01                                               | E10-7, E17-1                       |
 | NFR-MNT-02                                               | E1-5                               |
-| NFR-MNT-03                                               | E0-1, E0-7, E16-6, E17-1           |
+| NFR-MNT-03                                               | E0-1, E0-7, E16-6, E17-1, E20-1..3 |
 | NFR-DEP-01                                               | E0-3, E10-6                        |
 
 ---
@@ -529,6 +546,7 @@ E12 (Design System) berjalan paralel, mulai setelah E0-2 ───────�
 
 | Tanggal    | Task ID                    | Ringkasan                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Referensi (commit/PR)                                                                                                                           |
 | ---------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-05 | E20-1..3                   | Issue #11 selesai: sumber logo baru dioptimalkan dari PNG 1,7 MB menjadi `public/brand/baren-logo.webp` 512×384 (52 KB), dipakai login/shell admin dan fallback Branding; tombol FAQ redundan dihapus; Hero memakai logo Branding CMS dengan fallback ketika aset gagal dimuat. Visual diverifikasi pada 390 px dan 1280 px; 27 unit test, lint, typecheck, Prettier, Next build, serta OpenNext preview lulus.                                                                    | [Issue #11](https://github.com/faridfirdaus-fred/baren/issues/11)                                                                               |
 | 2026-11-27 | E19-1..6                   | Revisi developer game BAREN: tema Putih Modern Minimalis di Panel Admin & Situs Publik, kartu login admin proporsional (logo 32px), ekstraksi 18 aset asli game/karakter/event BAREN, penyederhanaan seluruh form CMS ke Master-Detail 2 kolom setara Jagoan, pembersihan placeholder 5v5/komentar palsu, serta dukungan galeri multi-foto dokumentasi event di `/admin/news` & `/berita/[slug]`. Verifikasi 251 unit test, eslint, tsc, prettier, Next.js & OpenNext build lolos. | `src/app/`, `src/components/`, `src/lib/news-gallery.ts`, `public/art/`                                                                         |
 | 2026-11-23 | FIX-BERITA-JAGOAN          | Perbaikan error 500 /berita (hapus runtime edge warisan & direct DB fetch slug), aktivasi rute sitemap.xml & /faq di OpenNext, serta penambahan modul Kelola Jagoan (/admin/characters & /admin/jagoan) lengkap dengan upload R2 & seeder bawaan.                                                                                                                                                                                                                                  | `src/app/berita/`, `src/app/admin/characters/`, `src/components/admin/characters-manager.tsx`                                                   |
 | 2026-11-23 | COPY-AUDIT                 | Audit dan penyempurnaan copywriting: eliminasi istilah teknis ("ke R2", "metadata", "record", "basis data", "eyebrow", dsb.) pada seluruh pesan notifikasi, label formulir, teks bantuan, dan antarmuka admin/publik agar ramah pengguna.                                                                                                                                                                                                                                          | `src/app/admin/`, `src/components/admin/`, `src/lib/`                                                                                           |

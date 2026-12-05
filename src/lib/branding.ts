@@ -24,7 +24,7 @@ export type SiteBranding = {
 const FALLBACK_BRANDING: SiteBranding = {
   brandName: site.name,
   tagline: site.tagline,
-  logoSrc: "/brand/baren-mark.svg",
+  logoSrc: "/brand/baren-logo.webp",
   faviconUrl: "/icon.svg",
   contactEmail: site.email,
 };

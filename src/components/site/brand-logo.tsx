@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import { displayBrandImageSrc } from "@/lib/brand-image";
 
 function isOptimizable(src: string): boolean {
   if (src.startsWith("/")) return true;
@@ -33,27 +37,34 @@ export function BrandLogo({
   className?: string;
 }) {
   const resolvedSrc = resolvePublicAssetUrl(src) || src;
-  if (isOptimizable(resolvedSrc)) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const displaySrc = displayBrandImageSrc(resolvedSrc, failedSrc);
+
+  if (isOptimizable(displaySrc)) {
     return (
       <Image
-        src={resolvedSrc}
+        key={displaySrc}
+        src={displaySrc}
         alt=""
         width={size}
         height={size}
         className={className}
         style={{ width: size, height: size }}
         unoptimized
+        onError={() => setFailedSrc(resolvedSrc)}
       />
     );
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={resolvedSrc}
+      key={displaySrc}
+      src={displaySrc}
       alt=""
       width={size}
       height={size}
       className={`shrink-0 ${className}`}
+      onError={() => setFailedSrc(resolvedSrc)}
     />
   );
 }

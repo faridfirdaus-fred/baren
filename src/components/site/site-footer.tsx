@@ -26,7 +26,7 @@ export function SiteFooter({
   brandName = site.name,
   brandDescription = site.description,
   contactEmail = site.email,
-  logoSrc = "/brand/baren-mark.svg",
+  logoSrc = "/brand/baren-logo.webp",
   socialLinks,
 }: SiteFooterProps) {
   const icons = {

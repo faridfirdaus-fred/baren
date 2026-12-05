@@ -6,7 +6,6 @@ import {
   ArrowUp,
   ExternalLink,
   Pencil,
-  Plus,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -273,25 +272,15 @@ export function FaqManager() {
             Atur daftar pertanyaan umum yang sering ditanyakan calon pemain.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
-          <a
-            href="/#faq"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={adminButtonClass("secondary", "md")}
-          >
-            <ExternalLink className="h-4 w-4 text-zinc-400" />
-            <span>Lihat di Beranda</span>
-          </a>
-          <button
-            type="button"
-            onClick={() => resetForm()}
-            className={adminButtonClass("primary", "md")}
-          >
-            <Plus className="h-4 w-4" />
-            <span>Pertanyaan Baru</span>
-          </button>
-        </div>
+        <a
+          href="/#faq"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={adminButtonClass("secondary", "md")}
+        >
+          <ExternalLink className="h-4 w-4 text-zinc-400" />
+          <span>Lihat di Beranda</span>
+        </a>
       </header>
 
       {error && (

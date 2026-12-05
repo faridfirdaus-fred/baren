@@ -16,6 +16,7 @@ Seluruh isu di bawah ini juga telah dibuat dan dipetakan secara resmi ke dalam *
 |  4  | [#8](https://github.com/faridfirdaus-fred/baren/issues/8)   | Perubahan data dari panel admin tidak tersinkronisasi ke situs publik akibat static caching         | Bug / Sync     |    P0     | Resolved | `src/app/(site)/page.tsx`<br>`src/lib/landing-content.ts`<br>`src/app/api/*/route.ts`                            |
 |  5  | [#9](https://github.com/faridfirdaus-fred/baren/issues/9)   | Aset Galeri tersimpan di panel admin namun tidak muncul pada situs publik                           | Bug / Content  |    P0     | Resolved | `src/app/(site)/page.tsx`<br>`src/components/site/gallery-section.tsx`<br>`src/components/site/gallery-grid.tsx` |
 |  6  | [#10](https://github.com/faridfirdaus-fred/baren/issues/10) | Seksi FAQ tidak muncul pada situs publik dan tautan navigasi FAQ tidak merespons                    | Bug / UX       |    P0     | Resolved | `src/components/site/faq-accordion.tsx`<br>`src/content/baren.ts`<br>`src/app/(site)/page.tsx`                   |
+|  7  | [#11](https://github.com/faridfirdaus-fred/baren/issues/11) | Logo admin resmi, penghapusan tombol FAQ redundan, dan logo Hero dinamis proporsional               | Bug / UX       |    P0     | Resolved | `public/brand/`<br>`src/app/admin/`<br>`src/components/admin/faq-manager.tsx`<br>`src/components/site/hero.tsx`  |
 
 ---
 
@@ -261,6 +262,44 @@ Penguji menyampaikan: _"halaman faq belom muncul di pengguna"_. Dua pertanyaan F
 2. Gunakan judul fallback default (_"PERTANYAAN UMUM"_) jika `faqTitle` belum diatur.
 3. Pastikan `page.tsx` berstatus `force-dynamic` agar item FAQ dari database langsung tampil.
 4. (Opsional / Rekomendasi): Buat halaman mandiri `src/app/faq/page.tsx` (`/faq`) untuk pengalaman akses konten tanya-jawab yang lebih komprehensif.
+
+---
+
+## 7. Issue #11 — Logo Admin, Tombol FAQ Redundan, dan Logo Hero
+
+**GitHub Issue:** [#11](https://github.com/faridfirdaus-fred/baren/issues/11)
+
+**Label:** `bug`, `enhancement` | **Prioritas:** P0 (Kritis)
+
+**Plan:** [`2026-12-05-logo-admin-faq-hero.md`](superpowers/plans/archive/2026-12-05-logo-admin-faq-hero.md)
+
+### A. Gejala Masalah
+
+1. Logo kecil pada login, sidebar, topbar, dan drawer admin masih memakai `baren-mark.svg`, bukan aset logo BAREN resmi baru yang disediakan mitra.
+2. Tombol **Pertanyaan Baru** di header `/admin/faq` tidak menghasilkan tampilan baru. Form **Tambah FAQ** sudah langsung tersedia pada halaman yang sama sehingga kontrol tersebut redundan.
+3. Logo Hero publik memakai berkas wordmark yang terpisah dan hard-coded. Hasilnya tidak selaras dengan logo Branding CMS serta arahan agar logo tampil proporsional di tengah Hero.
+
+### B. Analisis Akar Masalah
+
+1. **Sumber fallback terpecah:** login dan shell admin mereferensikan `/brand/baren-mark.svg`, sementara Hero mereferensikan `/brand/baren-wordmark.png`; keduanya tidak terhubung ke `getSiteBranding()`.
+2. **Aksi tanpa tujuan baru:** `resetForm()` dari tombol FAQ hanya mengosongkan form yang sudah aktif. Fungsi reset itu tetap diperlukan untuk Batal, sesudah penyimpanan, dan saat item edit dihapus; hanya tombol header yang tidak diperlukan.
+3. **Pertanyaan kompresi lokasi tampilan:** ukuran gambar ditentukan saat render melalui CSS/`next/image`, bukan dari berkas sumber terpisah. Membuat file per navbar/login/Hero akan memperbanyak aset tanpa kebutuhan fungsional.
+
+### C. Keputusan dan Rencana Perbaikan
+
+1. Optimalkan `/home/faridfred/Pictures/2.png` menjadi satu fallback transparan `public/brand/baren-logo.webp` (maksimum 512 px, WebP kualitas 0,85), lalu gunakan di seluruh konteks admin.
+2. Pertahankan logo Situs Publik dinamis dari `site_settings.logo_url`; fallback-nya menggunakan aset baru yang sama. Tidak ada input logo khusus Panel Admin.
+3. Hapus tombol dan impor `Plus` yang redundan pada `FaqManager`, tanpa mengubah form Tambah/Edit maupun API FAQ.
+4. Teruskan `logoSrc` branding ke `Hero`, ganti wordmark hard-coded dengan logo informatif yang berada di tengah serta responsif. Video, CTA, carousel, dan status terbit tidak diubah.
+5. Verifikasi desktop/mobile, perubahan Branding yang tampil di Hero/header/footer, serta lint/typecheck/format/build sebelum menandai selesai.
+
+### D. Hasil Perbaikan (2026-12-05)
+
+- Aset baru `public/brand/baren-logo.webp` dihasilkan dari logo yang disediakan mitra (512×384, alpha, 52 KB) dan dipakai di login serta semua konteks shell admin.
+- Header, footer, dan Hero tetap memakai Branding CMS; bila URL aset gagal dimuat, semua tampilan kembali ke aset lokal baru tanpa menampilkan gambar rusak.
+- Tombol **Pertanyaan Baru** serta impor `Plus` dihapus. Form Tambah/Edit FAQ dan operasi CRUD tetap dipertahankan.
+- Hero diverifikasi pada 390 px dan 1280 px: logo berada di tengah, proporsional, dan tidak ada gulir horizontal. Login admin diverifikasi pada 390 px dan 1280 px; akses anonim ke `/admin/faq` tetap diarahkan ke login.
+- Lolos 27 unit test fokus, ESLint, `tsc --noEmit`, Prettier, Next.js build, serta OpenNext preview (`/api/health` 200).
 
 ---
 

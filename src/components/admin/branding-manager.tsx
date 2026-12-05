@@ -50,7 +50,7 @@ const brandingFormSchema = z.object({
     .refine(isValidBrandUrl, "URL favicon harus diawali https://."),
 });
 
-const DEFAULT_LOGO = "/brand/baren-mark.svg";
+const DEFAULT_LOGO = "/brand/baren-logo.webp";
 const DEFAULT_FAVICON = "/icon.svg";
 
 export function AdminBrandingManager() {

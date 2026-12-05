@@ -22,7 +22,7 @@ export type SiteHeaderProps = {
  */
 export function SiteHeader({
   brandName = site.name,
-  logoSrc = "/brand/baren-mark.svg",
+  logoSrc = "/brand/baren-logo.webp",
   accountSlot,
 }: SiteHeaderProps) {
   const pathname = usePathname();

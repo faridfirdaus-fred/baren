@@ -1,18 +1,19 @@
-import Image from "next/image";
-
 import { auth } from "@/auth";
 import { CtaButton } from "@/components/site/cta-button";
+import { HeroBrandLogo } from "@/components/site/hero-brand-logo";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { joinWishlistAction } from "@/components/site/actions";
 import { getHeroContent } from "@/lib/hero-content";
 import { getHeroBanners } from "@/lib/hero-banners";
+import { getSiteBranding } from "@/lib/branding";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
 
 export async function Hero() {
-  const [content, banners, session] = await Promise.all([
+  const [content, banners, session, branding] = await Promise.all([
     getHeroContent(),
     getHeroBanners(),
     auth().catch(() => null),
+    getSiteBranding(),
   ]);
 
   if (!content) {
@@ -54,14 +55,9 @@ export async function Hero() {
       </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2f180a]/90 via-[#2f180a]/65 to-[#2f180a]/95" />
       <div className="container-baren flex flex-col items-center py-14 text-center lg:py-20">
-        {/* 3D BAREN Wordmark */}
-        <Image
-          src="/brand/baren-wordmark.png"
-          width={533}
-          height={100}
-          priority
-          alt="BAREN"
-          className="h-auto w-[clamp(180px,26vw,340px)] drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+        <HeroBrandLogo
+          src={branding.logoSrc}
+          alt={`Logo ${branding.brandName}`}
         />
 
         <h1 className="mt-6 max-w-3xl text-xl font-black uppercase tracking-wide text-[#faf6ee] drop-shadow-sm sm:text-2xl">

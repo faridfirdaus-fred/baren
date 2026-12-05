@@ -212,11 +212,11 @@ export default function AdminLayout({
         </button>
         <div className="flex items-center gap-2">
           <NextImage
-            src="/brand/baren-mark.svg"
+            src="/brand/baren-logo.webp"
             alt=""
             width={24}
             height={24}
-            className="h-6 w-6 rounded-md"
+            className="h-6 w-6 rounded-md object-contain"
           />
           <span className="text-sm font-bold tracking-tight text-zinc-900">
             BAREN Admin
@@ -246,11 +246,11 @@ export default function AdminLayout({
             className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-zinc-900"
           >
             <NextImage
-              src="/brand/baren-mark.svg"
+              src="/brand/baren-logo.webp"
               alt=""
               width={26}
               height={26}
-              className="h-6.5 w-6.5 rounded-md"
+              className="h-6.5 w-6.5 rounded-md object-contain"
             />
             <span>BAREN</span>
             <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500">
@@ -301,11 +301,11 @@ export default function AdminLayout({
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-zinc-100 px-4">
               <div className="flex items-center gap-2">
                 <NextImage
-                  src="/brand/baren-mark.svg"
+                  src="/brand/baren-logo.webp"
                   alt=""
                   width={24}
                   height={24}
-                  className="h-6 w-6 rounded-md"
+                  className="h-6 w-6 rounded-md object-contain"
                 />
                 <span className="text-sm font-bold text-zinc-900">
                   BAREN Admin

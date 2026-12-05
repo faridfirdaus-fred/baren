@@ -90,11 +90,12 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
               <div className="mb-6 flex flex-col items-center text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2f180a] p-2 shadow-md">
                   <Image
-                    src="/brand/baren-mark.svg"
+                    src="/brand/baren-logo.webp"
                     alt="Logo BAREN"
-                    width={32}
-                    height={32}
+                    width={512}
+                    height={384}
                     priority
+                    className="h-8 w-8 object-contain"
                   />
                 </div>
                 <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#10b981]/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#059669]">
