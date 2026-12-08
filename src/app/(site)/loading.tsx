@@ -133,7 +133,7 @@ export default function SiteLoading() {
           </div>
           <Skeleton
             variant="light"
-            className="mx-auto mb-12 aspect-video w-full max-w-4xl rounded-3xl"
+            className="mb-12 aspect-video w-full rounded-3xl"
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {[1, 2, 3].map((i) => (

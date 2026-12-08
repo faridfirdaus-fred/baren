@@ -23,7 +23,7 @@ export default async function FaqPage() {
 
   return (
     <div className="bg-[#faf6ee] pt-28 pb-20 text-[#2f180a] sm:pt-32">
-      <div className="container-baren max-w-4xl">
+      <div className="container-baren">
         <div className="mb-10 border-b border-[#2f180a]/12 pb-6">
           <Link
             href="/#faq"

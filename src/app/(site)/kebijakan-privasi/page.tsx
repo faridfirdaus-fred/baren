@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="bg-[#2f180a] pt-28 pb-20 text-[#faf6ee] lg:pt-32 lg:pb-24">
       <div className="container-baren">
-        <div className="mx-auto max-w-3xl">
+        <div className="w-full">
           <Link
             href="/"
             className="text-sm font-semibold uppercase tracking-wider text-ember hover:underline"

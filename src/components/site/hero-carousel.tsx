@@ -59,7 +59,7 @@ export function HeroCarousel({ banners }: { banners: HeroBannerItem[] }) {
 
   if (!geser) {
     return (
-      <figure className="mt-10 w-full max-w-5xl">
+      <figure className="mt-10 w-full">
         <div className="relative aspect-video overflow-hidden bg-ink-700">
           <R2Image
             src={banners[0].imageUrl}
@@ -95,7 +95,7 @@ export function HeroCarousel({ banners }: { banners: HeroBannerItem[] }) {
           sebelumnya();
         }
       }}
-      className="mt-10 w-full max-w-5xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+      className="mt-10 w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
     >
       <p className="sr-only">
         Gunakan tombol panah kiri dan kanan untuk berpindah banner.

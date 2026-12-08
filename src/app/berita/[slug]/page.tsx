@@ -68,7 +68,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-[#f2eadc] pt-28 pb-20 text-[#2f180a] sm:pt-32">
-      <article className="container-baren max-w-4xl">
+      <article className="container-baren">
         <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#8c7b6d]">
           <Link href="/berita" className="text-[#c83820] hover:text-[#a72d18]">
             &larr; Semua Berita

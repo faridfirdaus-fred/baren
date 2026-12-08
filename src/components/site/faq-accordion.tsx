@@ -53,7 +53,7 @@ export function FaqAccordion({
   const displayItems = items.length > 0 ? items : DEFAULT_FAQ;
 
   const listContent = (
-    <div className="mx-auto flex max-w-3xl flex-col gap-3.5 sm:gap-4">
+    <div className="flex w-full flex-col gap-3.5 sm:gap-4">
       {displayItems.map((f, i) => {
         const open = openIndex === i;
         return (

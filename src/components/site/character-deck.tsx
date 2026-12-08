@@ -150,11 +150,11 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`relative flex min-h-[420px] items-center justify-center touch-pan-y ${
+          className={`relative mx-auto flex min-h-[420px] w-full max-w-md items-center justify-center touch-pan-y md:max-w-[940px] ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          <div className="flex w-full max-w-4xl items-center justify-center gap-4 sm:gap-6">
+          <div className="flex w-full items-center justify-center gap-4 sm:gap-6">
             {visibleIndices.map((idx) => {
               const item = items[idx];
               if (!item) return null;
@@ -211,7 +211,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                 type="button"
                 onClick={prevChar}
                 aria-label="Geser jagoan sebelumnya"
-                className="absolute top-1/2 left-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:left-4"
+                className="absolute top-1/2 left-0 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:left-1"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -219,7 +219,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                 type="button"
                 onClick={nextChar}
                 aria-label="Geser jagoan selanjutnya"
-                className="absolute top-1/2 right-1 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:right-4"
+                className="absolute top-1/2 right-0 z-30 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-[#faf6ee] text-zinc-800 shadow-md transition-all hover:bg-[#f2eadc] sm:right-1"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
