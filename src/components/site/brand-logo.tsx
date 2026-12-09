@@ -48,8 +48,8 @@ export function BrandLogo({
         alt=""
         width={size}
         height={size}
-        className={className}
-        style={{ width: size, height: size }}
+        className={`shrink-0 object-contain ${className}`}
+        style={{ width: "auto", height: size, maxWidth: size * 3 }}
         unoptimized
         onError={() => setFailedSrc(resolvedSrc)}
       />
@@ -63,7 +63,8 @@ export function BrandLogo({
       alt=""
       width={size}
       height={size}
-      className={`shrink-0 ${className}`}
+      style={{ width: "auto", height: size, maxWidth: size * 3 }}
+      className={`shrink-0 object-contain ${className}`}
       onError={() => setFailedSrc(resolvedSrc)}
     />
   );

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
+import { LoginBrandLogo } from "@/components/admin/login-brand-logo";
 import { AdminLoginForm } from "@/components/admin/login-form";
+import { getSiteBranding } from "@/lib/branding";
 
 export const dynamic = "force-dynamic";
 
@@ -25,8 +27,12 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
     // Tanpa DB/env saat build: tampilkan form login saja.
   }
 
-  const params = searchParams ? await searchParams : undefined;
+  const [params, branding] = await Promise.all([
+    searchParams ? searchParams : Promise.resolve(undefined),
+    getSiteBranding(),
+  ]);
   const accessDenied = params?.error === "AksesDitolak";
+  const logoAlt = `Logo ${branding.brandName}`;
 
   return (
     <main className="relative flex min-h-dvh w-full overflow-x-clip bg-[#faf6ee] text-[#2f180a]">
@@ -44,11 +50,9 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
           <div className="absolute inset-0 bg-gradient-to-br from-[#2f180a]/85 via-[#1f1007]/80 to-[#150b04]/95" />
 
           <div className="relative z-10 mx-auto flex w-full max-w-lg items-center justify-center">
-            <Image
-              src="/brand/baren-logo.webp"
-              alt="Logo BAREN"
-              width={512}
-              height={384}
+            <LoginBrandLogo
+              src={branding.logoSrc}
+              alt={logoAlt}
               priority
               sizes="(min-width: 1024px) 512px, 100vw"
               className="h-auto w-full object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
@@ -70,11 +74,9 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
           <div className="mx-auto my-auto w-full max-w-md">
             {/* Logo ringkas di layar kecil/tablet */}
             <div className="mb-6 flex justify-center lg:hidden">
-              <Image
-                src="/brand/baren-logo.webp"
-                alt="Logo BAREN"
-                width={512}
-                height={384}
+              <LoginBrandLogo
+                src={branding.logoSrc}
+                alt={logoAlt}
                 priority
                 sizes="(max-width: 1024px) 256px, 512px"
                 className="h-auto w-56 object-contain drop-shadow-md sm:w-64"
@@ -105,13 +107,13 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
                 href="/"
                 className="text-xs font-bold text-[#8c7b6d] transition-colors hover:text-[#c83820]"
               >
-                Bukan admin? Kembali ke situs BAREN
+                Bukan admin? Kembali ke situs {branding.brandName}
               </Link>
             </div>
           </div>
 
           <div className="pt-6 text-center text-xs text-[#8c7b6d]">
-            <span>BAREN &copy; 2026. Hak cipta dilindungi.</span>
+            <span>{branding.brandName} &copy; 2026. Hak cipta dilindungi.</span>
           </div>
         </div>
       </div>
