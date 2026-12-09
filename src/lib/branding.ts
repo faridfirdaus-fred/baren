@@ -12,6 +12,10 @@ import { toBranding } from "@/lib/api/settings";
 import { isEmail } from "@/lib/validation/email";
 import { site } from "@/content/baren";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import {
+  appendVersionParam,
+  DEFAULT_BRAND_LOGO_SRC,
+} from "@/lib/branding-metadata";
 
 export type SiteBranding = {
   brandName: string;
@@ -24,8 +28,8 @@ export type SiteBranding = {
 const FALLBACK_BRANDING: SiteBranding = {
   brandName: site.name,
   tagline: site.tagline,
-  logoSrc: "/brand/baren-logo.webp",
-  faviconUrl: "/icon.svg",
+  logoSrc: DEFAULT_BRAND_LOGO_SRC,
+  faviconUrl: DEFAULT_BRAND_LOGO_SRC,
   contactEmail: site.email,
 };
 
@@ -50,24 +54,28 @@ export async function getSiteBranding(): Promise<SiteBranding> {
   try {
     const db = getDb();
     const rows = await db
-      .select({ key: siteSettings.key, value: siteSettings.value })
+      .select({
+        key: siteSettings.key,
+        value: siteSettings.value,
+        updatedAt: siteSettings.updatedAt,
+      })
       .from(siteSettings);
     const branding = toBranding(
       rows.map((r) => ({ key: r.key, value: r.value })),
     );
     const namaGame = branding.namaGame?.trim();
     const tagline = branding.tagline?.trim();
+    const logoSrc = isHttpsUrl(branding.logoUrl)
+      ? resolvePublicAssetUrl(branding.logoUrl) || branding.logoUrl
+      : FALLBACK_BRANDING.logoSrc;
+    const logoRow = rows.find((r) => r.key === "logo_url");
+    const logoVersion =
+      logoRow?.updatedAt instanceof Date ? logoRow.updatedAt.getTime() : null;
     return {
       brandName: namaGame ? namaGame : FALLBACK_BRANDING.brandName,
       tagline: tagline ? tagline : FALLBACK_BRANDING.tagline,
-      logoSrc: isHttpsUrl(branding.logoUrl)
-        ? resolvePublicAssetUrl(branding.logoUrl) || branding.logoUrl
-        : FALLBACK_BRANDING.logoSrc,
-      faviconUrl: isHttpsUrl(branding.faviconUrl)
-        ? resolvePublicAssetUrl(branding.faviconUrl) || branding.faviconUrl
-        : isHttpsUrl(branding.logoUrl)
-          ? resolvePublicAssetUrl(branding.logoUrl) || branding.logoUrl
-          : FALLBACK_BRANDING.faviconUrl,
+      logoSrc,
+      faviconUrl: appendVersionParam(logoSrc, logoVersion),
       contactEmail: isEmail(branding.emailKontak)
         ? branding.emailKontak
         : FALLBACK_BRANDING.contactEmail,

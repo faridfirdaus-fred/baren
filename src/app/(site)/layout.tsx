@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { getSiteBranding } from "@/lib/branding";
 import { resolveFooterCopy } from "@/lib/landing-content";
 import { getSocialItems } from "@/lib/links-content";
@@ -10,25 +8,6 @@ import { WishlistMenu } from "@/components/site/wishlist-menu";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-
-export async function generateMetadata(): Promise<Metadata> {
-  const branding = await getSiteBranding();
-  const iconUrl = branding.faviconUrl;
-  return {
-    title: `${branding.brandName} | Party Game Lokal 2 vs 2`,
-    description: branding.tagline,
-    icons: {
-      icon: [{ url: iconUrl }],
-      shortcut: iconUrl,
-      apple: branding.logoSrc || iconUrl,
-    },
-    openGraph: {
-      title: `${branding.brandName} | Party Game Lokal 2 vs 2`,
-      description: branding.tagline,
-      images: [branding.logoSrc],
-    },
-  };
-}
 
 export default async function SiteLayout({
   children,

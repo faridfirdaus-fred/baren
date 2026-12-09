@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
  */
 export function revalidateSite(paths: string[] = ["/", "/faq", "/berita"]) {
   try {
+    revalidatePath("/", "layout");
     for (const p of paths) {
       revalidatePath(p);
     }

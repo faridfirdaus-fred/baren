@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { getSiteBranding } from "@/lib/branding";
+import { buildSiteMetadata } from "@/lib/branding-metadata";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,32 +24,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "BAREN | Party Game Lokal 2 vs 2 Nusantara",
-  description:
-    "Party game lokal 2 vs 2 terinspirasi permainan tradisional Baren atau Bebentengan. Lari, sembunyi, dan rebut benteng lawan bersama sahabatmu!",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL || "https://baren.fdiraf77.workers.dev",
-  ),
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    title: "BAREN | Party Game Lokal 2 vs 2 Nusantara",
-    description:
-      "Party game lokal 2 vs 2 terinspirasi permainan tradisional Baren atau Bebentengan. Lari, sembunyi, dan rebut benteng lawan bersama sahabatmu!",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico" },
-    ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const branding = await getSiteBranding();
+  return buildSiteMetadata(branding, process.env.NEXT_PUBLIC_BASE_URL);
+}
 
 export default function RootLayout({
   children,
