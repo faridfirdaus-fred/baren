@@ -3,8 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowUpRight, ExternalLink, Globe } from "lucide-react";
 
-import { auth, signOut } from "@/auth";
-import { AdminAccountForm } from "@/components/admin/account-form";
+import { auth } from "@/auth";
 import { adminButtonClass } from "@/components/admin/button-styles";
 import { RecentComments } from "@/components/admin/recent-comments";
 import { getDb } from "@/db";
@@ -138,6 +137,7 @@ export default async function AdminDashboardPage() {
     { href: "/admin/landing", label: "Judul & Teks Seksi" },
     { href: "/admin/branding", label: "Branding" },
     { href: "/admin/links", label: "Tautan Sosial" },
+    { href: "/admin/account", label: "Pengaturan Akun" },
     { href: "/admin/wishlist", label: "Wishlist" },
     { href: "/admin/comments", label: "Komentar" },
   ];
@@ -250,22 +250,6 @@ export default async function AdminDashboardPage() {
           ))}
         </ul>
       </nav>
-
-      <AdminAccountForm
-        name={session.user.name ?? ""}
-        email={(session.user as { email?: string }).email ?? ""}
-      />
-
-      <form
-        action={async () => {
-          "use server";
-          await signOut({ redirectTo: "/admin/login" });
-        }}
-      >
-        <button type="submit" className={adminButtonClass("secondary", "md")}>
-          Keluar
-        </button>
-      </form>
     </section>
   );
 }

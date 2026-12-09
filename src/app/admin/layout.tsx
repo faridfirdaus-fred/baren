@@ -22,6 +22,7 @@ import {
   PlaySquare,
   Share2,
   Sparkles,
+  UserCog,
   Users,
   X,
 } from "lucide-react";
@@ -73,6 +74,7 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/admin/branding", label: "Branding", icon: Palette },
       { href: "/admin/links", label: "Tautan Sosial", icon: Share2 },
+      { href: "/admin/account", label: "Pengaturan Akun", icon: UserCog },
     ],
   },
 ];
