@@ -6,6 +6,7 @@ import {
   ArrowDown,
   ArrowUp,
   ExternalLink,
+  GripVertical,
   Info,
   Pencil,
   Plus,
@@ -26,6 +27,7 @@ import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
 import { DEFAULT_HOW_TO_PLAY_STEPS } from "@/lib/how-to-play-defaults";
+import { getChangedStepOrders, reorderSteps } from "@/lib/how-to-play-order";
 
 interface HowToPlayStep {
   id: number;
@@ -76,6 +78,9 @@ export function HowToPlayManager() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [reordering, setReordering] = useState(false);
+  const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [toast, setToast] = useState<{
     message: string;
@@ -298,22 +303,33 @@ export function HowToPlayManager() {
     setIsModalOpen(true);
   };
 
-  const moveStep = async (idx: number, dir: "up" | "down") => {
-    const target = dir === "up" ? idx - 1 : idx + 1;
-    if (target < 0 || target >= displayedSteps.length) return;
-    const next = [...displayedSteps];
-    [next[idx], next[target]] = [next[target], next[idx]];
+  const persistReorder = async (fromIdx: number, toIdx: number) => {
+    if (
+      submitting ||
+      reordering ||
+      fromIdx === toIdx ||
+      fromIdx < 0 ||
+      toIdx < 0 ||
+      fromIdx >= displayedSteps.length ||
+      toIdx >= displayedSteps.length
+    ) {
+      return;
+    }
+
+    const previous = displayedSteps;
+    const next = reorderSteps(previous, fromIdx, toIdx);
 
     if (isUsingDefaults) {
       setSubmitting(true);
+      setReordering(true);
       try {
-        for (const [i, s] of next.entries()) {
+        for (const s of next) {
           const res = await postStep({
-            step: i + 1,
+            step: s.step,
             title: s.title,
             description: s.description || "",
             mediaUrl: s.mediaUrl || "",
-            sortOrder: i,
+            sortOrder: s.sortOrder,
           });
           if (!res.ok) {
             setToast({
@@ -330,24 +346,33 @@ export function HowToPlayManager() {
         setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
       } finally {
         setSubmitting(false);
+        setReordering(false);
       }
       return;
     }
 
+    const changed = getChangedStepOrders(previous, next);
+    if (changed.length === 0) return;
+
     setSteps(next);
+    setReordering(true);
     try {
       const results = await Promise.all(
-        next.map(async (s, i) => {
-          const res = await fetch(`/api/how-to-play/steps/${s.id}`, {
+        changed.map(async (item) => {
+          const res = await fetch(`/api/how-to-play/steps/${item.id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ step: i + 1, sortOrder: i }),
+            body: JSON.stringify({
+              step: item.step,
+              sortOrder: item.sortOrder,
+            }),
           });
           const json = (await res.json()) as ApiResponse;
           return res.ok && json.ok;
         }),
       );
       if (results.some((ok) => !ok)) {
+        setSteps(previous);
         setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
         await loadData();
         return;
@@ -355,9 +380,65 @@ export function HowToPlayManager() {
       setToast({ message: "Urutan langkah diperbarui", type: "success" });
       await loadData();
     } catch {
+      setSteps(previous);
       setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
       await loadData();
+    } finally {
+      setReordering(false);
     }
+  };
+
+  const moveStep = async (idx: number, dir: "up" | "down") => {
+    const target = dir === "up" ? idx - 1 : idx + 1;
+    await persistReorder(idx, target);
+  };
+
+  const handleDragStart = (
+    e: React.DragEvent<HTMLDivElement>,
+    idx: number,
+    stepKey: string,
+  ) => {
+    if (submitting || reordering || displayedSteps.length <= 1) {
+      e.preventDefault();
+      return;
+    }
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", stepKey);
+    setDraggedIdx(idx);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>, idx: number) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    if (draggedIdx !== null && draggedIdx !== idx && dragOverIdx !== idx) {
+      setDragOverIdx(idx);
+    }
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>, idx: number) => {
+    if (
+      dragOverIdx === idx &&
+      !e.currentTarget.contains(e.relatedTarget as Node | null)
+    ) {
+      setDragOverIdx(null);
+    }
+  };
+
+  const handleDrop = async (
+    e: React.DragEvent<HTMLDivElement>,
+    dropIdx: number,
+  ) => {
+    e.preventDefault();
+    const fromIdx = draggedIdx;
+    setDraggedIdx(null);
+    setDragOverIdx(null);
+    if (fromIdx === null || fromIdx === dropIdx) return;
+    await persistReorder(fromIdx, dropIdx);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedIdx(null);
+    setDragOverIdx(null);
   };
 
   const handleDeleteStep = async () => {
@@ -553,10 +634,19 @@ export function HowToPlayManager() {
 
       {/* Daftar Langkah Bermain */}
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Langkah ({displayedSteps.length})
-          </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Daftar Langkah ({displayedSteps.length})
+            </h2>
+            {displayedSteps.length > 1 && (
+              <span className="text-xs text-zinc-400">
+                {reordering
+                  ? "• Menyimpan urutan..."
+                  : "• Tahan dan seret kartu untuk mengubah urutan"}
+              </span>
+            )}
+          </div>
           {isUsingDefaults && (
             <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200/80">
               Menggunakan langkah bawaan beranda
@@ -569,28 +659,81 @@ export function HowToPlayManager() {
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <p>
               Saat ini beranda menampilkan 4 langkah bawaan. Klik langkah mana
-              saja untuk langsung mengedit, mengubah urutan, atau menghapus —
-              perubahan otomatis disimpan ke database.
+              saja untuk langsung mengedit, tahan dan seret untuk mengubah
+              urutan, atau hapus — perubahan otomatis disimpan ke database.
             </p>
           </div>
         )}
 
         {displayedSteps.map((item, idx) => {
+          const stepKey = isUsingDefaults ? `default-${idx}` : String(item.id);
           const isSelected =
             isModalOpen &&
             (isUsingDefaults
               ? editingDefaultIndex === idx
               : editingStepId === item.id);
+          const canDrag =
+            displayedSteps.length > 1 && !submitting && !reordering;
+          const isDragging = draggedIdx === idx;
+          const isDropTarget =
+            dragOverIdx === idx && draggedIdx !== null && draggedIdx !== idx;
+          const dropPosition =
+            isDropTarget && draggedIdx !== null
+              ? draggedIdx > idx
+                ? "above"
+                : "below"
+              : null;
           return (
             <div
-              key={isUsingDefaults ? `default-${idx}` : item.id}
+              key={stepKey}
+              draggable={canDrag}
+              onDragStart={(e) => handleDragStart(e, idx, stepKey)}
+              onDragOver={(e) => handleDragOver(e, idx)}
+              onDragLeave={(e) => handleDragLeave(e, idx)}
+              onDrop={(e) => void handleDrop(e, idx)}
+              onDragEnd={handleDragEnd}
               onClick={() => handleEditStep(item, idx)}
-              className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
+              className={`relative flex select-none items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
+                canDrag
+                  ? "cursor-grab active:cursor-grabbing"
+                  : "cursor-pointer"
+              } ${
                 isSelected
                   ? "border-zinc-900 ring-2 ring-zinc-900/10"
                   : "border-zinc-200 hover:border-zinc-300"
+              } ${
+                isDragging
+                  ? "scale-[0.99] border-zinc-400 bg-zinc-50 opacity-50"
+                  : ""
+              } ${
+                isDropTarget
+                  ? "border-dashed border-zinc-900 bg-zinc-50/70"
+                  : ""
               }`}
             >
+              {dropPosition === "above" && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 -top-1.5 h-0.5 rounded-full bg-zinc-900"
+                />
+              )}
+              {dropPosition === "below" && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 -bottom-1.5 h-0.5 rounded-full bg-zinc-900"
+                />
+              )}
+
+              {displayedSteps.length > 1 && (
+                <div
+                  className="shrink-0 p-1 text-zinc-400 transition-colors hover:text-zinc-700"
+                  title="Tahan dan seret untuk mengubah urutan"
+                  aria-hidden="true"
+                >
+                  <GripVertical className="h-4 w-4" />
+                </div>
+              )}
+
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-sm font-bold text-zinc-900">
                 {String(item.step).padStart(2, "0")}
               </div>
@@ -601,6 +744,7 @@ export function HowToPlayManager() {
                     src={resolvePublicAssetUrl(item.mediaUrl) || item.mediaUrl}
                     alt=""
                     fill
+                    draggable={false}
                     className="object-cover"
                     unoptimized
                   />
@@ -628,25 +772,31 @@ export function HowToPlayManager() {
               <div className="flex shrink-0 flex-col gap-1">
                 <button
                   type="button"
-                  disabled={idx === 0 || submitting}
+                  disabled={idx === 0 || submitting || reordering}
                   onClick={(e) => {
                     e.stopPropagation();
                     void moveStep(idx, "up");
                   }}
                   className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
                   title="Naikkan langkah"
+                  aria-label={`Naikkan langkah ${item.title}`}
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  disabled={idx === displayedSteps.length - 1 || submitting}
+                  disabled={
+                    idx === displayedSteps.length - 1 ||
+                    submitting ||
+                    reordering
+                  }
                   onClick={(e) => {
                     e.stopPropagation();
                     void moveStep(idx, "down");
                   }}
                   className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
                   title="Turunkan langkah"
+                  aria-label={`Turunkan langkah ${item.title}`}
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -655,19 +805,20 @@ export function HowToPlayManager() {
               <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
-                  disabled={submitting}
+                  disabled={submitting || reordering}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleEditStep(item, idx);
                   }}
                   className={adminButtonClass("secondary", "icon-sm")}
                   title="Edit langkah"
+                  aria-label={`Edit langkah ${item.title}`}
                 >
                   <Pencil className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  disabled={submitting}
+                  disabled={submitting || reordering}
                   onClick={(e) => {
                     e.stopPropagation();
                     setDeleteTarget({
@@ -678,6 +829,7 @@ export function HowToPlayManager() {
                   }}
                   className={adminButtonClass("danger", "icon-sm")}
                   title="Hapus langkah"
+                  aria-label={`Hapus langkah ${item.title}`}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
