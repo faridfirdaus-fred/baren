@@ -65,7 +65,7 @@ export function SiteFooter({
           >
             <div className="flex items-center gap-3">
               <BrandLogo src={logoSrc} size={42} />
-              <span className="text-2xl font-black uppercase tracking-wider text-[#faf6ee]">
+              <span className="font-display text-2xl font-black uppercase tracking-wider text-[#faf6ee]">
                 {brandName}
               </span>
             </div>

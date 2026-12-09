@@ -393,15 +393,15 @@ Tabel berikut memuat garis besar entitas yang disimpan pada Neon Postgres. Ranca
 
 Sesuai revisi mitra pengembang game (v1.4), gaya visual Situs Publik dan Panel Admin menganut estetika **Putih Modern Minimalis (Modern Minimalist Light)** yang bersih, mudah dibaca, dan menonjolkan aset visual asli permainan BAREN.
 
-| ID    | Pedoman                                                                                                                                    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| DG-01 | Layout hero modern bersih dengan bingkai/latar video atau gambar gameplay beresolusi tinggi serta judul yang menonjol dan proporsional.    |
-| DG-02 | Palet warna putih modern minimalis (`#ffffff` / `#f8fafc`), teks gelap kontras tinggi (`#0f172a`), dan satu warna aksen utama (`#c83820`). |
-| DG-03 | Tipografi sans-serif modern yang bersih dan mudah dibaca (Plus Jakarta Sans / Inter) dengan hierarki ukuran jelas.                         |
-| DG-04 | Tombol CTA modern tegas dengan sudut membulat rapi (`rounded-xl` / `rounded-full`) dan umpan balik hover/fokus jelas.                      |
-| DG-05 | Struktur seksi berbasis ruang putih lega dan kartu berbatas tipis; formulir CMS memakai pola Master-Detail ringkas setara modul Jagoan.    |
-| DG-06 | Navigasi atas putih kaca (_glassmorphism_) yang menempel rapi saat digulir dan berfungsi lintas halaman.                                   |
-| DG-07 | Animasi halus pada transisi seksi dan hover elemen (tidak berlebihan, menjaga performa NFR-PRF).                                           |
-| DG-08 | Kartu konten (fitur, berita/event, galeri, karakter) dengan rasio gambar konsisten menggunakan visual asli game & event BAREN.             |
-| DG-09 | Tetap mematuhi C-01 (bahasa Indonesia), C-02 (mobile-first), dan NFR-ACC-01 (aksesibilitas).                                               |
-| DG-10 | Tidak menyalin aset berhak cipta milik pihak ketiga; seluruh placeholder memakai aset resmi game dan dokumentasi event BAREN.              |
+| ID    | Pedoman                                                                                                                                                                                        |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DG-01 | Layout hero modern bersih dengan bingkai/latar video atau gambar gameplay beresolusi tinggi serta judul yang menonjol dan proporsional.                                                        |
+| DG-02 | Palet warna putih modern minimalis (`#ffffff` / `#f8fafc`), teks gelap kontras tinggi (`#0f172a`), dan satu warna aksen utama (`#c83820`).                                                     |
+| DG-03 | Tipografi ekspresif & modern dengan **Bricolage Grotesque** untuk judul publik (`--font-display`) dan **Inter** untuk teks isi serta panel admin (`--font-sans`) dengan hierarki ukuran jelas. |
+| DG-04 | Tombol CTA modern tegas dengan sudut membulat rapi (`rounded-xl` / `rounded-full`) dan umpan balik hover/fokus jelas.                                                                          |
+| DG-05 | Struktur seksi berbasis ruang putih lega dan kartu berbatas tipis; formulir CMS memakai pola Master-Detail ringkas setara modul Jagoan.                                                        |
+| DG-06 | Navigasi atas putih kaca (_glassmorphism_) yang menempel rapi saat digulir dan berfungsi lintas halaman.                                                                                       |
+| DG-07 | Animasi halus pada transisi seksi dan hover elemen (tidak berlebihan, menjaga performa NFR-PRF).                                                                                               |
+| DG-08 | Kartu konten (fitur, berita/event, galeri, karakter) dengan rasio gambar konsisten menggunakan visual asli game & event BAREN.                                                                 |
+| DG-09 | Tetap mematuhi C-01 (bahasa Indonesia), C-02 (mobile-first), dan NFR-ACC-01 (aksesibilitas).                                                                                                   |
+| DG-10 | Tidak menyalin aset berhak cipta milik pihak ketiga; seluruh placeholder memakai aset resmi game dan dokumentasi event BAREN.                                                                  |

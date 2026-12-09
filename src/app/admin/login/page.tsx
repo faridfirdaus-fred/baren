@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Lock } from "lucide-react";
 
 import { auth } from "@/auth";
 import { AdminLoginForm } from "@/components/admin/login-form";
@@ -84,10 +83,6 @@ export default async function AdminLoginPage({ searchParams }: PageProps) {
 
             <div className="rounded-3xl border-2 border-[#2f180a]/12 bg-white p-7 shadow-xl sm:p-9">
               <div className="mb-6 flex flex-col items-center text-center">
-                <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#10b981]/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#059669]">
-                  <Lock className="h-3 w-3" aria-hidden="true" />
-                  <span>KHUSUS ADMIN</span>
-                </div>
                 <h1 className="text-2xl font-black tracking-tight text-[#2f180a] sm:text-3xl">
                   Masuk Panel Admin
                 </h1>

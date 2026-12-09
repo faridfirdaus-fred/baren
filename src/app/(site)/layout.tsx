@@ -24,7 +24,7 @@ export default async function SiteLayout({
   return (
     <div
       id="top"
-      className="flex min-h-dvh flex-col overflow-x-clip bg-ink text-sand"
+      className="site-public flex min-h-dvh flex-col overflow-x-clip bg-ink text-sand"
     >
       <a
         href="#konten-utama"

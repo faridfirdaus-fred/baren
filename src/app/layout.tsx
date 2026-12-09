@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { getSiteBranding } from "@/lib/branding";
 import { buildSiteMetadata } from "@/lib/branding-metadata";
 import "./globals.css";
@@ -10,17 +10,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-display-custom",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -38,7 +30,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${anton.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${inter.variable} ${bricolageGrotesque.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {children}
