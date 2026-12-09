@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
 export type FaqItem = {
@@ -40,7 +40,6 @@ const DEFAULT_FAQ: FaqItem[] = [
 ];
 
 export function FaqAccordion({
-  eyebrow,
   title,
   items = [],
   hideHeader = false,
@@ -49,7 +48,6 @@ export function FaqAccordion({
   const ref = useScrollReveal<HTMLElement>();
 
   const resolvedTitle = title?.trim() || "Pertanyaan yang sering muncul";
-  const resolvedEyebrow = eyebrow?.trim() || "FAQ";
   const displayItems = items.length > 0 ? items : DEFAULT_FAQ;
 
   const listContent = (
@@ -117,9 +115,6 @@ export function FaqAccordion({
     >
       <div className="container-baren">
         <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
-          <span className="pill-eyebrow">
-            <HelpCircle className="h-3.5 w-3.5" /> {resolvedEyebrow}
-          </span>
           <h2 className="text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
             {resolvedTitle}
           </h2>

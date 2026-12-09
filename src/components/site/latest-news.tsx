@@ -32,7 +32,6 @@ export function LatestNews({ items, title, ctaLabel }: Props) {
         <div className="container-baren">
           <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
             <div className="flex flex-col items-start gap-3">
-              <span className="pill-eyebrow">KABAR TERBARU</span>
               <h2 className="text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
                 {resolvedTitle}
               </h2>

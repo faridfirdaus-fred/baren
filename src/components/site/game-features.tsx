@@ -40,12 +40,10 @@ const DEFAULT_FEATURES: FeatureItem[] = [
 ];
 
 export function GameFeatures({
-  eyebrow,
   title,
   emptyMessage,
   features = [],
 }: GameFeaturesProps) {
-  const resolvedEyebrow = eyebrow?.trim() || "FITUR GAME";
   const resolvedTitle = title?.trim() || "Kenapa BAREN seru dimainkan?";
   const resolvedEmpty =
     emptyMessage?.trim() || "Fitur permainan sedang disiapkan.";
@@ -66,7 +64,6 @@ export function GameFeatures({
       >
         <div className="container-baren">
           <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
-            <span className="pill-eyebrow">{resolvedEyebrow}</span>
             <h2 className="text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
               {resolvedTitle}
             </h2>

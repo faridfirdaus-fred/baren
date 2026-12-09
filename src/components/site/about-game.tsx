@@ -11,7 +11,6 @@ interface AboutGameProps {
 const DEFAULT_TITLE = "Permainan kampung, rasa pesta modern";
 
 export function AboutGame({
-  eyebrow = "TENTANG GAME",
   title = DEFAULT_TITLE,
   description,
   screenshotUrl = "/art/about-art.jpg",
@@ -35,8 +34,6 @@ export function AboutGame({
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Kolom Kiri: Cerita & Info */}
           <div className="flex flex-col items-start gap-6 lg:col-span-7">
-            <span className="pill-eyebrow">{eyebrow}</span>
-
             <h2 className="text-3xl leading-tight font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
               {resolvedTitle}
             </h2>

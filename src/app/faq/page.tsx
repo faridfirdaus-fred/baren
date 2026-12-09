@@ -31,9 +31,6 @@ export default async function FaqPage() {
           >
             &larr; Kembali ke Beranda
           </Link>
-          <div className="mt-3">
-            <span className="pill-eyebrow">FAQ</span>
-          </div>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl">
             {faqCopy.title || "Pertanyaan yang Sering Muncul"}
           </h1>

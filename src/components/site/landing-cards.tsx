@@ -55,12 +55,7 @@ export function LandingCards({ cards }: Props) {
                   </div>
                 )}
                 <div className={card.imageUrl ? "" : "lg:col-span-2"}>
-                  {card.eyebrow && (
-                    <span className="pill-eyebrow mb-4 inline-block">
-                      {card.eyebrow}
-                    </span>
-                  )}
-                  <h2 className="mt-2 text-3xl leading-tight font-black tracking-tight sm:text-4xl lg:text-5xl">
+                  <h2 className="text-3xl leading-tight font-black tracking-tight sm:text-4xl lg:text-5xl">
                     {card.title}
                   </h2>
                   {card.subtitle && (

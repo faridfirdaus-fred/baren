@@ -26,9 +26,6 @@ export default async function NewsIndexPage() {
           >
             &larr; Kembali ke Beranda
           </Link>
-          <div className="mt-3">
-            <span className="pill-eyebrow">KABAR TERBARU</span>
-          </div>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl">
             Berita &amp; Dokumentasi Event
           </h1>

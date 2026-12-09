@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { MessageSquare, Send } from "lucide-react";
+import { Send } from "lucide-react";
 
 import { useScrollReveal } from "@/lib/use-scroll-reveal";
 import { joinWishlistAction } from "@/components/site/actions";
@@ -106,9 +106,6 @@ export function CommentsSection({
     >
       <div className="container-baren">
         <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-16">
-          <span className="pill-eyebrow">
-            <MessageSquare className="h-3.5 w-3.5" /> KOMENTAR
-          </span>
           <h2 className="text-3xl font-extrabold tracking-tight text-[#2f180a] sm:text-4xl lg:text-5xl">
             {resolvedTitle}
           </h2>
