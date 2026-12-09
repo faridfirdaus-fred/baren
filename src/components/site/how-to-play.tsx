@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { ScrollRevealWrapper } from "@/components/site/scroll-reveal-wrapper";
-import type {
-  HowToPlayContent,
-  HowToPlayStep,
-} from "@/lib/how-to-play-content";
+import type { HowToPlayContent } from "@/lib/how-to-play-content";
+import { DEFAULT_HOW_TO_PLAY_STEPS } from "@/lib/how-to-play-defaults";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
 
 type Props = {
@@ -12,50 +10,11 @@ type Props = {
   title?: string | null;
 };
 
-const DEFAULT_STEPS: HowToPlayStep[] = [
-  {
-    id: 1,
-    step: 1,
-    title: "Sentuh Benteng & Ambil Status FRESH",
-    description:
-      "Mulai dari markas timmu untuk mengisi energi FRESH agar bisa mengejar dan menangkap lawan.",
-    mediaUrl: "",
-    sortOrder: 1,
-  },
-  {
-    id: 2,
-    step: 2,
-    title: "Kejar & Tangkap Lawan ke Tahanan",
-    description:
-      "Kejar pemain lawan di arena, tekan tombol Tag untuk memasukkannya ke Zona Tahanan.",
-    mediaUrl: "",
-    sortOrder: 2,
-  },
-  {
-    id: 3,
-    step: 3,
-    title: "Selamatkan Rekan Satu Tim",
-    description:
-      "Sentuh rantai kawan yang tertahan untuk membebaskannya lalu lari kembali ke benteng sendiri.",
-    mediaUrl: "",
-    sortOrder: 3,
-  },
-  {
-    id: 4,
-    step: 4,
-    title: "Rebut Benteng Lawan (BAREN!)",
-    description:
-      "Kuasai benteng lawan atau tahan seluruh anggota tim lawan untuk memenangkan ronde!",
-    mediaUrl: "",
-    sortOrder: 4,
-  },
-];
-
 export function HowToPlay({ content, title }: Props) {
   const resolvedTitle = title?.trim() || "Mudah dipelajari dalam semenit";
 
   const stepsToDisplay =
-    content.steps.length > 0 ? content.steps : DEFAULT_STEPS;
+    content.steps.length > 0 ? content.steps : DEFAULT_HOW_TO_PLAY_STEPS;
 
   return (
     <ScrollRevealWrapper>

@@ -6,9 +6,9 @@ import {
   ArrowDown,
   ArrowUp,
   ExternalLink,
+  Info,
   Pencil,
   Plus,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 import { AssetUploader } from "./asset-uploader";
@@ -25,6 +25,7 @@ import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
+import { DEFAULT_HOW_TO_PLAY_STEPS } from "@/lib/how-to-play-defaults";
 
 interface HowToPlayStep {
   id: number;
@@ -50,36 +51,11 @@ interface ApiResponse {
   fields?: Record<string, string[]>;
 }
 
-const DEFAULT_STEP_SEEDS = [
-  {
-    step: 1,
-    title: "Sentuh Benteng & Ambil Status FRESH",
-    description:
-      "Mulai dari markas timmu untuk mengisi energi FRESH agar bisa mengejar dan menangkap lawan.",
-    mediaUrl: "/art/feature-1.jpg",
-  },
-  {
-    step: 2,
-    title: "Kejar & Tangkap Lawan ke Tahanan",
-    description:
-      "Kejar pemain lawan yang statusnya kalah baru, tekan tombol Tag untuk memasukkannya ke Zona Tahanan.",
-    mediaUrl: "/art/feature-2.jpg",
-  },
-  {
-    step: 3,
-    title: "Bebaskan Rekan Satu Tim",
-    description:
-      "Sentuh rantai teman yang tertangkap untuk melakukan Rescue dan lari kembali ke benteng sendiri.",
-    mediaUrl: "/art/cover-1.jpg",
-  },
-  {
-    step: 4,
-    title: "Rebut Benteng Lawan (BAREN!)",
-    description:
-      "Manfaatkan celah penjagaan untuk menguasai benteng lawan atau tahan seluruh lawan untuk menang!",
-    mediaUrl: "/art/event-match.jpg",
-  },
-];
+interface DeleteTarget {
+  id: number | null;
+  defaultIndex: number | null;
+  title: string;
+}
 
 export function HowToPlayManager() {
   const [steps, setSteps] = useState<HowToPlayStep[]>([]);
@@ -94,25 +70,47 @@ export function HowToPlayManager() {
     sortOrder: 0,
   });
   const [editingStepId, setEditingStepId] = useState<number | null>(null);
+  const [editingDefaultIndex, setEditingDefaultIndex] = useState<number | null>(
+    null,
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [deleteTarget, setDeleteTarget] = useState<{
-    id: number;
-    title: string;
-  } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     type: "success" | "error";
   } | null>(null);
 
+  const isUsingDefaults = steps.length === 0;
+  const displayedSteps: HowToPlayStep[] = isUsingDefaults
+    ? [...DEFAULT_HOW_TO_PLAY_STEPS]
+    : steps;
+
+  const postStep = async (payload: StepFormData): Promise<ApiResponse> => {
+    const res = await fetch("/api/how-to-play/steps", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const json = (await res.json()) as ApiResponse;
+    if (!res.ok || !json.ok) {
+      return {
+        ok: false,
+        message: json.message || "Gagal menyimpan langkah",
+        fields: json.fields,
+      };
+    }
+    return json;
+  };
+
   const loadData = async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/how-to-play");
+      const res = await fetch("/api/how-to-play", { cache: "no-store" });
       const json = (await res.json()) as ApiResponse;
-      if (!json.ok) {
+      if (!res.ok || !json.ok) {
         setError(json.message || "Gagal memuat cara bermain");
         return;
       }
@@ -121,11 +119,13 @@ export function HowToPlayManager() {
       );
       setSteps(loaded);
       setVideoUrl(json.data?.videoUrl || "");
-      if (editingStepId === null) {
+      if (editingStepId === null && editingDefaultIndex === null) {
+        const count =
+          loaded.length > 0 ? loaded.length : DEFAULT_HOW_TO_PLAY_STEPS.length;
         setStepForm((prev) => ({
           ...prev,
-          step: loaded.length + 1,
-          sortOrder: loaded.length,
+          step: count + 1,
+          sortOrder: count,
         }));
       }
     } catch (err) {
@@ -142,7 +142,7 @@ export function HowToPlayManager() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const closeModal = (count = steps.length) => {
+  const closeModal = (count = displayedSteps.length) => {
     setIsModalOpen(false);
     setStepForm({
       step: count + 1,
@@ -152,21 +152,25 @@ export function HowToPlayManager() {
       sortOrder: count,
     });
     setEditingStepId(null);
+    setEditingDefaultIndex(null);
     setFormErrors({});
   };
 
   const startCreateStep = () => {
     setStepForm({
-      step: steps.length + 1,
+      step: displayedSteps.length + 1,
       title: "",
       description: "",
       mediaUrl: "",
-      sortOrder: steps.length,
+      sortOrder: displayedSteps.length,
     });
     setEditingStepId(null);
+    setEditingDefaultIndex(null);
     setFormErrors({});
     setIsModalOpen(true);
   };
+
+  const isEditing = editingStepId !== null || editingDefaultIndex !== null;
 
   const handleStepSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,6 +178,66 @@ export function HowToPlayManager() {
     setSubmitting(true);
 
     try {
+      if (isUsingDefaults) {
+        const payload: StepFormData = {
+          ...stepForm,
+          step: Math.max(1, stepForm.step || 1),
+          sortOrder:
+            editingDefaultIndex !== null
+              ? editingDefaultIndex
+              : DEFAULT_HOW_TO_PLAY_STEPS.length,
+        };
+
+        // Simpan langkah yang sedang diedit/ditambah terlebih dahulu agar validasi
+        // gagal tidak meninggalkan data parsial di database.
+        const primary = await postStep(payload);
+        if (!primary.ok) {
+          if (primary.fields) {
+            setFormErrors(primary.fields);
+          } else {
+            setToast({
+              message: primary.message || "Gagal menyimpan langkah",
+              type: "error",
+            });
+          }
+          return;
+        }
+
+        // Lalu simpan langkah bawaan lainnya agar urutan di landing tetap utuh.
+        for (const [idx, seed] of DEFAULT_HOW_TO_PLAY_STEPS.entries()) {
+          if (idx === editingDefaultIndex) continue;
+          const res = await postStep({
+            step: seed.step,
+            title: seed.title,
+            description: seed.description,
+            mediaUrl: seed.mediaUrl,
+            sortOrder: idx,
+          });
+          if (!res.ok) {
+            setToast({
+              message: res.message || "Sebagian langkah bawaan gagal disimpan",
+              type: "error",
+            });
+            await loadData();
+            return;
+          }
+        }
+
+        setToast({
+          message:
+            editingDefaultIndex !== null
+              ? "Langkah diperbarui"
+              : "Langkah ditambahkan",
+          type: "success",
+        });
+        closeModal(
+          DEFAULT_HOW_TO_PLAY_STEPS.length +
+            (editingDefaultIndex !== null ? 0 : 1),
+        );
+        await loadData();
+        return;
+      }
+
       const url = editingStepId
         ? `/api/how-to-play/steps/${editingStepId}`
         : "/api/how-to-play/steps";
@@ -189,7 +253,7 @@ export function HowToPlayManager() {
       });
       const json = (await res.json()) as ApiResponse;
 
-      if (!json.ok) {
+      if (!res.ok || !json.ok) {
         if (json.fields) {
           setFormErrors(json.fields);
         } else {
@@ -215,7 +279,7 @@ export function HowToPlayManager() {
     }
   };
 
-  const handleEditStep = (item: HowToPlayStep) => {
+  const handleEditStep = (item: HowToPlayStep, index: number) => {
     setStepForm({
       step: item.step,
       title: item.title,
@@ -223,64 +287,116 @@ export function HowToPlayManager() {
       mediaUrl: item.mediaUrl || "",
       sortOrder: item.sortOrder,
     });
-    setEditingStepId(item.id);
+    if (isUsingDefaults) {
+      setEditingStepId(null);
+      setEditingDefaultIndex(index);
+    } else {
+      setEditingStepId(item.id);
+      setEditingDefaultIndex(null);
+    }
     setFormErrors({});
     setIsModalOpen(true);
   };
 
   const moveStep = async (idx: number, dir: "up" | "down") => {
     const target = dir === "up" ? idx - 1 : idx + 1;
-    if (target < 0 || target >= steps.length) return;
-    const next = [...steps];
+    if (target < 0 || target >= displayedSteps.length) return;
+    const next = [...displayedSteps];
     [next[idx], next[target]] = [next[target], next[idx]];
+
+    if (isUsingDefaults) {
+      setSubmitting(true);
+      try {
+        for (const [i, s] of next.entries()) {
+          const res = await postStep({
+            step: i + 1,
+            title: s.title,
+            description: s.description || "",
+            mediaUrl: s.mediaUrl || "",
+            sortOrder: i,
+          });
+          if (!res.ok) {
+            setToast({
+              message: res.message || "Gagal mengubah urutan langkah",
+              type: "error",
+            });
+            await loadData();
+            return;
+          }
+        }
+        setToast({ message: "Urutan langkah diperbarui", type: "success" });
+        await loadData();
+      } catch {
+        setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     setSteps(next);
     try {
-      await Promise.all(
-        next.map((s, i) =>
-          fetch(`/api/how-to-play/steps/${s.id}`, {
+      const results = await Promise.all(
+        next.map(async (s, i) => {
+          const res = await fetch(`/api/how-to-play/steps/${s.id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ step: i + 1, sortOrder: i }),
-          }),
-        ),
+          });
+          const json = (await res.json()) as ApiResponse;
+          return res.ok && json.ok;
+        }),
       );
+      if (results.some((ok) => !ok)) {
+        setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
+        await loadData();
+        return;
+      }
       setToast({ message: "Urutan langkah diperbarui", type: "success" });
       await loadData();
     } catch {
       setToast({ message: "Gagal mengubah urutan langkah", type: "error" });
-    }
-  };
-
-  const handleSeedDefaults = async () => {
-    setSubmitting(true);
-    try {
-      for (const [idx, seed] of DEFAULT_STEP_SEEDS.entries()) {
-        await fetch("/api/how-to-play/steps", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...seed, sortOrder: idx }),
-        });
-      }
-      setToast({
-        message: "4 Langkah bermain bawaan berhasil ditambahkan.",
-        type: "success",
-      });
       await loadData();
-    } catch {
-      setToast({ message: "Gagal menyalin langkah bawaan", type: "error" });
-    } finally {
-      setSubmitting(false);
     }
   };
 
   const handleDeleteStep = async () => {
     if (!deleteTarget) return;
+    setSubmitting(true);
     try {
+      if (deleteTarget.defaultIndex !== null) {
+        const remaining = DEFAULT_HOW_TO_PLAY_STEPS.filter(
+          (_, idx) => idx !== deleteTarget.defaultIndex,
+        );
+        for (const [i, s] of remaining.entries()) {
+          const res = await postStep({
+            step: i + 1,
+            title: s.title,
+            description: s.description,
+            mediaUrl: s.mediaUrl,
+            sortOrder: i,
+          });
+          if (!res.ok) {
+            setToast({
+              message: res.message || "Gagal menghapus langkah",
+              type: "error",
+            });
+            await loadData();
+            return;
+          }
+        }
+        setToast({ message: "Langkah dihapus", type: "success" });
+        if (editingDefaultIndex === deleteTarget.defaultIndex) closeModal();
+        await loadData();
+        return;
+      }
+
+      if (deleteTarget.id === null) return;
       const res = await fetch(`/api/how-to-play/steps/${deleteTarget.id}`, {
         method: "DELETE",
       });
       const json = (await res.json()) as ApiResponse;
-      if (!json.ok) {
+      if (!res.ok || !json.ok) {
         setToast({
           message: json.message || "Gagal menghapus langkah",
           type: "error",
@@ -294,6 +410,7 @@ export function HowToPlayManager() {
       setToast({ message: "Gagal menghapus langkah", type: "error" });
       console.error(err);
     } finally {
+      setSubmitting(false);
       setDeleteTarget(null);
     }
   };
@@ -436,136 +553,138 @@ export function HowToPlayManager() {
 
       {/* Daftar Langkah Bermain */}
       <div className="flex flex-col gap-3">
-          <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Langkah ({steps.length})
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Daftar Langkah ({displayedSteps.length})
           </h2>
+          {isUsingDefaults && (
+            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200/80">
+              Menggunakan langkah bawaan beranda
+            </span>
+          )}
+        </div>
 
-          {steps.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Belum ada langkah tersimpan
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Salin 4 langkah dasar permainan BAREN agar langsung siap diedit.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
+        {isUsingDefaults && (
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <p>
+              Saat ini beranda menampilkan 4 langkah bawaan. Klik langkah mana
+              saja untuk langsung mengedit, mengubah urutan, atau menghapus —
+              perubahan otomatis disimpan ke database.
+            </p>
+          </div>
+        )}
+
+        {displayedSteps.map((item, idx) => {
+          const isSelected =
+            isModalOpen &&
+            (isUsingDefaults
+              ? editingDefaultIndex === idx
+              : editingStepId === item.id);
+          return (
+            <div
+              key={isUsingDefaults ? `default-${idx}` : item.id}
+              onClick={() => handleEditStep(item, idx)}
+              className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
+                isSelected
+                  ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                  : "border-zinc-200 hover:border-zinc-300"
+              }`}
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-sm font-bold text-zinc-900">
+                {String(item.step).padStart(2, "0")}
+              </div>
+
+              {item.mediaUrl && (
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100">
+                  <Image
+                    src={resolvePublicAssetUrl(item.mediaUrl) || item.mediaUrl}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
+                </div>
+              )}
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h3 className="truncate text-sm font-semibold text-zinc-900">
+                    {item.title}
+                  </h3>
+                  {isUsingDefaults && (
+                    <span className="shrink-0 rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600">
+                      Bawaan
+                    </span>
+                  )}
+                </div>
+                {item.description && (
+                  <p className="mt-0.5 line-clamp-2 text-xs text-zinc-500">
+                    {item.description}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex shrink-0 flex-col gap-1">
                 <button
                   type="button"
-                  onClick={handleSeedDefaults}
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
+                  disabled={idx === 0 || submitting}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void moveStep(idx, "up");
+                  }}
+                  className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                  title="Naikkan langkah"
                 >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Salin 4 Langkah Bawaan</span>
+                  <ArrowUp className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={startCreateStep}
-                  className={adminButtonClass("secondary", "md")}
+                  disabled={idx === displayedSteps.length - 1 || submitting}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void moveStep(idx, "down");
+                  }}
+                  className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                  title="Turunkan langkah"
                 >
-                  <Plus className="h-4 w-4" />
-                  <span>Langkah Baru</span>
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleEditStep(item, idx);
+                  }}
+                  className={adminButtonClass("secondary", "icon-sm")}
+                  title="Edit langkah"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDeleteTarget({
+                      id: isUsingDefaults ? null : item.id,
+                      defaultIndex: isUsingDefaults ? idx : null,
+                      title: item.title,
+                    });
+                  }}
+                  className={adminButtonClass("danger", "icon-sm")}
+                  title="Hapus langkah"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
-          ) : (
-            steps.map((item, idx) => {
-              const isSelected = isModalOpen && editingStepId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => handleEditStep(item)}
-                  className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
-                    isSelected
-                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                      : "border-zinc-200 hover:border-zinc-300"
-                  }`}
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-sm font-bold text-zinc-900">
-                    {String(item.step).padStart(2, "0")}
-                  </div>
-
-                  {item.mediaUrl && (
-                    <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100">
-                      <Image
-                        src={
-                          resolvePublicAssetUrl(item.mediaUrl) || item.mediaUrl
-                        }
-                        alt=""
-                        fill
-                        className="object-cover"
-                        unoptimized
-                      />
-                    </div>
-                  )}
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold text-zinc-900">
-                      {item.title}
-                    </h3>
-                    {item.description && (
-                      <p className="mt-0.5 line-clamp-2 text-xs text-zinc-500">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex shrink-0 flex-col gap-1">
-                    <button
-                      type="button"
-                      disabled={idx === 0}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void moveStep(idx, "up");
-                      }}
-                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                      title="Naikkan langkah"
-                    >
-                      <ArrowUp className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={idx === steps.length - 1}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void moveStep(idx, "down");
-                      }}
-                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                      title="Turunkan langkah"
-                    >
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleEditStep(item);
-                      }}
-                      className={adminButtonClass("secondary", "icon-sm")}
-                      title="Edit langkah"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setDeleteTarget({ id: item.id, title: item.title });
-                      }}
-                      className={adminButtonClass("danger", "icon-sm")}
-                      title="Hapus langkah"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })
-          )}
+          );
+        })}
       </div>
 
       {/* Modal Form Langkah */}
@@ -573,115 +692,114 @@ export function HowToPlayManager() {
         open={isModalOpen}
         onClose={() => closeModal()}
         busy={submitting}
-        title={editingStepId ? "Edit Langkah" : "Langkah Baru"}
+        title={isEditing ? "Edit Langkah" : "Langkah Baru"}
         description="Atur nomor langkah, judul, penjelasan, dan gambar ilustrasi."
         size="lg"
       >
         <form onSubmit={handleStepSubmit} className="space-y-4">
-
-            <div className="grid grid-cols-4 gap-3">
-              <div>
-                <label htmlFor="step" className={adminLabelClass}>
-                  Nomor Langkah
-                </label>
-                <input
-                  id="step"
-                  type="number"
-                  min={1}
-                  value={stepForm.step}
-                  onChange={(e) =>
-                    setStepForm({ ...stepForm, step: Number(e.target.value) })
-                  }
-                  className={adminInputClass}
-                  required
-                />
-                {formErrors.step && (
-                  <p className={adminErrorClass}>{formErrors.step[0]}</p>
-                )}
-              </div>
-
-              <div className="col-span-3">
-                <label htmlFor="title" className={adminLabelClass}>
-                  Judul *
-                </label>
-                <input
-                  id="title"
-                  type="text"
-                  value={stepForm.title}
-                  onChange={(e) =>
-                    setStepForm({ ...stepForm, title: e.target.value })
-                  }
-                  className={adminInputClass}
-                  required
-                  placeholder="Contoh: Sentuh Benteng & Ambil FRESH"
-                />
-                {formErrors.title && (
-                  <p className={adminErrorClass}>{formErrors.title[0]}</p>
-                )}
-              </div>
-            </div>
-
+          <div className="grid grid-cols-4 gap-3">
             <div>
-              <label htmlFor="description" className={adminLabelClass}>
-                Penjelasan Singkat
+              <label htmlFor="step" className={adminLabelClass}>
+                Nomor Langkah
               </label>
-              <textarea
-                id="description"
-                value={stepForm.description}
+              <input
+                id="step"
+                type="number"
+                min={1}
+                value={stepForm.step}
                 onChange={(e) =>
-                  setStepForm({ ...stepForm, description: e.target.value })
+                  setStepForm({ ...stepForm, step: Number(e.target.value) })
                 }
-                className={adminTextareaClass}
-                rows={3}
-                placeholder="Contoh: Sentuh markas timmu untuk mengaktifkan status FRESH agar bisa menangkap lawan."
+                className={adminInputClass}
+                required
               />
+              {formErrors.step && (
+                <p className={adminErrorClass}>{formErrors.step[0]}</p>
+              )}
             </div>
 
-            <div>
-              <span className={adminLabelClass}>Gambar Langkah (Opsional)</span>
-              {stepForm.mediaUrl.trim() ? (
-                <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                  <Image
-                    src={
-                      resolvePublicAssetUrl(stepForm.mediaUrl) ||
-                      stepForm.mediaUrl
-                    }
-                    alt="Pratinjau langkah"
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
-              ) : null}
-              <AssetUploader
-                purpose="how-to-play-media"
-                onUploaded={handleStepMediaUploaded}
-                disabled={submitting}
+            <div className="col-span-3">
+              <label htmlFor="title" className={adminLabelClass}>
+                Judul *
+              </label>
+              <input
+                id="title"
+                type="text"
+                value={stepForm.title}
+                onChange={(e) =>
+                  setStepForm({ ...stepForm, title: e.target.value })
+                }
+                className={adminInputClass}
+                required
+                placeholder="Contoh: Sentuh Benteng & Ambil FRESH"
               />
+              {formErrors.title && (
+                <p className={adminErrorClass}>{formErrors.title[0]}</p>
+              )}
             </div>
+          </div>
 
-            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={() => closeModal()}
-                disabled={submitting}
-                className={adminButtonClass("secondary", "md")}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                {submitting
-                  ? "Menyimpan..."
-                  : editingStepId
-                    ? "Simpan Perubahan"
-                    : "Tambah Langkah"}
-              </button>
-            </div>
-          </form>
+          <div>
+            <label htmlFor="description" className={adminLabelClass}>
+              Penjelasan Singkat
+            </label>
+            <textarea
+              id="description"
+              value={stepForm.description}
+              onChange={(e) =>
+                setStepForm({ ...stepForm, description: e.target.value })
+              }
+              className={adminTextareaClass}
+              rows={3}
+              placeholder="Contoh: Sentuh markas timmu untuk mengaktifkan status FRESH agar bisa menangkap lawan."
+            />
+          </div>
+
+          <div>
+            <span className={adminLabelClass}>Gambar Langkah (Opsional)</span>
+            {stepForm.mediaUrl.trim() ? (
+              <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                <Image
+                  src={
+                    resolvePublicAssetUrl(stepForm.mediaUrl) ||
+                    stepForm.mediaUrl
+                  }
+                  alt="Pratinjau langkah"
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+            ) : null}
+            <AssetUploader
+              purpose="how-to-play-media"
+              onUploaded={handleStepMediaUploaded}
+              disabled={submitting}
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={() => closeModal()}
+              disabled={submitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {submitting
+                ? "Menyimpan..."
+                : isEditing
+                  ? "Simpan Perubahan"
+                  : "Tambah Langkah"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog
