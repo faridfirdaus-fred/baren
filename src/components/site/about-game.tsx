@@ -8,7 +8,7 @@ interface AboutGameProps {
   screenshotUrl?: string;
 }
 
-const DEFAULT_TITLE = "Permainan kampung, rasa pesta modern";
+const DEFAULT_TITLE = "Aksi Bebentengan Klasik, Kini di Satu Layar";
 
 export function AboutGame({
   title = DEFAULT_TITLE,
@@ -77,7 +77,7 @@ export function AboutGame({
               <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#2f180a] sm:aspect-4/3">
                 <Image
                   src={resolvedImage}
-                  alt="Gameplay BAREN di kampung Nusantara"
+                  alt="Cuplikan gameplay arena BAREN"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"

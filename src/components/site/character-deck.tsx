@@ -140,8 +140,8 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
             Pilih Jagoanmu
           </h2>
           <p className="max-w-xl text-sm text-zinc-600 sm:text-base">
-            Empat karakter kampung dengan gaya bermain unik siap beradu cepat di
-            arena. Geser kartu untuk melihat profil jagoan.
+            Empat jagoan Nusantara dengan gaya bermain unik siap beradu cepat di
+            arena. Geser kartu untuk melihat profil mereka.
           </p>
         </div>
 

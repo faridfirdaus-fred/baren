@@ -25,15 +25,15 @@ const DEFAULT_FEATURES: FeatureItem[] = [
     id: 2,
     title: "Rebut Benteng",
     description:
-      "Tembus penjagaan, sentuh benteng lawan, dan bawa kemenangan pulang ke kampungmu.",
+      "Tembus penjagaan, sentuh benteng lawan, dan bawa kemenangan untuk timmu.",
     iconUrl: "",
     sortOrder: 2,
   },
   {
     id: 3,
-    title: "Kampung Penuh Warna",
+    title: "Arena Nusantara Penuh Warna",
     description:
-      "Jelajahi arena bernuansa desa Nusantara dengan rumah panggung, kebun pisang, dan suasana kampung yang hidup.",
+      "Jelajahi arena bernuansa desa Nusantara dengan rumah panggung, kebun pisang, dan suasana yang hidup.",
     iconUrl: "",
     sortOrder: 3,
   },

@@ -61,7 +61,7 @@ export function GallerySection({
   description,
   items = [],
 }: GallerySectionProps) {
-  const resolvedTitle = title?.trim() || "Intip serunya kampung BAREN";
+  const resolvedTitle = title?.trim() || "Intip serunya arena BAREN";
   const resolvedDesc =
     description?.trim() ||
     "Tangkapan layar langsung dari arena permainan dan dokumentasi acara komunitas BAREN.";
