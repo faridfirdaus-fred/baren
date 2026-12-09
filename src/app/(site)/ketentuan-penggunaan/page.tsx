@@ -25,7 +25,7 @@ export default function TermsOfUsePage() {
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-sand/80">
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 1. Penerimaan Ketentuan
               </h2>
               <p className="mt-3">
@@ -37,7 +37,7 @@ export default function TermsOfUsePage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 2. Hak Kekayaan Intelektual
               </h2>
               <p className="mt-3">
@@ -49,7 +49,7 @@ export default function TermsOfUsePage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 3. Perilaku Komunitas
               </h2>
               <p className="mt-3">
@@ -62,7 +62,7 @@ export default function TermsOfUsePage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 4. Batasan Tanggung Jawab
               </h2>
               <p className="mt-3">

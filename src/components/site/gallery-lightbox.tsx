@@ -173,7 +173,7 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
           <figure className="w-full min-w-0 max-w-4xl border border-sand/15 bg-ink-800 p-4 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <figcaption className="min-w-0">
-                <p className="truncate font-display text-lg uppercase tracking-wide text-sand">
+                <p className="truncate font-display text-lg font-bold uppercase tracking-wide text-sand">
                   {itemLabel(active, openIndex ?? 0)}
                 </p>
                 <p className="mt-1 text-sm text-sand/70">

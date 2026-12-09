@@ -151,7 +151,7 @@ export function SiteHeader({
           aria-label={`${brandName} — kembali ke atas`}
         >
           <BrandLogo src={logoSrc} size={32} className="shrink-0" />
-          <span className="truncate font-display text-xl uppercase tracking-wide text-sand">
+          <span className="truncate font-display text-xl font-extrabold uppercase tracking-wide text-sand">
             {brandName}
           </span>
         </Link>

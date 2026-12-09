@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-sand/80">
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 1. Informasi yang Kami Kumpulkan
               </h2>
               <p className="mt-3">
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 2. Penggunaan Informasi
               </h2>
               <p className="mt-3">
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 3. Pelindungan Data
               </h2>
               <p className="mt-3">
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-xl uppercase tracking-wide text-sand">
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-wide text-sand">
                 4. Hubungi Kami
               </h2>
               <p className="mt-3">

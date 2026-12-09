@@ -91,7 +91,7 @@ export function ContentCard({
       <div className="p-6">
         {meta}
         {eyebrow}
-        <h3 className="mt-2 font-display text-xl uppercase leading-tight">
+        <h3 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight">
           {title}
         </h3>
         {description ? (

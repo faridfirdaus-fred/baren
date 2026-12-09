@@ -111,7 +111,7 @@ export async function Hero() {
         <div id="daftar" className="mt-14 w-full border-t border-sand/15 pt-6">
           <p className="eyebrow text-sand/50">Tersedia di</p>
           <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-            <li className="font-display text-lg uppercase tracking-wide text-sand/70">
+            <li className="font-display text-lg font-bold uppercase tracking-wide text-sand/70">
               PC <span className="text-ember">(Segera Hadir)</span>
             </li>
           </ul>

@@ -184,7 +184,7 @@ export function GalleryGrid({
             className="w-full max-w-5xl border border-sand/20 bg-ink-800"
           >
             <div className="flex items-center justify-between gap-4 border-b border-sand/15 p-4">
-              <p className="min-w-0 flex-1 truncate font-display text-lg uppercase text-sand">
+              <p className="min-w-0 flex-1 truncate font-display text-lg font-bold uppercase text-sand">
                 {labelItem(aktif, terpilih ?? 0)}
               </p>
               <p aria-live="polite" className="shrink-0 text-sm text-sand/70">
