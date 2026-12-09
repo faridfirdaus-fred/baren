@@ -9,14 +9,6 @@ import { R2Image } from "./r2-image";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
 import { IconChevronLeft, IconChevronRight, IconClose, IconPlay } from "./icon";
 
-const LABEL_JENIS: Record<GalleryItem["kind"], string> = {
-  image: "Gambar",
-  screenshot: "Screenshot",
-  artwork: "Artwork",
-  banner: "Banner",
-  video: "Video",
-};
-
 function labelItem(item: GalleryItem, posisi: number): string {
   const judul = item.title?.trim();
   if (judul) return judul;
@@ -105,20 +97,20 @@ export function GalleryGrid({
           const label = labelItem(item, i);
           const video = item.kind === "video";
           return (
-            <li key={item.id}>
+            <li key={item.id} className="flex">
               <button
                 type="button"
                 onClick={() => buka(i)}
                 aria-haspopup="dialog"
                 aria-label={`Perbesar ${label}`}
-                className={`group block w-full cursor-pointer overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 hover:scale-[1.02] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f59e0b] ${
+                className={`group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border-2 text-left transition-all duration-200 hover:scale-[1.02] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f59e0b] ${
                   isLight
                     ? "border-[#2f180a]/12 bg-[#faf6ee] shadow-sm"
                     : "border-[#542d14] bg-[#1f1007]"
                 }`}
               >
                 <span
-                  className={`relative block aspect-video overflow-hidden ${
+                  className={`relative block aspect-video w-full shrink-0 overflow-hidden ${
                     isLight ? "bg-[#f0e6d2]" : "bg-[#2f180a]"
                   }`}
                 >
@@ -157,21 +149,12 @@ export function GalleryGrid({
                 </span>
                 {showCaptions && (
                   <span
-                    className={`block p-4 sm:p-5 ${
+                    className={`flex flex-1 flex-col justify-start p-4 sm:p-5 ${
                       isLight ? "bg-[#faf6ee]" : "bg-[#1f1007]"
                     }`}
                   >
                     <span
-                      className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
-                        isLight
-                          ? "bg-[#c83820]/10 text-[#c83820]"
-                          : "bg-[#f59e0b]/10 text-[#f59e0b]"
-                      }`}
-                    >
-                      {LABEL_JENIS[item.kind]}
-                    </span>
-                    <span
-                      className={`line-clamp-1 block text-base leading-snug font-bold sm:text-lg ${
+                      className={`line-clamp-2 text-base leading-snug font-bold sm:text-lg ${
                         isLight ? "text-[#2f180a]" : "text-[#faf6ee]"
                       }`}
                     >
