@@ -10,6 +10,7 @@ import {
 
 import { adminButtonClass } from "@/components/admin/button-styles";
 import { DeleteConfirmDialog } from "@/components/admin/delete-confirm-dialog";
+import { AdminFormModal } from "@/components/admin/admin-form-modal";
 import { Toast } from "@/components/admin/toast";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -64,6 +65,7 @@ export function LinksManager() {
     sortOrder: 0,
   });
   const [socialEditingId, setSocialEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [socialFormErrors, setSocialFormErrors] = useState<
     Record<string, string[]>
   >({});
@@ -140,7 +142,8 @@ export function LinksManager() {
     }
   };
 
-  const resetSocialForm = () => {
+  const closeModal = () => {
+    setIsModalOpen(false);
     setSocialForm({
       platform: "instagram",
       url: "",
@@ -149,6 +152,18 @@ export function LinksManager() {
     setSocialEditingId(null);
     setSocialFormErrors({});
     setSocialError(null);
+  };
+
+  const startCreateSocial = () => {
+    setSocialForm({
+      platform: "instagram",
+      url: "",
+      sortOrder: socialLinks.length,
+    });
+    setSocialEditingId(null);
+    setSocialFormErrors({});
+    setSocialError(null);
+    setIsModalOpen(true);
   };
 
   const handleSocialSubmit = async (e: React.FormEvent) => {
@@ -193,7 +208,7 @@ export function LinksManager() {
         message: isEditing ? "Tautan diperbarui" : "Tautan ditambahkan",
         type: "success",
       });
-      resetSocialForm();
+      closeModal();
       await loadData();
     } catch (err) {
       setSocialError("Gagal menyimpan tautan sosial");
@@ -212,6 +227,7 @@ export function LinksManager() {
     setSocialEditingId(item.id);
     setSocialFormErrors({});
     setSocialError(null);
+    setIsModalOpen(true);
   };
 
   const handleSocialDelete = async () => {
@@ -232,7 +248,7 @@ export function LinksManager() {
         return;
       }
       setToast({ message: "Tautan sosial dihapus", type: "success" });
-      if (socialEditingId === deleteTarget.id) resetSocialForm();
+      if (socialEditingId === deleteTarget.id) closeModal();
       await loadData();
     } catch (err) {
       setToast({ message: "Gagal menghapus tautan sosial", type: "error" });
@@ -259,7 +275,7 @@ export function LinksManager() {
         </div>
         <button
           type="button"
-          onClick={resetSocialForm}
+          onClick={startCreateSocial}
           className={adminButtonClass("primary", "md")}
         >
           <Plus className="h-4 w-4" />
@@ -300,9 +316,8 @@ export function LinksManager() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Daftar Tautan */}
-        <div className="space-y-3 lg:col-span-7">
+      {/* Daftar Tautan */}
+      <div className="space-y-3">
           <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Daftar Media Sosial ({socialLinks.length})
           </h2>
@@ -315,13 +330,12 @@ export function LinksManager() {
             </div>
           ) : socialLinks.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
-              Belum ada tautan sosial. Pilih platform di sebelah kanan untuk
-              menambahkan.
+              Belum ada tautan sosial. Klik tombol Tautan Baru untuk menambahkan.
             </div>
           ) : (
             <ul className="space-y-2.5">
               {socialLinks.map((link) => {
-                const isSelected = socialEditingId === link.id;
+                const isSelected = isModalOpen && socialEditingId === link.id;
                 return (
                   <li
                     key={link.id}
@@ -376,17 +390,18 @@ export function LinksManager() {
               })}
             </ul>
           )}
-        </div>
+      </div>
 
-        {/* Form Tautan */}
-        <div className="lg:col-span-5">
-          <form
-            onSubmit={handleSocialSubmit}
-            className="sticky top-6 space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
-          >
-            <h2 className="border-b border-zinc-100 pb-3.5 text-base font-bold text-zinc-900">
-              {socialEditingId ? "Edit Tautan Sosial" : "Tambah Tautan Sosial"}
-            </h2>
+      {/* Modal Form Tautan */}
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        busy={socialSubmitting}
+        title={socialEditingId ? "Edit Tautan Sosial" : "Tautan Baru"}
+        description="Tambahkan atau perbarui saluran media sosial resmi BAREN."
+        size="md"
+      >
+        <form onSubmit={handleSocialSubmit} className="space-y-4">
 
             <div>
               <span className={adminLabelClass}>Pilih Platform</span>
@@ -469,11 +484,19 @@ export function LinksManager() {
               )}
             </div>
 
-            <div className="flex gap-2 border-t border-zinc-100 pt-3">
+            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+              <button
+                type="button"
+                onClick={closeModal}
+                disabled={socialSubmitting}
+                className={adminButtonClass("secondary", "md")}
+              >
+                Batal
+              </button>
               <button
                 type="submit"
                 disabled={socialSubmitting}
-                className={adminButtonClass("primary", "md", "flex-1")}
+                className={adminButtonClass("primary", "md")}
               >
                 {socialSubmitting
                   ? "Menyimpan..."
@@ -481,20 +504,9 @@ export function LinksManager() {
                     ? "Perbarui Tautan"
                     : "Tambah Tautan"}
               </button>
-              {socialEditingId && (
-                <button
-                  type="button"
-                  onClick={resetSocialForm}
-                  disabled={socialSubmitting}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-              )}
             </div>
           </form>
-        </div>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={deleteTarget !== null}

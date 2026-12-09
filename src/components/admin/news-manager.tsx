@@ -25,6 +25,7 @@ import {
   adminErrorClass,
 } from "./form-styles";
 import { DeleteConfirmDialog } from "./delete-confirm-dialog";
+import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import {
@@ -104,6 +105,7 @@ export function NewsManager() {
   const [error, setError] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorState>(EMPTY_EDITOR);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [slugTouched, setSlugTouched] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -116,11 +118,20 @@ export function NewsManager() {
     type: "success" | "error";
   } | null>(null);
 
-  const resetForm = () => {
+  const closeModal = () => {
+    setIsModalOpen(false);
     setEditor(EMPTY_EDITOR);
     setEditingId(null);
     setSlugTouched(false);
     setFormErrors({});
+  };
+
+  const startCreate = () => {
+    setEditor(EMPTY_EDITOR);
+    setEditingId(null);
+    setSlugTouched(false);
+    setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const loadNews = async () => {
@@ -245,7 +256,7 @@ export function NewsManager() {
         message: isEditing ? "Berita diperbarui" : "Berita ditambahkan",
         type: "success",
       });
-      resetForm();
+      closeModal();
       await loadNews();
     } catch (err) {
       setToast({ message: "Gagal menyimpan berita", type: "error" });
@@ -269,6 +280,7 @@ export function NewsManager() {
     setEditingId(item.id);
     setSlugTouched(true);
     setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const handleSeedEvents = async () => {
@@ -315,7 +327,7 @@ export function NewsManager() {
         return;
       }
       setToast({ message: "Berita dihapus", type: "success" });
-      if (editingId === deleteTarget.id) resetForm();
+      if (editingId === deleteTarget.id) closeModal();
       await loadNews();
     } catch (err) {
       setToast({ message: "Gagal menghapus berita", type: "error" });
@@ -332,13 +344,10 @@ export function NewsManager() {
           <Skeleton className="h-8 w-52" />
           <Skeleton className="h-10 w-36" />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-28 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-[520px] w-full rounded-2xl lg:col-span-5" />
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-28 w-full rounded-2xl" />
+          ))}
         </div>
       </div>
     );
@@ -376,7 +385,7 @@ export function NewsManager() {
           </Link>
           <button
             type="button"
-            onClick={resetForm}
+            onClick={startCreate}
             className={adminButtonClass("primary", "md")}
           >
             <Plus className="h-4 w-4" />
@@ -385,9 +394,8 @@ export function NewsManager() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Daftar Berita */}
-        <div className="flex flex-col gap-3 lg:col-span-7">
+      {/* Daftar Berita */}
+      <div className="flex flex-col gap-3">
           <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Daftar Berita ({items.length})
           </h2>
@@ -400,21 +408,31 @@ export function NewsManager() {
               </h3>
               <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
                 Isi contoh artikel dokumentasi event BAREN lengkap dengan foto
-                suasana booth, atau buat artikel baru di samping.
+                suasana booth, atau klik Artikel Baru untuk menulis dari awal.
               </p>
-              <button
-                type="button"
-                onClick={handleSeedEvents}
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Isi Contoh Artikel Event BAREN</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleSeedEvents}
+                  disabled={submitting}
+                  className={adminButtonClass("primary", "md")}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>Isi Contoh Artikel Event BAREN</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={startCreate}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Artikel Baru</span>
+                </button>
+              </div>
             </div>
           ) : (
             items.map((item) => {
-              const isSelected = editingId === item.id;
+              const isSelected = isModalOpen && editingId === item.id;
               const parsedItem = parseNewsBody(item.body);
               return (
                 <div
@@ -504,28 +522,18 @@ export function NewsManager() {
               );
             })
           )}
-        </div>
+      </div>
 
-        {/* Form Inspector Berita + Galeri Foto Event */}
-        <div className="lg:col-span-5">
-          <form
-            onSubmit={handleSubmit}
-            className="sticky top-6 space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
-          >
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3.5">
-              <h2 className="text-base font-bold text-zinc-900">
-                {editingId ? "Edit Artikel" : "Tambah Artikel"}
-              </h2>
-              <span
-                className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${
-                  editor.status === "published"
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-zinc-100 text-zinc-500"
-                }`}
-              >
-                {editor.status === "published" ? "Terbit" : "Draf"}
-              </span>
-            </div>
+      {/* Modal Form Artikel + Galeri Foto Event */}
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        busy={submitting}
+        title={editingId ? "Edit Artikel" : "Artikel Baru"}
+        description="Tulis artikel berita atau dokumentasi event lengkap dengan galeri foto."
+        size="xl"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
 
             <div>
               <label htmlFor="title" className={adminLabelClass}>
@@ -744,27 +752,29 @@ export function NewsManager() {
               )}
             </div>
 
-            <div className="flex gap-2 border-t border-zinc-100 pt-3">
+            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+              <button
+                type="button"
+                onClick={closeModal}
+                disabled={submitting}
+                className={adminButtonClass("secondary", "md")}
+              >
+                Batal
+              </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className={adminButtonClass("primary", "md", "flex-1")}
+                className={adminButtonClass("primary", "md")}
               >
-                {submitting ? "Menyimpan..." : "Simpan"}
+                {submitting
+                  ? "Menyimpan..."
+                  : editingId
+                    ? "Simpan Perubahan"
+                    : "Terbitkan / Simpan"}
               </button>
-              {editingId && (
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-              )}
             </div>
           </form>
-        </div>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={!!deleteTarget}

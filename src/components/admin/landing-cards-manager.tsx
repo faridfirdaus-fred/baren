@@ -23,6 +23,7 @@ import {
 } from "./form-styles";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DeleteConfirmDialog } from "./delete-confirm-dialog";
+import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
@@ -88,6 +89,7 @@ export function LandingCardsManager() {
     isPublished: true,
   });
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -100,6 +102,12 @@ export function LandingCardsManager() {
   } | null>(null);
   const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+
+  const closeModal = useCallback(() => {
+    setIsModalOpen(false);
+    setEditingId(null);
+    setFormErrors({});
+  }, []);
 
   const selectCardForEdit = useCallback((item: LandingCard) => {
     setFormData({
@@ -117,6 +125,7 @@ export function LandingCardsManager() {
     });
     setEditingId(item.id);
     setFormErrors({});
+    setIsModalOpen(true);
   }, []);
 
   const loadCards = useCallback(async () => {
@@ -133,16 +142,13 @@ export function LandingCardsManager() {
         .filter((c) => c.slot?.toLowerCase() !== "karakter")
         .sort((a, b) => a.sortOrder - b.sortOrder);
       setItems(loaded);
-      if (loaded.length > 0 && editingId === null) {
-        selectCardForEdit(loaded[0]);
-      }
     } catch (err) {
       setError("Gagal memuat kartu");
       console.error(err);
     } finally {
       setLoading(false);
     }
-  }, [editingId, selectCardForEdit]);
+  }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -165,6 +171,7 @@ export function LandingCardsManager() {
     });
     setEditingId(null);
     setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const handleImageUploaded = (asset: UploadedAsset) => {
@@ -221,6 +228,7 @@ export function LandingCardsManager() {
         message: isEditing ? "Kartu diperbarui" : "Kartu ditambahkan",
         type: "success",
       });
+      closeModal();
       await loadCards();
     } catch (err) {
       setToast({ message: "Gagal menyimpan kartu", type: "error" });
@@ -245,7 +253,7 @@ export function LandingCardsManager() {
         return;
       }
       setToast({ message: "Kartu dihapus", type: "success" });
-      if (editingId === deleteTarget.id) startCreateNew();
+      if (editingId === deleteTarget.id) closeModal();
       await loadCards();
     } catch (err) {
       setToast({ message: "Gagal menghapus kartu", type: "error" });
@@ -313,13 +321,10 @@ export function LandingCardsManager() {
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-10 w-36" />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-96 w-full rounded-2xl lg:col-span-5" />
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
         </div>
       </div>
     );
@@ -379,8 +384,7 @@ export function LandingCardsManager() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-7">
+      <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Daftar Kartu ({items.length})
@@ -392,12 +396,12 @@ export function LandingCardsManager() {
 
           {items.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
-              Belum ada kartu tambahan. Isi formulir di samping untuk membuat
+              Belum ada kartu tambahan. Klik tombol Tambah Kartu untuk membuat
               kartu baru.
             </div>
           ) : (
             items.map((item, idx) => {
-              const isSelected = editingId === item.id;
+              const isSelected = isModalOpen && editingId === item.id;
               const isDragTarget = dragOverIdx === idx;
               return (
                 <div
@@ -516,26 +520,17 @@ export function LandingCardsManager() {
               );
             })
           )}
-        </div>
+      </div>
 
-        <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3.5">
-              <h2 className="text-base font-bold text-zinc-900">
-                {editingId ? "Edit Kartu" : "Tambah Kartu"}
-              </h2>
-              <span
-                className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${
-                  formData.isPublished
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-zinc-100 text-zinc-500"
-                }`}
-              >
-                {formData.isPublished ? "Terbit" : "Draf"}
-              </span>
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        busy={submitting}
+        title={editingId ? "Edit Kartu" : "Tambah Kartu"}
+        description="Kelola sorotan arena, event, atau informasi tambahan di halaman utama."
+        size="lg"
+      >
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
                 <label htmlFor="card-title" className={adminLabelClass}>
                   Judul Kartu *
@@ -713,28 +708,29 @@ export function LandingCardsManager() {
                 </button>
               </div>
 
-              <div className="flex gap-2 border-t border-zinc-100 pt-3">
+              <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  disabled={submitting}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  Batal
+                </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={adminButtonClass("primary", "md", "flex-1")}
+                  className={adminButtonClass("primary", "md")}
                 >
-                  {submitting ? "Menyimpan..." : "Simpan"}
+                  {submitting
+                    ? "Menyimpan..."
+                    : editingId
+                      ? "Simpan Perubahan"
+                      : "Tambah Kartu"}
                 </button>
-                {editingId && (
-                  <button
-                    type="button"
-                    onClick={startCreateNew}
-                    className={adminButtonClass("secondary", "md")}
-                  >
-                    Batal
-                  </button>
-                )}
               </div>
             </form>
-          </div>
-        </div>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={!!deleteTarget}

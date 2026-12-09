@@ -6,12 +6,14 @@ import {
   ArrowUp,
   ExternalLink,
   Pencil,
+  Plus,
   Sparkles,
   Trash2,
 } from "lucide-react";
 
 import { adminButtonClass } from "./button-styles";
 import { DeleteConfirmDialog } from "./delete-confirm-dialog";
+import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -74,6 +76,7 @@ export function FaqManager() {
     sortOrder: 0,
   });
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<FaqItem | null>(null);
@@ -109,10 +112,18 @@ export function FaqManager() {
     void loadFaqs();
   }, []);
 
-  const resetForm = (nextOrder = items.length) => {
+  const closeModal = (nextOrder = items.length) => {
+    setIsModalOpen(false);
     setFormData({ question: "", answer: "", sortOrder: nextOrder });
     setEditingId(null);
     setFormErrors({});
+  };
+
+  const startCreate = () => {
+    setFormData({ question: "", answer: "", sortOrder: items.length });
+    setEditingId(null);
+    setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -152,7 +163,7 @@ export function FaqManager() {
         message: isEditing ? "Pertanyaan diperbarui" : "Pertanyaan ditambahkan",
         type: "success",
       });
-      resetForm(items.length + (isEditing ? 0 : 1));
+      closeModal(items.length + (isEditing ? 0 : 1));
       await loadFaqs();
     } catch (err) {
       setToast({ message: "Gagal menyimpan FAQ", type: "error" });
@@ -170,6 +181,7 @@ export function FaqManager() {
     });
     setEditingId(item.id);
     setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const moveFaq = async (idx: number, dir: "up" | "down") => {
@@ -232,7 +244,7 @@ export function FaqManager() {
         return;
       }
       setToast({ message: "Pertanyaan dihapus", type: "success" });
-      if (editingId === deleteTarget.id) resetForm();
+      if (editingId === deleteTarget.id) closeModal();
       await loadFaqs();
     } catch (err) {
       setToast({ message: "Gagal menghapus FAQ", type: "error" });
@@ -249,13 +261,10 @@ export function FaqManager() {
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-10 w-36" />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-80 w-full rounded-2xl lg:col-span-5" />
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
         </div>
       </div>
     );
@@ -272,15 +281,25 @@ export function FaqManager() {
             Atur daftar pertanyaan umum yang sering ditanyakan calon pemain.
           </p>
         </div>
-        <a
-          href="/#faq"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={adminButtonClass("secondary", "md")}
-        >
-          <ExternalLink className="h-4 w-4 text-zinc-400" />
-          <span>Lihat di Beranda</span>
-        </a>
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/#faq"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={adminButtonClass("secondary", "md")}
+          >
+            <ExternalLink className="h-4 w-4 text-zinc-400" />
+            <span>Lihat di Beranda</span>
+          </a>
+          <button
+            type="button"
+            onClick={startCreate}
+            className={adminButtonClass("primary", "md")}
+          >
+            <Plus className="h-4 w-4" />
+            <span>Tambah FAQ</span>
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -292,11 +311,7 @@ export function FaqManager() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <section
-          aria-labelledby="faq-list-heading"
-          className="space-y-3 lg:col-span-7"
-        >
+      <section aria-labelledby="faq-list-heading" className="space-y-3">
           <h2
             id="faq-list-heading"
             className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500"
@@ -313,20 +328,30 @@ export function FaqManager() {
                 Salin 4 pertanyaan bawaan seputar BAREN agar langsung bisa
                 diedit.
               </p>
-              <button
-                type="button"
-                onClick={handleSeedDefaults}
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Salin 4 FAQ Bawaan</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleSeedDefaults}
+                  disabled={submitting}
+                  className={adminButtonClass("primary", "md")}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>Salin 4 FAQ Bawaan</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={startCreate}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Tambah FAQ</span>
+                </button>
+              </div>
             </div>
           ) : (
             <ul className="space-y-3">
               {items.map((item, idx) => {
-                const isSelected = editingId === item.id;
+                const isSelected = isModalOpen && editingId === item.id;
                 return (
                   <li
                     key={item.id}
@@ -403,18 +428,17 @@ export function FaqManager() {
               })}
             </ul>
           )}
-        </section>
+      </section>
 
-        <div className="lg:col-span-5">
-          <form
-            onSubmit={handleSubmit}
-            className="sticky top-6 space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
-          >
-            <div className="border-b border-zinc-100 pb-3.5">
-              <h2 className="text-base font-bold text-zinc-900">
-                {editingId ? "Edit FAQ" : "Tambah FAQ"}
-              </h2>
-            </div>
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={() => closeModal()}
+        busy={submitting}
+        title={editingId ? "Edit FAQ" : "Tambah FAQ"}
+        description="Atur pertanyaan umum dan jawabannya untuk calon pemain BAREN."
+        size="md"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
 
             <div>
               <label htmlFor="question" className={adminLabelClass}>
@@ -462,32 +486,29 @@ export function FaqManager() {
               )}
             </div>
 
-            <div className="flex flex-wrap gap-2 border-t border-zinc-100 pt-3">
-              <button
-                type="submit"
-                disabled={submitting}
-                className={adminButtonClass("primary", "md", "flex-1")}
-              >
-                {submitting
-                  ? "Menyimpan..."
-                  : editingId
-                    ? "Simpan Perubahan"
-                    : "Tambah"}
-              </button>
-              {editingId && (
-                <button
-                  type="button"
-                  onClick={() => resetForm()}
-                  disabled={submitting}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-              )}
-            </div>
-          </form>
-        </div>
-      </div>
+          <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={() => closeModal()}
+              disabled={submitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {submitting
+                ? "Menyimpan..."
+                : editingId
+                  ? "Simpan Perubahan"
+                  : "Tambah FAQ"}
+            </button>
+          </div>
+        </form>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={deleteTarget !== null}

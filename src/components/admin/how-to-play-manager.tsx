@@ -21,6 +21,7 @@ import {
   adminErrorClass,
 } from "./form-styles";
 import { DeleteConfirmDialog } from "./delete-confirm-dialog";
+import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
@@ -93,6 +94,7 @@ export function HowToPlayManager() {
     sortOrder: 0,
   });
   const [editingStepId, setEditingStepId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -140,7 +142,8 @@ export function HowToPlayManager() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const resetStepForm = (count = steps.length) => {
+  const closeModal = (count = steps.length) => {
+    setIsModalOpen(false);
     setStepForm({
       step: count + 1,
       title: "",
@@ -150,6 +153,19 @@ export function HowToPlayManager() {
     });
     setEditingStepId(null);
     setFormErrors({});
+  };
+
+  const startCreateStep = () => {
+    setStepForm({
+      step: steps.length + 1,
+      title: "",
+      description: "",
+      mediaUrl: "",
+      sortOrder: steps.length,
+    });
+    setEditingStepId(null);
+    setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const handleStepSubmit = async (e: React.FormEvent) => {
@@ -189,9 +205,8 @@ export function HowToPlayManager() {
         message: editingStepId ? "Langkah diperbarui" : "Langkah ditambahkan",
         type: "success",
       });
-      setEditingStepId(null);
+      closeModal(steps.length + (editingStepId ? 0 : 1));
       await loadData();
-      resetStepForm(steps.length + (editingStepId ? 0 : 1));
     } catch (err) {
       setToast({ message: "Gagal menyimpan langkah", type: "error" });
       console.error(err);
@@ -210,6 +225,7 @@ export function HowToPlayManager() {
     });
     setEditingStepId(item.id);
     setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const moveStep = async (idx: number, dir: "up" | "down") => {
@@ -272,7 +288,7 @@ export function HowToPlayManager() {
         return;
       }
       setToast({ message: "Langkah dihapus", type: "success" });
-      if (editingStepId === deleteTarget.id) resetStepForm();
+      if (editingStepId === deleteTarget.id) closeModal();
       await loadData();
     } catch (err) {
       setToast({ message: "Gagal menghapus langkah", type: "error" });
@@ -333,13 +349,10 @@ export function HowToPlayManager() {
         aria-label="Memuat data cara bermain"
       >
         <Skeleton className="h-36 w-full rounded-2xl" />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-80 w-full rounded-2xl lg:col-span-5" />
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
         </div>
       </div>
     );
@@ -376,7 +389,7 @@ export function HowToPlayManager() {
           </a>
           <button
             type="button"
-            onClick={() => resetStepForm()}
+            onClick={startCreateStep}
             className={adminButtonClass("primary", "md")}
           >
             <Plus className="h-4 w-4" />
@@ -421,9 +434,8 @@ export function HowToPlayManager() {
         </div>
       </section>
 
-      {/* Master-Detail Langkah Bermain */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-7">
+      {/* Daftar Langkah Bermain */}
+      <div className="flex flex-col gap-3">
           <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
             Daftar Langkah ({steps.length})
           </h2>
@@ -437,19 +449,29 @@ export function HowToPlayManager() {
               <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
                 Salin 4 langkah dasar permainan BAREN agar langsung siap diedit.
               </p>
-              <button
-                type="button"
-                onClick={handleSeedDefaults}
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Salin 4 Langkah Bawaan</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleSeedDefaults}
+                  disabled={submitting}
+                  className={adminButtonClass("primary", "md")}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>Salin 4 Langkah Bawaan</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={startCreateStep}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Langkah Baru</span>
+                </button>
+              </div>
             </div>
           ) : (
             steps.map((item, idx) => {
-              const isSelected = editingStepId === item.id;
+              const isSelected = isModalOpen && editingStepId === item.id;
               return (
                 <div
                   key={item.id}
@@ -544,19 +566,18 @@ export function HowToPlayManager() {
               );
             })
           )}
-        </div>
+      </div>
 
-        {/* Form Inspector Langkah */}
-        <div className="lg:col-span-5">
-          <form
-            onSubmit={handleStepSubmit}
-            className="sticky top-6 space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
-          >
-            <div className="border-b border-zinc-100 pb-3.5">
-              <h2 className="text-base font-bold text-zinc-900">
-                {editingStepId ? "Edit Langkah" : "Tambah Langkah"}
-              </h2>
-            </div>
+      {/* Modal Form Langkah */}
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={() => closeModal()}
+        busy={submitting}
+        title={editingStepId ? "Edit Langkah" : "Langkah Baru"}
+        description="Atur nomor langkah, judul, penjelasan, dan gambar ilustrasi."
+        size="lg"
+      >
+        <form onSubmit={handleStepSubmit} className="space-y-4">
 
             <div className="grid grid-cols-4 gap-3">
               <div>
@@ -639,27 +660,29 @@ export function HowToPlayManager() {
               />
             </div>
 
-            <div className="flex gap-2 border-t border-zinc-100 pt-3">
+            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+              <button
+                type="button"
+                onClick={() => closeModal()}
+                disabled={submitting}
+                className={adminButtonClass("secondary", "md")}
+              >
+                Batal
+              </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className={adminButtonClass("primary", "md", "flex-1")}
+                className={adminButtonClass("primary", "md")}
               >
-                {submitting ? "Menyimpan..." : "Simpan"}
+                {submitting
+                  ? "Menyimpan..."
+                  : editingStepId
+                    ? "Simpan Perubahan"
+                    : "Tambah Langkah"}
               </button>
-              {editingStepId && (
-                <button
-                  type="button"
-                  onClick={() => resetStepForm()}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-              )}
             </div>
           </form>
-        </div>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={!!deleteTarget}

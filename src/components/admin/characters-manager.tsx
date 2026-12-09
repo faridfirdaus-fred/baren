@@ -22,6 +22,7 @@ import {
 } from "./form-styles";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DeleteConfirmDialog } from "./delete-confirm-dialog";
+import { AdminFormModal } from "./admin-form-modal";
 import { Toast } from "./toast";
 import type { UploadedAsset } from "@/lib/assets-client";
 import { resolvePublicAssetUrl } from "@/lib/assets-url";
@@ -110,6 +111,7 @@ export function CharactersManager() {
     isPublished: true,
   });
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{
@@ -123,6 +125,12 @@ export function CharactersManager() {
   const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
 
+  const closeModal = useCallback(() => {
+    setIsModalOpen(false);
+    setEditingId(null);
+    setFormErrors({});
+  }, []);
+
   const selectCardForEdit = useCallback((item: CharacterCard) => {
     setFormData({
       title: item.title,
@@ -135,6 +143,7 @@ export function CharactersManager() {
     });
     setEditingId(item.id);
     setFormErrors({});
+    setIsModalOpen(true);
   }, []);
 
   const startCreateNew = () => {
@@ -149,6 +158,7 @@ export function CharactersManager() {
     });
     setEditingId(null);
     setFormErrors({});
+    setIsModalOpen(true);
   };
 
   const loadCharacters = useCallback(async () => {
@@ -163,16 +173,13 @@ export function CharactersManager() {
         (a, b) => a.sortOrder - b.sortOrder,
       );
       setItems(loaded);
-      if (loaded.length > 0 && editingId === null) {
-        selectCardForEdit(loaded[0]);
-      }
     } catch (err) {
       setError("Gagal memuat jagoan");
       console.error(err);
     } finally {
       setLoading(false);
     }
-  }, [editingId, selectCardForEdit]);
+  }, []);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -228,6 +235,7 @@ export function CharactersManager() {
         message: isEditing ? "Jagoan diperbarui" : "Jagoan ditambahkan",
         type: "success",
       });
+      closeModal();
       await loadCharacters();
     } catch (err) {
       setToast({ message: "Terjadi kesalahan sistem", type: "error" });
@@ -252,7 +260,7 @@ export function CharactersManager() {
         return;
       }
       setToast({ message: "Jagoan dihapus", type: "success" });
-      if (editingId === deleteTarget.id) startCreateNew();
+      if (editingId === deleteTarget.id) closeModal();
       await loadCharacters();
     } catch (err) {
       setToast({ message: "Gagal menghapus jagoan", type: "error" });
@@ -349,13 +357,10 @@ export function CharactersManager() {
           <Skeleton className="h-8 w-56" />
           <Skeleton className="h-10 w-36" />
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
-            ))}
-          </div>
-          <Skeleton className="h-96 w-full rounded-2xl lg:col-span-5" />
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
         </div>
       </div>
     );
@@ -401,9 +406,8 @@ export function CharactersManager() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Daftar Jagoan */}
-        <div className="flex flex-col gap-3 lg:col-span-7">
+      {/* Daftar Jagoan */}
+      <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Urutan Jagoan ({items.length})
@@ -445,7 +449,7 @@ export function CharactersManager() {
             </div>
           ) : (
             items.map((item, idx) => {
-              const isSelected = editingId === item.id;
+              const isSelected = isModalOpen && editingId === item.id;
               const isOver = dragOverIdx === idx;
               return (
                 <div
@@ -568,27 +572,18 @@ export function CharactersManager() {
               );
             })
           )}
-        </div>
+      </div>
 
-        {/* Form Inspector */}
-        <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3.5">
-              <h2 className="text-base font-bold text-zinc-900">
-                {editingId ? "Edit Jagoan" : "Tambah Jagoan"}
-              </h2>
-              <span
-                className={`rounded-md px-2.5 py-0.5 text-xs font-semibold ${
-                  formData.isPublished
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-zinc-100 text-zinc-500"
-                }`}
-              >
-                {formData.isPublished ? "Terbit" : "Draf"}
-              </span>
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      {/* Modal Form Jagoan */}
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        busy={submitting}
+        title={editingId ? "Edit Jagoan" : "Tambah Jagoan"}
+        description="Atur detail karakter yang ditampilkan di seksi Pilih Jagoanmu."
+        size="lg"
+      >
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
                 <label htmlFor="char-title" className={adminLabelClass}>
                   Nama Jagoan *
@@ -740,11 +735,19 @@ export function CharactersManager() {
                 </button>
               </div>
 
-              <div className="flex gap-2 border-t border-zinc-100 pt-3">
+              <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  disabled={submitting}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  Batal
+                </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={adminButtonClass("primary", "md", "flex-1")}
+                  className={adminButtonClass("primary", "md")}
                 >
                   {submitting
                     ? "Menyimpan..."
@@ -752,20 +755,9 @@ export function CharactersManager() {
                       ? "Simpan Perubahan"
                       : "Tambah Jagoan"}
                 </button>
-                {editingId && (
-                  <button
-                    type="button"
-                    onClick={startCreateNew}
-                    className={adminButtonClass("secondary", "md")}
-                  >
-                    Batal
-                  </button>
-                )}
               </div>
             </form>
-          </div>
-        </div>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={deleteTarget !== null}

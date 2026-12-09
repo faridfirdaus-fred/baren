@@ -8,6 +8,7 @@ import { ExternalLink, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
 
 import { AssetUploader } from "@/components/admin/asset-uploader";
 import { DeleteConfirmDialog } from "@/components/admin/delete-confirm-dialog";
+import { AdminFormModal } from "@/components/admin/admin-form-modal";
 import { Toast } from "@/components/admin/toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { adminButtonClass } from "@/components/admin/button-styles";
@@ -86,6 +87,7 @@ export function AdminGalleryManager() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [kindFilter, setKindFilter] = useState<"semua" | GalleryKind>("semua");
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<GalleryAsset | null>(null);
   const [uploaded, setUploaded] = useState<UploadedAsset | null>(null);
   const [presetUrl, setPresetUrl] = useState<string>("");
@@ -154,12 +156,22 @@ export function AdminGalleryManager() {
     );
   }, [items, kindFilter]);
 
-  function cancelEdit() {
+  function closeModal() {
+    setIsModalOpen(false);
     setEditingId(null);
     setUploaded(null);
     setPresetUrl("");
     clearErrors();
     reset({ ...emptyValues, sortOrder: items?.length ?? 0 });
+  }
+
+  function startCreate() {
+    setEditingId(null);
+    setUploaded(null);
+    setPresetUrl("");
+    clearErrors();
+    reset({ ...emptyValues, sortOrder: items?.length ?? 0 });
+    setIsModalOpen(true);
   }
 
   function applyServerErrors(fields?: Record<string, string[]>) {
@@ -214,7 +226,7 @@ export function AdminGalleryManager() {
             : "Media diperbarui",
         type: "success",
       });
-      cancelEdit();
+      closeModal();
       await loadGallery();
       router.refresh();
     } catch {
@@ -235,6 +247,7 @@ export function AdminGalleryManager() {
       title: item.title ?? "",
       sortOrder: item.sortOrder,
     });
+    setIsModalOpen(true);
   }
 
   async function confirmRemove() {
@@ -252,7 +265,7 @@ export function AdminGalleryManager() {
         return;
       }
       setToast({ message: "Media dihapus dari galeri", type: "success" });
-      if (editingId === deleteTarget.id) cancelEdit();
+      if (editingId === deleteTarget.id) closeModal();
       await loadGallery();
       router.refresh();
     } catch {
@@ -311,7 +324,7 @@ export function AdminGalleryManager() {
           </a>
           <button
             type="button"
-            onClick={cancelEdit}
+            onClick={startCreate}
             className={adminButtonClass("primary", "md")}
           >
             <Plus className="h-4 w-4" />
@@ -320,12 +333,8 @@ export function AdminGalleryManager() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Daftar Aset Galeri */}
-        <section
-          aria-labelledby="gallery-list-heading"
-          className="space-y-4 lg:col-span-7"
-        >
+      {/* Daftar Aset Galeri */}
+      <section aria-labelledby="gallery-list-heading" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2
               id="gallery-list-heading"
@@ -357,7 +366,7 @@ export function AdminGalleryManager() {
 
           {items === null && loadError === null ? (
             <div
-              className="grid gap-4 sm:grid-cols-2"
+              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               role="status"
               aria-label="Memuat galeri"
             >
@@ -390,28 +399,38 @@ export function AdminGalleryManager() {
                 Galeri masih kosong
               </h3>
               <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Salin 4 tangkapan layar bawaan game BAREN atau unggah gambar
-                baru di formulir samping.
+                Salin 4 tangkapan layar bawaan game BAREN atau klik Media Baru
+                untuk mengunggah gambar.
               </p>
-              <button
-                type="button"
-                onClick={() => void handleSeedDefaults()}
-                disabled={seeding}
-                className={adminButtonClass("primary", "md")}
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Salin 4 Media Bawaan</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => void handleSeedDefaults()}
+                  disabled={seeding}
+                  className={adminButtonClass("primary", "md")}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  <span>Salin 4 Media Bawaan</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={startCreate}
+                  className={adminButtonClass("secondary", "md")}
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Media Baru</span>
+                </button>
+              </div>
             </div>
           ) : null}
 
           {visibleItems !== null && !loadError && visibleItems.length > 0 ? (
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visibleItems.map((item) => (
                 <li key={item.id}>
                   <article
                     className={`overflow-hidden rounded-2xl border bg-white transition-all ${
-                      editingId === item.id
+                      isModalOpen && editingId === item.id
                         ? "border-zinc-900 ring-2 ring-zinc-900/10"
                         : "border-zinc-200 hover:border-zinc-300"
                     }`}
@@ -474,27 +493,23 @@ export function AdminGalleryManager() {
               ))}
             </ul>
           ) : null}
-        </section>
+      </section>
 
-        {/* Form Unggah Media */}
-        <section
-          aria-labelledby="gallery-form-heading"
-          className="lg:col-span-5"
+      {/* Modal Form Unggah Media */}
+      <AdminFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        busy={isSubmitting}
+        title={editingId === null ? "Media Baru" : "Edit Media Galeri"}
+        description="Unggah tangkapan layar gameplay, ilustrasi karakter, atau video arena BAREN."
+        size="lg"
+      >
+        <form
+          onSubmit={(event) => {
+            void handleSubmit(submit)(event);
+          }}
+          className="space-y-4"
         >
-          <form
-            onSubmit={(event) => {
-              void handleSubmit(submit)(event);
-            }}
-            className="sticky top-6 space-y-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
-          >
-            <div className="border-b border-zinc-100 pb-3.5">
-              <h2
-                id="gallery-form-heading"
-                className="text-base font-bold text-zinc-900"
-              >
-                {editingId === null ? "Unggah ke Galeri" : "Edit Media Galeri"}
-              </h2>
-            </div>
 
             <div>
               <span className={adminLabelClass}>Berkas Gambar / Video</span>
@@ -605,11 +620,19 @@ export function AdminGalleryManager() {
               </p>
             )}
 
-            <div className="flex flex-wrap gap-2 border-t border-zinc-100 pt-3">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
+              <button
+                type="button"
+                onClick={closeModal}
+                disabled={isSubmitting}
+                className={adminButtonClass("secondary", "md")}
+              >
+                Batal
+              </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={adminButtonClass("primary", "md", "flex-1")}
+                className={adminButtonClass("primary", "md")}
               >
                 {isSubmitting
                   ? "Menyimpan..."
@@ -617,20 +640,9 @@ export function AdminGalleryManager() {
                     ? "Tambah Media"
                     : "Simpan Perubahan"}
               </button>
-              {editingId !== null && (
-                <button
-                  type="button"
-                  onClick={cancelEdit}
-                  disabled={isSubmitting}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-              )}
             </div>
           </form>
-        </section>
-      </div>
+      </AdminFormModal>
 
       <DeleteConfirmDialog
         open={deleteTarget !== null}
