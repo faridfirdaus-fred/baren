@@ -318,78 +318,78 @@ export function LinksManager() {
 
       {/* Daftar Tautan */}
       <div className="space-y-3">
-          <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Media Sosial ({socialLinks.length})
-          </h2>
+        <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          Daftar Media Sosial ({socialLinks.length})
+        </h2>
 
-          {socialLoading ? (
-            <div className="space-y-3" role="status" aria-label="Memuat tautan">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-16 w-full rounded-2xl" />
-              ))}
-            </div>
-          ) : socialLinks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
-              Belum ada tautan sosial. Klik tombol Tautan Baru untuk menambahkan.
-            </div>
-          ) : (
-            <ul className="space-y-2.5">
-              {socialLinks.map((link) => {
-                const isSelected = isModalOpen && socialEditingId === link.id;
-                return (
-                  <li
-                    key={link.id}
-                    onClick={() => handleSocialEdit(link)}
-                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-white p-4 transition-all ${
-                      isSelected
-                        ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                        : "border-zinc-200 hover:border-zinc-300"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-semibold uppercase text-zinc-700">
-                        {link.platform}
-                      </span>
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="mt-1 flex items-center gap-1 truncate text-xs text-zinc-500 hover:text-zinc-900 hover:underline"
-                      >
-                        <span className="truncate">{link.url}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0" />
-                      </a>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleSocialEdit(link);
-                        }}
-                        className={adminButtonClass("secondary", "icon-sm")}
-                        title="Edit"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDeleteTarget(link);
-                        }}
-                        className={adminButtonClass("danger", "icon-sm")}
-                        title="Hapus"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+        {socialLoading ? (
+          <div className="space-y-3" role="status" aria-label="Memuat tautan">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-16 w-full rounded-2xl" />
+            ))}
+          </div>
+        ) : socialLinks.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
+            Belum ada tautan sosial. Klik tombol Tautan Baru untuk menambahkan.
+          </div>
+        ) : (
+          <ul className="space-y-2.5">
+            {socialLinks.map((link) => {
+              const isSelected = isModalOpen && socialEditingId === link.id;
+              return (
+                <li
+                  key={link.id}
+                  onClick={() => handleSocialEdit(link)}
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border bg-white p-4 transition-all ${
+                    isSelected
+                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                      : "border-zinc-200 hover:border-zinc-300"
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-semibold uppercase text-zinc-700">
+                      {link.platform}
+                    </span>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="mt-1 flex items-center gap-1 truncate text-xs text-zinc-500 hover:text-zinc-900 hover:underline"
+                    >
+                      <span className="truncate">{link.url}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSocialEdit(link);
+                      }}
+                      className={adminButtonClass("secondary", "icon-sm")}
+                      title="Edit"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeleteTarget(link);
+                      }}
+                      className={adminButtonClass("danger", "icon-sm")}
+                      title="Hapus"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       {/* Modal Form Tautan */}
@@ -402,110 +402,109 @@ export function LinksManager() {
         size="md"
       >
         <form onSubmit={handleSocialSubmit} className="space-y-4">
-
-            <div>
-              <span className={adminLabelClass}>Pilih Platform</span>
-              <div className="flex flex-wrap gap-1.5">
-                {PLATFORM_PRESETS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => {
-                      setSocialForm((prev) => ({ ...prev, platform: p.id }));
-                      if (socialFormErrors.platform) {
-                        setSocialFormErrors((prev) => ({
-                          ...prev,
-                          platform: [],
-                        }));
-                      }
-                    }}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                      socialForm.platform.toLowerCase() === p.id
-                        ? "border-zinc-900 bg-zinc-900 text-white"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-              <input
-                id="social-platform"
-                type="text"
-                required
-                value={socialForm.platform}
-                onChange={(e) => {
-                  setSocialForm((prev) => ({
-                    ...prev,
-                    platform: e.target.value,
-                  }));
-                  if (socialFormErrors.platform) {
-                    setSocialFormErrors((prev) => ({ ...prev, platform: [] }));
-                  }
-                }}
-                disabled={socialSubmitting}
-                aria-label="Platform"
-                placeholder="instagram"
-                className={`${adminInputClass} mt-2`}
-              />
-              {socialFormErrors.platform &&
-                socialFormErrors.platform.length > 0 && (
-                  <p className={adminErrorClass}>
-                    {socialFormErrors.platform.join(", ")}
-                  </p>
-                )}
+          <div>
+            <span className={adminLabelClass}>Pilih Platform</span>
+            <div className="flex flex-wrap gap-1.5">
+              {PLATFORM_PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    setSocialForm((prev) => ({ ...prev, platform: p.id }));
+                    if (socialFormErrors.platform) {
+                      setSocialFormErrors((prev) => ({
+                        ...prev,
+                        platform: [],
+                      }));
+                    }
+                  }}
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    socialForm.platform.toLowerCase() === p.id
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
             </div>
-
-            <div>
-              <label htmlFor="social-url" className={adminLabelClass}>
-                URL Lengkap (diawali https://) *
-              </label>
-              <input
-                id="social-url"
-                type="url"
-                required
-                value={socialForm.url}
-                onChange={(e) => {
-                  setSocialForm((prev) => ({ ...prev, url: e.target.value }));
-                  if (socialFormErrors.url) {
-                    setSocialFormErrors((prev) => ({ ...prev, url: [] }));
-                  }
-                }}
-                disabled={socialSubmitting}
-                placeholder={
-                  activePreset?.placeholder || "https://instagram.com/barengame"
+            <input
+              id="social-platform"
+              type="text"
+              required
+              value={socialForm.platform}
+              onChange={(e) => {
+                setSocialForm((prev) => ({
+                  ...prev,
+                  platform: e.target.value,
+                }));
+                if (socialFormErrors.platform) {
+                  setSocialFormErrors((prev) => ({ ...prev, platform: [] }));
                 }
-                className={adminInputClass}
-              />
-              {socialFormErrors.url && socialFormErrors.url.length > 0 && (
+              }}
+              disabled={socialSubmitting}
+              aria-label="Platform"
+              placeholder="instagram"
+              className={`${adminInputClass} mt-2`}
+            />
+            {socialFormErrors.platform &&
+              socialFormErrors.platform.length > 0 && (
                 <p className={adminErrorClass}>
-                  {socialFormErrors.url.join(", ")}
+                  {socialFormErrors.platform.join(", ")}
                 </p>
               )}
-            </div>
+          </div>
 
-            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={closeModal}
-                disabled={socialSubmitting}
-                className={adminButtonClass("secondary", "md")}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={socialSubmitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                {socialSubmitting
-                  ? "Menyimpan..."
-                  : socialEditingId
-                    ? "Perbarui Tautan"
-                    : "Tambah Tautan"}
-              </button>
-            </div>
-          </form>
+          <div>
+            <label htmlFor="social-url" className={adminLabelClass}>
+              URL Lengkap (diawali https://) *
+            </label>
+            <input
+              id="social-url"
+              type="url"
+              required
+              value={socialForm.url}
+              onChange={(e) => {
+                setSocialForm((prev) => ({ ...prev, url: e.target.value }));
+                if (socialFormErrors.url) {
+                  setSocialFormErrors((prev) => ({ ...prev, url: [] }));
+                }
+              }}
+              disabled={socialSubmitting}
+              placeholder={
+                activePreset?.placeholder || "https://instagram.com/barengame"
+              }
+              className={adminInputClass}
+            />
+            {socialFormErrors.url && socialFormErrors.url.length > 0 && (
+              <p className={adminErrorClass}>
+                {socialFormErrors.url.join(", ")}
+              </p>
+            )}
+          </div>
+
+          <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={socialSubmitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={socialSubmitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {socialSubmitting
+                ? "Menyimpan..."
+                : socialEditingId
+                  ? "Perbarui Tautan"
+                  : "Tambah Tautan"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog

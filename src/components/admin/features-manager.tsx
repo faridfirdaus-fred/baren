@@ -329,145 +329,145 @@ export function FeaturesManager() {
 
       {/* Daftar Fitur */}
       <div className="flex flex-col gap-3">
-          <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Fitur ({items.length})
-          </h2>
+        <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          Daftar Fitur ({items.length})
+        </h2>
 
-          {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Belum ada fitur tersimpan
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Salin 3 fitur bawaan game BAREN agar langsung bisa diedit, atau
-                klik Fitur Baru untuk menambahkan dari awal.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleSeedDefaults}
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Salin 3 Fitur Bawaan</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={startCreate}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Fitur Baru</span>
-                </button>
-              </div>
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
+            <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
+            <h3 className="text-base font-semibold text-zinc-900">
+              Belum ada fitur tersimpan
+            </h3>
+            <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
+              Salin 3 fitur bawaan game BAREN agar langsung bisa diedit, atau
+              klik Fitur Baru untuk menambahkan dari awal.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleSeedDefaults}
+                disabled={submitting}
+                className={adminButtonClass("primary", "md")}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Salin 3 Fitur Bawaan</span>
+              </button>
+              <button
+                type="button"
+                onClick={startCreate}
+                className={adminButtonClass("secondary", "md")}
+              >
+                <Plus className="h-4 w-4" />
+                <span>Fitur Baru</span>
+              </button>
             </div>
-          ) : (
-            <ul className="space-y-3">
-              {items.map((item, idx) => {
-                const isSelected = isModalOpen && editingId === item.id;
-                return (
-                  <li
-                    key={item.id}
-                    data-testid="feature-item"
-                    onClick={() => handleEdit(item)}
-                    className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
-                      isSelected
-                        ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                        : "border-zinc-200 hover:border-zinc-300"
-                    }`}
-                  >
-                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                      {item.iconUrl ? (
-                        <Image
-                          src={
-                            resolvePublicAssetUrl(item.iconUrl) || item.iconUrl
-                          }
-                          alt=""
-                          fill
-                          className="object-cover"
-                          unoptimized
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-zinc-400">
-                          0{idx + 1}
-                        </div>
-                      )}
-                    </div>
+          </div>
+        ) : (
+          <ul className="space-y-3">
+            {items.map((item, idx) => {
+              const isSelected = isModalOpen && editingId === item.id;
+              return (
+                <li
+                  key={item.id}
+                  data-testid="feature-item"
+                  onClick={() => handleEdit(item)}
+                  className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
+                    isSelected
+                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                      : "border-zinc-200 hover:border-zinc-300"
+                  }`}
+                >
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                    {item.iconUrl ? (
+                      <Image
+                        src={
+                          resolvePublicAssetUrl(item.iconUrl) || item.iconUrl
+                        }
+                        alt=""
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-zinc-400">
+                        0{idx + 1}
+                      </div>
+                    )}
+                  </div>
 
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[11px] font-medium text-zinc-400">
-                        Fitur #{idx + 1}
-                      </span>
-                      <h3 className="truncate text-sm font-semibold text-zinc-900">
-                        {item.title}
-                      </h3>
-                      {item.description && (
-                        <p className="mt-0.5 line-clamp-2 text-xs text-zinc-500">
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[11px] font-medium text-zinc-400">
+                      Fitur #{idx + 1}
+                    </span>
+                    <h3 className="truncate text-sm font-semibold text-zinc-900">
+                      {item.title}
+                    </h3>
+                    {item.description && (
+                      <p className="mt-0.5 line-clamp-2 text-xs text-zinc-500">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
 
-                    <div className="flex shrink-0 flex-col gap-1">
-                      <button
-                        type="button"
-                        disabled={idx === 0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void moveItem(idx, "up");
-                        }}
-                        className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                        title="Naikkan urutan"
-                      >
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={idx === items.length - 1}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void moveItem(idx, "down");
-                        }}
-                        className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                        title="Turunkan urutan"
-                      >
-                        <ArrowDown className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                  <div className="flex shrink-0 flex-col gap-1">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void moveItem(idx, "up");
+                      }}
+                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                      title="Naikkan urutan"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === items.length - 1}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void moveItem(idx, "down");
+                      }}
+                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                      title="Turunkan urutan"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
 
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleEdit(item);
-                        }}
-                        aria-label={`Edit fitur ${item.title}`}
-                        className={adminButtonClass("secondary", "sm")}
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                        <span className="sr-only sm:not-sr-only">Edit</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDeleteTarget({ id: item.id, title: item.title });
-                        }}
-                        aria-label={`Hapus fitur ${item.title}`}
-                        className={adminButtonClass("danger", "sm")}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span className="sr-only sm:not-sr-only">Hapus</span>
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleEdit(item);
+                      }}
+                      aria-label={`Edit fitur ${item.title}`}
+                      className={adminButtonClass("secondary", "sm")}
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span className="sr-only sm:not-sr-only">Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeleteTarget({ id: item.id, title: item.title });
+                      }}
+                      aria-label={`Hapus fitur ${item.title}`}
+                      className={adminButtonClass("danger", "sm")}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span className="sr-only sm:not-sr-only">Hapus</span>
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       {/* Modal Form Fitur */}
@@ -480,142 +480,140 @@ export function FeaturesManager() {
         size="lg"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-              <div className="sm:col-span-3">
-                <label htmlFor="feature-title" className={adminLabelClass}>
-                  Judul *
-                </label>
-                <input
-                  id="feature-title"
-                  type="text"
-                  value={formData.title}
-                  onChange={(e) =>
-                    setFormData((prev) => ({ ...prev, title: e.target.value }))
-                  }
-                  disabled={submitting}
-                  required
-                  className={adminInputClass}
-                  placeholder="Contoh: Duel Tim 2 vs 2"
-                />
-                {formErrors.title && (
-                  <p className={adminErrorClass}>{formErrors.title[0]}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="feature-sort-order" className={adminLabelClass}>
-                  Urutan
-                </label>
-                <input
-                  id="feature-sort-order"
-                  type="number"
-                  min={0}
-                  value={formData.sortOrder}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      sortOrder: parseInt(e.target.value, 10) || 0,
-                    }))
-                  }
-                  disabled={submitting}
-                  className={adminInputClass}
-                />
-              </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div className="sm:col-span-3">
+              <label htmlFor="feature-title" className={adminLabelClass}>
+                Judul *
+              </label>
+              <input
+                id="feature-title"
+                type="text"
+                value={formData.title}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, title: e.target.value }))
+                }
+                disabled={submitting}
+                required
+                className={adminInputClass}
+                placeholder="Contoh: Duel Tim 2 vs 2"
+              />
+              {formErrors.title && (
+                <p className={adminErrorClass}>{formErrors.title[0]}</p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="feature-description" className={adminLabelClass}>
-                Deskripsi
+              <label htmlFor="feature-sort-order" className={adminLabelClass}>
+                Urutan
               </label>
-              <textarea
-                id="feature-description"
-                value={formData.description}
+              <input
+                id="feature-sort-order"
+                type="number"
+                min={0}
+                value={formData.sortOrder}
                 onChange={(e) =>
                   setFormData((prev) => ({
                     ...prev,
-                    description: e.target.value,
+                    sortOrder: parseInt(e.target.value, 10) || 0,
                   }))
                 }
                 disabled={submitting}
-                rows={3}
-                className={adminTextareaClass}
-                placeholder="Contoh: Kompak bersama rekan satu tim dalam satu layar untuk merebut benteng lawan."
+                className={adminInputClass}
               />
-              {formErrors.description && (
-                <p className={adminErrorClass}>{formErrors.description[0]}</p>
-              )}
             </div>
+          </div>
 
-            <div>
-              <span className={adminLabelClass}>Gambar / Visual Fitur</span>
-              {formData.iconUrl.trim() ? (
-                <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                  <Image
-                    src={
-                      resolvePublicAssetUrl(formData.iconUrl) ||
-                      formData.iconUrl
-                    }
-                    alt="Pratinjau visual fitur"
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
-              ) : null}
-              <AssetUploader
-                purpose="landing-image"
-                onUploaded={handleIconUploaded}
-                disabled={submitting}
-              />
-              {formErrors.iconUrl && (
-                <p className={adminErrorClass}>{formErrors.iconUrl[0]}</p>
-              )}
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-medium text-zinc-500">
-                  Gambar game:
-                </span>
-                {PRESET_FEATURE_IMAGES.map((preset) => (
-                  <button
-                    key={preset.url}
-                    type="button"
-                    onClick={() =>
-                      setFormData((prev) => ({ ...prev, iconUrl: preset.url }))
-                    }
-                    className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
-                      formData.iconUrl === preset.url
-                        ? "border-zinc-900 bg-zinc-900 text-white"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
+          <div>
+            <label htmlFor="feature-description" className={adminLabelClass}>
+              Deskripsi
+            </label>
+            <textarea
+              id="feature-description"
+              value={formData.description}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
+              disabled={submitting}
+              rows={3}
+              className={adminTextareaClass}
+              placeholder="Contoh: Kompak bersama rekan satu tim dalam satu layar untuk merebut benteng lawan."
+            />
+            {formErrors.description && (
+              <p className={adminErrorClass}>{formErrors.description[0]}</p>
+            )}
+          </div>
+
+          <div>
+            <span className={adminLabelClass}>Gambar / Visual Fitur</span>
+            {formData.iconUrl.trim() ? (
+              <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                <Image
+                  src={
+                    resolvePublicAssetUrl(formData.iconUrl) || formData.iconUrl
+                  }
+                  alt="Pratinjau visual fitur"
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
               </div>
+            ) : null}
+            <AssetUploader
+              purpose="landing-image"
+              onUploaded={handleIconUploaded}
+              disabled={submitting}
+            />
+            {formErrors.iconUrl && (
+              <p className={adminErrorClass}>{formErrors.iconUrl[0]}</p>
+            )}
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-zinc-500">
+                Gambar game:
+              </span>
+              {PRESET_FEATURE_IMAGES.map((preset) => (
+                <button
+                  key={preset.url}
+                  type="button"
+                  onClick={() =>
+                    setFormData((prev) => ({ ...prev, iconUrl: preset.url }))
+                  }
+                  className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                    formData.iconUrl === preset.url
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
+          </div>
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={closeModal}
-                disabled={submitting}
-                className={adminButtonClass("secondary", "md")}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                {submitting
-                  ? "Menyimpan..."
-                  : editingId
-                    ? "Simpan Perubahan"
-                    : "Tambah Fitur"}
-              </button>
-            </div>
-          </form>
+          <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={submitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {submitting
+                ? "Menyimpan..."
+                : editingId
+                  ? "Simpan Perubahan"
+                  : "Tambah Fitur"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog

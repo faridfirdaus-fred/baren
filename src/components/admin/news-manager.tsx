@@ -396,132 +396,132 @@ export function NewsManager() {
 
       {/* Daftar Berita */}
       <div className="flex flex-col gap-3">
-          <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Daftar Berita ({items.length})
-          </h2>
+        <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          Daftar Berita ({items.length})
+        </h2>
 
-          {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Belum ada artikel atau dokumentasi event
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Isi contoh artikel dokumentasi event BAREN lengkap dengan foto
-                suasana booth, atau klik Artikel Baru untuk menulis dari awal.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleSeedEvents}
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Isi Contoh Artikel Event BAREN</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={startCreate}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Artikel Baru</span>
-                </button>
-              </div>
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
+            <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
+            <h3 className="text-base font-semibold text-zinc-900">
+              Belum ada artikel atau dokumentasi event
+            </h3>
+            <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
+              Isi contoh artikel dokumentasi event BAREN lengkap dengan foto
+              suasana booth, atau klik Artikel Baru untuk menulis dari awal.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleSeedEvents}
+                disabled={submitting}
+                className={adminButtonClass("primary", "md")}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Isi Contoh Artikel Event BAREN</span>
+              </button>
+              <button
+                type="button"
+                onClick={startCreate}
+                className={adminButtonClass("secondary", "md")}
+              >
+                <Plus className="h-4 w-4" />
+                <span>Artikel Baru</span>
+              </button>
             </div>
-          ) : (
-            items.map((item) => {
-              const isSelected = isModalOpen && editingId === item.id;
-              const parsedItem = parseNewsBody(item.body);
-              return (
-                <div
-                  key={item.id}
-                  data-testid="news-card"
-                  onClick={() => handleEdit(item)}
-                  className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-4 transition-all ${
-                    isSelected
-                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                      : "border-zinc-200 hover:border-zinc-300"
-                  }`}
-                >
-                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                    {item.coverUrl ? (
-                      <Image
-                        src={
-                          resolvePublicAssetUrl(item.coverUrl) || item.coverUrl
-                        }
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-zinc-400">
-                        Tanpa Sampul
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                          item.status === "published"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-zinc-100 text-zinc-500"
-                        }`}
-                      >
-                        {item.status === "published" ? "Terbit" : "Draf"}
-                      </span>
-                      {parsedItem.galleryUrls.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
-                          <Images className="h-3 w-3" />
-                          {parsedItem.galleryUrls.length} foto event
-                        </span>
-                      )}
-                      <span className="truncate text-[11px] text-zinc-400">
-                        /berita/{item.slug}
-                      </span>
+          </div>
+        ) : (
+          items.map((item) => {
+            const isSelected = isModalOpen && editingId === item.id;
+            const parsedItem = parseNewsBody(item.body);
+            return (
+              <div
+                key={item.id}
+                data-testid="news-card"
+                onClick={() => handleEdit(item)}
+                className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-4 transition-all ${
+                  isSelected
+                    ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                    : "border-zinc-200 hover:border-zinc-300"
+                }`}
+              >
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                  {item.coverUrl ? (
+                    <Image
+                      src={
+                        resolvePublicAssetUrl(item.coverUrl) || item.coverUrl
+                      }
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-zinc-400">
+                      Tanpa Sampul
                     </div>
-                    <h3 className="truncate text-sm font-semibold text-zinc-900">
-                      {item.title}
-                    </h3>
-                    {item.excerpt && (
-                      <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
-                        {item.excerpt}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleEdit(item);
-                      }}
-                      className={adminButtonClass("secondary", "sm")}
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                      <span className="sr-only sm:not-sr-only">Edit</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setDeleteTarget({ id: item.id, title: item.title });
-                      }}
-                      className={adminButtonClass("danger", "sm")}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      <span className="sr-only sm:not-sr-only">Hapus</span>
-                    </button>
-                  </div>
+                  )}
                 </div>
-              );
-            })
-          )}
+
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                        item.status === "published"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-zinc-100 text-zinc-500"
+                      }`}
+                    >
+                      {item.status === "published" ? "Terbit" : "Draf"}
+                    </span>
+                    {parsedItem.galleryUrls.length > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
+                        <Images className="h-3 w-3" />
+                        {parsedItem.galleryUrls.length} foto event
+                      </span>
+                    )}
+                    <span className="truncate text-[11px] text-zinc-400">
+                      /berita/{item.slug}
+                    </span>
+                  </div>
+                  <h3 className="truncate text-sm font-semibold text-zinc-900">
+                    {item.title}
+                  </h3>
+                  {item.excerpt && (
+                    <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
+                      {item.excerpt}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleEdit(item);
+                    }}
+                    className={adminButtonClass("secondary", "sm")}
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    <span className="sr-only sm:not-sr-only">Edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeleteTarget({ id: item.id, title: item.title });
+                    }}
+                    className={adminButtonClass("danger", "sm")}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span className="sr-only sm:not-sr-only">Hapus</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
 
       {/* Modal Form Artikel + Galeri Foto Event */}
@@ -534,246 +534,243 @@ export function NewsManager() {
         size="xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="title" className={adminLabelClass}>
+              Judul Artikel *
+            </label>
+            <input
+              id="title"
+              type="text"
+              value={editor.title}
+              onChange={(e) => {
+                const title = e.target.value;
+                setEditor((prev) => ({
+                  ...prev,
+                  title,
+                  slug:
+                    editingId === null && !slugTouched
+                      ? slugifyTitle(title)
+                      : prev.slug,
+                }));
+              }}
+              className={adminInputClass}
+              required
+              placeholder="Contoh: Keseruan Booth BAREN di Festival CKG"
+            />
+            {formErrors.title && (
+              <p className={adminErrorClass}>{formErrors.title[0]}</p>
+            )}
+          </div>
 
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="title" className={adminLabelClass}>
-                Judul Artikel *
+              <label htmlFor="slug" className={adminLabelClass}>
+                Slug *
               </label>
               <input
-                id="title"
+                id="slug"
                 type="text"
-                value={editor.title}
+                value={editor.slug}
                 onChange={(e) => {
-                  const title = e.target.value;
-                  setEditor((prev) => ({
-                    ...prev,
-                    title,
-                    slug:
-                      editingId === null && !slugTouched
-                        ? slugifyTitle(title)
-                        : prev.slug,
-                  }));
+                  setSlugTouched(true);
+                  setEditor({ ...editor, slug: e.target.value });
                 }}
                 className={adminInputClass}
                 required
-                placeholder="Contoh: Keseruan Booth BAREN di Festival CKG"
+                placeholder="keseruan-booth-baren"
               />
-              {formErrors.title && (
-                <p className={adminErrorClass}>{formErrors.title[0]}</p>
+              {formErrors.slug && (
+                <p className={adminErrorClass}>{formErrors.slug[0]}</p>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label htmlFor="slug" className={adminLabelClass}>
-                  Slug *
-                </label>
-                <input
-                  id="slug"
-                  type="text"
-                  value={editor.slug}
-                  onChange={(e) => {
-                    setSlugTouched(true);
-                    setEditor({ ...editor, slug: e.target.value });
-                  }}
-                  className={adminInputClass}
-                  required
-                  placeholder="keseruan-booth-baren"
-                />
-                {formErrors.slug && (
-                  <p className={adminErrorClass}>{formErrors.slug[0]}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="status" className={adminLabelClass}>
-                  Status
-                </label>
-                <select
-                  id="status"
-                  value={editor.status}
-                  onChange={(e) =>
-                    setEditor({
-                      ...editor,
-                      status: e.target.value as "draft" | "published",
-                    })
-                  }
-                  className={adminSelectClass}
-                >
-                  <option value="published">Terbit</option>
-                  <option value="draft">Draf</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Foto Sampul Utama */}
             <div>
-              <span className={adminLabelClass}>Foto Sampul Utama</span>
-              {editor.coverUrl.trim() ? (
-                <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                  <Image
-                    src={
-                      resolvePublicAssetUrl(editor.coverUrl) || editor.coverUrl
-                    }
-                    alt="Pratinjau sampul"
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
-              ) : null}
-              <AssetUploader
-                purpose="news-cover"
-                onUploaded={handleCoverUploaded}
-                disabled={submitting}
-              />
-              {formErrors.coverUrl && (
-                <p className={adminErrorClass}>{formErrors.coverUrl[0]}</p>
-              )}
+              <label htmlFor="status" className={adminLabelClass}>
+                Status
+              </label>
+              <select
+                id="status"
+                value={editor.status}
+                onChange={(e) =>
+                  setEditor({
+                    ...editor,
+                    status: e.target.value as "draft" | "published",
+                  })
+                }
+                className={adminSelectClass}
+              >
+                <option value="published">Terbit</option>
+                <option value="draft">Draf</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Foto Sampul Utama */}
+          <div>
+            <span className={adminLabelClass}>Foto Sampul Utama</span>
+            {editor.coverUrl.trim() ? (
+              <div className="relative mb-2.5 aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                <Image
+                  src={
+                    resolvePublicAssetUrl(editor.coverUrl) || editor.coverUrl
+                  }
+                  alt="Pratinjau sampul"
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+            ) : null}
+            <AssetUploader
+              purpose="news-cover"
+              onUploaded={handleCoverUploaded}
+              disabled={submitting}
+            />
+            {formErrors.coverUrl && (
+              <p className={adminErrorClass}>{formErrors.coverUrl[0]}</p>
+            )}
+          </div>
+
+          {/* Galeri Multi-Foto Dokumentasi Event BAREN */}
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-semibold text-zinc-800">
+                Galeri Foto Event ({editor.galleryUrls.length})
+              </span>
+              <span className="text-[11px] text-zinc-500">
+                Bisa pilih banyak foto sekaligus
+              </span>
             </div>
 
-            {/* Galeri Multi-Foto Dokumentasi Event BAREN */}
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold text-zinc-800">
-                  Galeri Foto Event ({editor.galleryUrls.length})
-                </span>
-                <span className="text-[11px] text-zinc-500">
-                  Bisa pilih banyak foto sekaligus
-                </span>
-              </div>
+            <AssetUploader
+              purpose="news-cover"
+              onUploaded={handleGalleryUploaded}
+              disabled={submitting}
+            />
 
-              <AssetUploader
-                purpose="news-cover"
-                onUploaded={handleGalleryUploaded}
-                disabled={submitting}
-              />
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-zinc-500">
+                Tambah cepat foto event:
+              </span>
+              {PRESET_EVENT_PHOTOS.map((preset) => (
+                <button
+                  key={preset.url}
+                  type="button"
+                  onClick={() => addPresetToGallery(preset.url)}
+                  className="rounded-lg border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100"
+                >
+                  + {preset.label}
+                </button>
+              ))}
+            </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-medium text-zinc-500">
-                  Tambah cepat foto event:
-                </span>
-                {PRESET_EVENT_PHOTOS.map((preset) => (
-                  <button
-                    key={preset.url}
-                    type="button"
-                    onClick={() => addPresetToGallery(preset.url)}
-                    className="rounded-lg border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100"
+            {editor.galleryUrls.length > 0 && (
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {editor.galleryUrls.map((url, idx) => (
+                  <div
+                    key={url}
+                    className="group relative aspect-video overflow-hidden rounded-lg border border-zinc-200 bg-white"
                   >
-                    + {preset.label}
-                  </button>
-                ))}
-              </div>
-
-              {editor.galleryUrls.length > 0 && (
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {editor.galleryUrls.map((url, idx) => (
-                    <div
-                      key={url}
-                      className="group relative aspect-video overflow-hidden rounded-lg border border-zinc-200 bg-white"
-                    >
-                      <Image
-                        src={resolvePublicAssetUrl(url) || url}
-                        alt={`Foto event ${idx + 1}`}
-                        fill
-                        className="object-cover"
-                        unoptimized
-                      />
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/65 px-1.5 py-1 text-white">
-                        <div className="flex gap-0.5">
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => moveGalleryPhoto(idx, -1)}
-                            className="rounded p-0.5 hover:bg-white/20 disabled:opacity-30"
-                            title="Geser kiri"
-                          >
-                            <ArrowLeft className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === editor.galleryUrls.length - 1}
-                            onClick={() => moveGalleryPhoto(idx, 1)}
-                            className="rounded p-0.5 hover:bg-white/20 disabled:opacity-30"
-                            title="Geser kanan"
-                          >
-                            <ArrowRight className="h-3 w-3" />
-                          </button>
-                        </div>
+                    <Image
+                      src={resolvePublicAssetUrl(url) || url}
+                      alt={`Foto event ${idx + 1}`}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/65 px-1.5 py-1 text-white">
+                      <div className="flex gap-0.5">
                         <button
                           type="button"
-                          onClick={() => removeGalleryPhoto(idx)}
-                          className="rounded p-0.5 hover:bg-red-500/80"
-                          title="Hapus foto dari galeri"
+                          disabled={idx === 0}
+                          onClick={() => moveGalleryPhoto(idx, -1)}
+                          className="rounded p-0.5 hover:bg-white/20 disabled:opacity-30"
+                          title="Geser kiri"
                         >
-                          <X className="h-3 w-3" />
+                          <ArrowLeft className="h-3 w-3" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === editor.galleryUrls.length - 1}
+                          onClick={() => moveGalleryPhoto(idx, 1)}
+                          className="rounded p-0.5 hover:bg-white/20 disabled:opacity-30"
+                          title="Geser kanan"
+                        >
+                          <ArrowRight className="h-3 w-3" />
                         </button>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryPhoto(idx)}
+                        className="rounded p-0.5 hover:bg-red-500/80"
+                        title="Hapus foto dari galeri"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
-            <div>
-              <label htmlFor="excerpt" className={adminLabelClass}>
-                Ringkasan Singkat (Opsional)
-              </label>
-              <textarea
-                id="excerpt"
-                value={editor.excerpt}
-                onChange={(e) =>
-                  setEditor({ ...editor, excerpt: e.target.value })
-                }
-                className="min-h-16 w-full resize-y rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
-                rows={2}
-                placeholder="Satu kalimat pengantar untuk kartu berita di beranda..."
-              />
-            </div>
+          <div>
+            <label htmlFor="excerpt" className={adminLabelClass}>
+              Ringkasan Singkat (Opsional)
+            </label>
+            <textarea
+              id="excerpt"
+              value={editor.excerpt}
+              onChange={(e) =>
+                setEditor({ ...editor, excerpt: e.target.value })
+              }
+              className="min-h-16 w-full resize-y rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+              rows={2}
+              placeholder="Satu kalimat pengantar untuk kartu berita di beranda..."
+            />
+          </div>
 
-            <div>
-              <label htmlFor="body" className={adminLabelClass}>
-                Isi / Keterangan Event{" "}
-                {editor.galleryUrls.length === 0 ? "*" : "(Opsional)"}
-              </label>
-              <textarea
-                id="body"
-                value={editor.story}
-                onChange={(e) =>
-                  setEditor({ ...editor, story: e.target.value })
-                }
-                className={adminTextareaClass}
-                rows={4}
-                required={editor.galleryUrls.length === 0}
-                placeholder="Ceritakan suasana event, lokasi, atau pengumuman BAREN..."
-              />
-              {formErrors.body && (
-                <p className={adminErrorClass}>{formErrors.body[0]}</p>
-              )}
-            </div>
+          <div>
+            <label htmlFor="body" className={adminLabelClass}>
+              Isi / Keterangan Event{" "}
+              {editor.galleryUrls.length === 0 ? "*" : "(Opsional)"}
+            </label>
+            <textarea
+              id="body"
+              value={editor.story}
+              onChange={(e) => setEditor({ ...editor, story: e.target.value })}
+              className={adminTextareaClass}
+              rows={4}
+              required={editor.galleryUrls.length === 0}
+              placeholder="Ceritakan suasana event, lokasi, atau pengumuman BAREN..."
+            />
+            {formErrors.body && (
+              <p className={adminErrorClass}>{formErrors.body[0]}</p>
+            )}
+          </div>
 
-            <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={closeModal}
-                disabled={submitting}
-                className={adminButtonClass("secondary", "md")}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                {submitting
-                  ? "Menyimpan..."
-                  : editingId
-                    ? "Simpan Perubahan"
-                    : "Terbitkan / Simpan"}
-              </button>
-            </div>
-          </form>
+          <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={submitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {submitting
+                ? "Menyimpan..."
+                : editingId
+                  ? "Simpan Perubahan"
+                  : "Terbitkan / Simpan"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog

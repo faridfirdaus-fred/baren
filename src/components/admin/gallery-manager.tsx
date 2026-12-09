@@ -335,164 +335,164 @@ export function AdminGalleryManager() {
 
       {/* Daftar Aset Galeri */}
       <section aria-labelledby="gallery-list-heading" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2
-              id="gallery-list-heading"
-              className="text-xs font-semibold uppercase tracking-wider text-zinc-500"
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2
+            id="gallery-list-heading"
+            className="text-xs font-semibold uppercase tracking-wider text-zinc-500"
+          >
+            Daftar Media ({visibleItems?.length ?? 0})
+          </h2>
+          <div className="w-44">
+            <label htmlFor="gallery-filter" className="sr-only">
+              Saring jenis
+            </label>
+            <select
+              id="gallery-filter"
+              value={kindFilter}
+              className={adminSelectClass}
+              onChange={(event) =>
+                setKindFilter(event.target.value as "semua" | GalleryKind)
+              }
             >
-              Daftar Media ({visibleItems?.length ?? 0})
-            </h2>
-            <div className="w-44">
-              <label htmlFor="gallery-filter" className="sr-only">
-                Saring jenis
-              </label>
-              <select
-                id="gallery-filter"
-                value={kindFilter}
-                className={adminSelectClass}
-                onChange={(event) =>
-                  setKindFilter(event.target.value as "semua" | GalleryKind)
-                }
-              >
-                <option value="semua">Semua Jenis</option>
-                {galleryKinds.map((kind) => (
-                  <option key={kind} value={kind}>
-                    {kindLabels[kind]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {items === null && loadError === null ? (
-            <div
-              className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-              role="status"
-              aria-label="Memuat galeri"
-            >
-              {[1, 2, 3, 4].map((i) => (
-                <Skeleton key={i} className="aspect-video w-full rounded-2xl" />
+              <option value="semua">Semua Jenis</option>
+              {galleryKinds.map((kind) => (
+                <option key={kind} value={kind}>
+                  {kindLabels[kind]}
+                </option>
               ))}
-            </div>
-          ) : null}
+            </select>
+          </div>
+        </div>
 
-          {loadError ? (
-            <div
-              role="alert"
-              className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        {items === null && loadError === null ? (
+          <div
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            role="status"
+            aria-label="Memuat galeri"
+          >
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="aspect-video w-full rounded-2xl" />
+            ))}
+          </div>
+        ) : null}
+
+        {loadError ? (
+          <div
+            role="alert"
+            className="space-y-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            <p>{loadError}</p>
+            <button
+              type="button"
+              onClick={() => void loadGallery()}
+              className={adminButtonClass("secondary", "sm")}
             >
-              <p>{loadError}</p>
+              Coba lagi
+            </button>
+          </div>
+        ) : null}
+
+        {visibleItems !== null && !loadError && visibleItems.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
+            <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
+            <h3 className="text-base font-semibold text-zinc-900">
+              Galeri masih kosong
+            </h3>
+            <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
+              Salin 4 tangkapan layar bawaan game BAREN atau klik Media Baru
+              untuk mengunggah gambar.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
               <button
                 type="button"
-                onClick={() => void loadGallery()}
-                className={adminButtonClass("secondary", "sm")}
+                onClick={() => void handleSeedDefaults()}
+                disabled={seeding}
+                className={adminButtonClass("primary", "md")}
               >
-                Coba lagi
+                <Sparkles className="h-4 w-4" />
+                <span>Salin 4 Media Bawaan</span>
+              </button>
+              <button
+                type="button"
+                onClick={startCreate}
+                className={adminButtonClass("secondary", "md")}
+              >
+                <Plus className="h-4 w-4" />
+                <span>Media Baru</span>
               </button>
             </div>
-          ) : null}
+          </div>
+        ) : null}
 
-          {visibleItems !== null && !loadError && visibleItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Galeri masih kosong
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Salin 4 tangkapan layar bawaan game BAREN atau klik Media Baru
-                untuk mengunggah gambar.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => void handleSeedDefaults()}
-                  disabled={seeding}
-                  className={adminButtonClass("primary", "md")}
+        {visibleItems !== null && !loadError && visibleItems.length > 0 ? (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map((item) => (
+              <li key={item.id}>
+                <article
+                  className={`overflow-hidden rounded-2xl border bg-white transition-all ${
+                    isModalOpen && editingId === item.id
+                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                      : "border-zinc-200 hover:border-zinc-300"
+                  }`}
                 >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Salin 4 Media Bawaan</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={startCreate}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Media Baru</span>
-                </button>
-              </div>
-            </div>
-          ) : null}
-
-          {visibleItems !== null && !loadError && visibleItems.length > 0 ? (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleItems.map((item) => (
-                <li key={item.id}>
-                  <article
-                    className={`overflow-hidden rounded-2xl border bg-white transition-all ${
-                      isModalOpen && editingId === item.id
-                        ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                        : "border-zinc-200 hover:border-zinc-300"
-                    }`}
-                  >
-                    <div className="relative aspect-video w-full bg-zinc-100">
-                      {item.kind === "video" ? (
-                        <video
-                          src={
-                            resolvePublicAssetUrl(item.fileUrl) || item.fileUrl
-                          }
-                          preload="metadata"
-                          muted
-                          playsInline
-                          controls
-                          className="h-full w-full object-cover"
-                          aria-label={item.title || "Video galeri"}
-                        />
-                      ) : (
-                        <Image
-                          src={
-                            resolvePublicAssetUrl(item.fileUrl) || item.fileUrl
-                          }
-                          alt={item.title || `Gambar galeri ${item.id}`}
-                          fill
-                          className="object-cover"
-                          unoptimized
-                        />
-                      )}
+                  <div className="relative aspect-video w-full bg-zinc-100">
+                    {item.kind === "video" ? (
+                      <video
+                        src={
+                          resolvePublicAssetUrl(item.fileUrl) || item.fileUrl
+                        }
+                        preload="metadata"
+                        muted
+                        playsInline
+                        controls
+                        className="h-full w-full object-cover"
+                        aria-label={item.title || "Video galeri"}
+                      />
+                    ) : (
+                      <Image
+                        src={
+                          resolvePublicAssetUrl(item.fileUrl) || item.fileUrl
+                        }
+                        alt={item.title || `Gambar galeri ${item.id}`}
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-3.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-zinc-900">
+                        {item.title || "Tanpa judul"}
+                      </p>
+                      <p className="text-xs text-zinc-500">
+                        {kindLabels[item.kind]} · Urutan {item.sortOrder}
+                      </p>
                     </div>
-                    <div className="flex items-center justify-between gap-2 p-3.5">
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-zinc-900">
-                          {item.title || "Tanpa judul"}
-                        </p>
-                        <p className="text-xs text-zinc-500">
-                          {kindLabels[item.kind]} · Urutan {item.sortOrder}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => edit(item)}
-                          className={adminButtonClass("secondary", "icon-sm")}
-                          title="Edit"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(item)}
-                          className={adminButtonClass("danger", "icon-sm")}
-                          title="Hapus"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => edit(item)}
+                        className={adminButtonClass("secondary", "icon-sm")}
+                        title="Edit"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(item)}
+                        className={adminButtonClass("danger", "icon-sm")}
+                        title="Hapus"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
 
       {/* Modal Form Unggah Media */}
@@ -510,138 +510,136 @@ export function AdminGalleryManager() {
           }}
           className="space-y-4"
         >
-
-            <div>
-              <span className={adminLabelClass}>Berkas Gambar / Video</span>
-              <AssetUploader
-                purpose="gallery"
-                onUploaded={(asset) => {
-                  setUploaded(asset);
-                  setPresetUrl("");
-                }}
-              />
-              {(uploaded?.publicUrl || presetUrl) && (
-                <p className={adminHelpClass}>
-                  Berkas siap disimpan:{" "}
-                  <span className="font-medium text-zinc-700">
-                    {uploaded?.publicUrl ? "Hasil unggah baru" : presetUrl}
-                  </span>
-                </p>
-              )}
-              {editingId !== null && (
-                <p className={adminHelpClass}>
-                  Biarkan kosong jika tidak ingin mengganti berkas yang sudah
-                  ada.
-                </p>
-              )}
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-medium text-zinc-500">
-                  Gambar game:
+          <div>
+            <span className={adminLabelClass}>Berkas Gambar / Video</span>
+            <AssetUploader
+              purpose="gallery"
+              onUploaded={(asset) => {
+                setUploaded(asset);
+                setPresetUrl("");
+              }}
+            />
+            {(uploaded?.publicUrl || presetUrl) && (
+              <p className={adminHelpClass}>
+                Berkas siap disimpan:{" "}
+                <span className="font-medium text-zinc-700">
+                  {uploaded?.publicUrl ? "Hasil unggah baru" : presetUrl}
                 </span>
-                {DEFAULT_GALLERY_SEEDS.map((preset) => (
-                  <button
-                    key={preset.fileUrl}
-                    type="button"
-                    onClick={() => {
-                      setPresetUrl(preset.fileUrl);
-                      setUploaded(null);
-                    }}
-                    className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
-                      presetUrl === preset.fileUrl
-                        ? "border-zinc-900 bg-zinc-900 text-white"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
-                    }`}
-                  >
-                    {preset.title.split(" ")[0]} {preset.title.split(" ")[1]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              <div className="col-span-2">
-                <label htmlFor="gallery-kind" className={adminLabelClass}>
-                  Jenis Media
-                </label>
-                <select
-                  id="gallery-kind"
-                  className={adminSelectClass}
-                  {...register("kind")}
-                >
-                  {galleryKinds.map((kind) => (
-                    <option key={kind} value={kind}>
-                      {kindLabels[kind]}
-                    </option>
-                  ))}
-                </select>
-                {errors.kind && (
-                  <p role="alert" className={adminErrorClass}>
-                    {errors.kind.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label htmlFor="gallery-sort-order" className={adminLabelClass}>
-                  Urutan
-                </label>
-                <input
-                  id="gallery-sort-order"
-                  type="number"
-                  min={0}
-                  step={1}
-                  required
-                  className={adminInputClass}
-                  {...register("sortOrder", { valueAsNumber: true })}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="gallery-title" className={adminLabelClass}>
-                Judul / Keterangan (Opsional)
-              </label>
-              <input
-                id="gallery-title"
-                type="text"
-                placeholder="Contoh: Perebutan Benteng di Lapang Kampung"
-                className={adminInputClass}
-                {...register("title")}
-              />
-              {errors.title && (
-                <p role="alert" className={adminErrorClass}>
-                  {errors.title.message}
-                </p>
-              )}
-            </div>
-
-            {errors.root && (
-              <p role="alert" className={adminErrorClass}>
-                {errors.root.message}
               </p>
             )}
-
-            <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
-              <button
-                type="button"
-                onClick={closeModal}
-                disabled={isSubmitting}
-                className={adminButtonClass("secondary", "md")}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={adminButtonClass("primary", "md")}
-              >
-                {isSubmitting
-                  ? "Menyimpan..."
-                  : editingId === null
-                    ? "Tambah Media"
-                    : "Simpan Perubahan"}
-              </button>
+            {editingId !== null && (
+              <p className={adminHelpClass}>
+                Biarkan kosong jika tidak ingin mengganti berkas yang sudah ada.
+              </p>
+            )}
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-zinc-500">
+                Gambar game:
+              </span>
+              {DEFAULT_GALLERY_SEEDS.map((preset) => (
+                <button
+                  key={preset.fileUrl}
+                  type="button"
+                  onClick={() => {
+                    setPresetUrl(preset.fileUrl);
+                    setUploaded(null);
+                  }}
+                  className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                    presetUrl === preset.fileUrl
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  {preset.title.split(" ")[0]} {preset.title.split(" ")[1]}
+                </button>
+              ))}
             </div>
-          </form>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="col-span-2">
+              <label htmlFor="gallery-kind" className={adminLabelClass}>
+                Jenis Media
+              </label>
+              <select
+                id="gallery-kind"
+                className={adminSelectClass}
+                {...register("kind")}
+              >
+                {galleryKinds.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {kindLabels[kind]}
+                  </option>
+                ))}
+              </select>
+              {errors.kind && (
+                <p role="alert" className={adminErrorClass}>
+                  {errors.kind.message}
+                </p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="gallery-sort-order" className={adminLabelClass}>
+                Urutan
+              </label>
+              <input
+                id="gallery-sort-order"
+                type="number"
+                min={0}
+                step={1}
+                required
+                className={adminInputClass}
+                {...register("sortOrder", { valueAsNumber: true })}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="gallery-title" className={adminLabelClass}>
+              Judul / Keterangan (Opsional)
+            </label>
+            <input
+              id="gallery-title"
+              type="text"
+              placeholder="Contoh: Perebutan Benteng di Lapang Kampung"
+              className={adminInputClass}
+              {...register("title")}
+            />
+            {errors.title && (
+              <p role="alert" className={adminErrorClass}>
+                {errors.title.message}
+              </p>
+            )}
+          </div>
+
+          {errors.root && (
+            <p role="alert" className={adminErrorClass}>
+              {errors.root.message}
+            </p>
+          )}
+
+          <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={isSubmitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {isSubmitting
+                ? "Menyimpan..."
+                : editingId === null
+                  ? "Tambah Media"
+                  : "Simpan Perubahan"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog

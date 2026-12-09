@@ -312,122 +312,121 @@ export function FaqManager() {
       )}
 
       <section aria-labelledby="faq-list-heading" className="space-y-3">
-          <h2
-            id="faq-list-heading"
-            className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500"
-          >
-            Daftar FAQ ({items.length})
-          </h2>
-          {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Belum ada FAQ tersimpan
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Salin 4 pertanyaan bawaan seputar BAREN agar langsung bisa
-                diedit.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleSeedDefaults}
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Salin 4 FAQ Bawaan</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={startCreate}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Tambah FAQ</span>
-                </button>
-              </div>
+        <h2
+          id="faq-list-heading"
+          className="px-1 text-xs font-semibold uppercase tracking-wider text-zinc-500"
+        >
+          Daftar FAQ ({items.length})
+        </h2>
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
+            <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
+            <h3 className="text-base font-semibold text-zinc-900">
+              Belum ada FAQ tersimpan
+            </h3>
+            <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
+              Salin 4 pertanyaan bawaan seputar BAREN agar langsung bisa diedit.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleSeedDefaults}
+                disabled={submitting}
+                className={adminButtonClass("primary", "md")}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Salin 4 FAQ Bawaan</span>
+              </button>
+              <button
+                type="button"
+                onClick={startCreate}
+                className={adminButtonClass("secondary", "md")}
+              >
+                <Plus className="h-4 w-4" />
+                <span>Tambah FAQ</span>
+              </button>
             </div>
-          ) : (
-            <ul className="space-y-3">
-              {items.map((item, idx) => {
-                const isSelected = isModalOpen && editingId === item.id;
-                return (
-                  <li
-                    key={item.id}
-                    onClick={() => handleEdit(item)}
-                    className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border bg-white p-4 transition-all ${
-                      isSelected
-                        ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                        : "border-zinc-200 hover:border-zinc-300"
-                    }`}
-                  >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-xs font-bold text-zinc-700">
-                      {idx + 1}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-zinc-900">
-                        {item.question}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
-                        {item.answer}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 flex-col gap-1">
-                      <button
-                        type="button"
-                        disabled={idx === 0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void moveFaq(idx, "up");
-                        }}
-                        className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                        title="Naikkan urutan"
-                      >
-                        <ArrowUp className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={idx === items.length - 1}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void moveFaq(idx, "down");
-                        }}
-                        className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                        title="Turunkan urutan"
-                      >
-                        <ArrowDown className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleEdit(item);
-                        }}
-                        className={adminButtonClass("secondary", "icon-sm")}
-                        title="Edit"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDeleteTarget(item);
-                        }}
-                        className={adminButtonClass("danger", "icon-sm")}
-                        title="Hapus"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          </div>
+        ) : (
+          <ul className="space-y-3">
+            {items.map((item, idx) => {
+              const isSelected = isModalOpen && editingId === item.id;
+              return (
+                <li
+                  key={item.id}
+                  onClick={() => handleEdit(item)}
+                  className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border bg-white p-4 transition-all ${
+                    isSelected
+                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                      : "border-zinc-200 hover:border-zinc-300"
+                  }`}
+                >
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-xs font-bold text-zinc-700">
+                    {idx + 1}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-zinc-900">
+                      {item.question}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
+                      {item.answer}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-col gap-1">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void moveFaq(idx, "up");
+                      }}
+                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                      title="Naikkan urutan"
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === items.length - 1}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void moveFaq(idx, "down");
+                      }}
+                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                      title="Turunkan urutan"
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleEdit(item);
+                      }}
+                      className={adminButtonClass("secondary", "icon-sm")}
+                      title="Edit"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeleteTarget(item);
+                      }}
+                      className={adminButtonClass("danger", "icon-sm")}
+                      title="Hapus"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       <AdminFormModal
@@ -439,52 +438,49 @@ export function FaqManager() {
         size="md"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="question" className={adminLabelClass}>
+              Pertanyaan *
+            </label>
+            <input
+              id="question"
+              type="text"
+              required
+              value={formData.question}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, question: e.target.value }))
+              }
+              disabled={submitting}
+              placeholder="Contoh: Berapa pemain yang bisa bermain sekaligus?"
+              className={adminInputClass}
+            />
+            {formErrors.question && (
+              <p className={adminErrorClass}>
+                {formErrors.question.join(", ")}
+              </p>
+            )}
+          </div>
 
-            <div>
-              <label htmlFor="question" className={adminLabelClass}>
-                Pertanyaan *
-              </label>
-              <input
-                id="question"
-                type="text"
-                required
-                value={formData.question}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, question: e.target.value }))
-                }
-                disabled={submitting}
-                placeholder="Contoh: Berapa pemain yang bisa bermain sekaligus?"
-                className={adminInputClass}
-              />
-              {formErrors.question && (
-                <p className={adminErrorClass}>
-                  {formErrors.question.join(", ")}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="answer" className={adminLabelClass}>
-                Jawaban *
-              </label>
-              <textarea
-                id="answer"
-                required
-                value={formData.answer}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, answer: e.target.value }))
-                }
-                disabled={submitting}
-                rows={4}
-                placeholder="Tulis jawaban yang ringkas dan mudah dipahami..."
-                className={adminTextareaClass}
-              />
-              {formErrors.answer && (
-                <p className={adminErrorClass}>
-                  {formErrors.answer.join(", ")}
-                </p>
-              )}
-            </div>
+          <div>
+            <label htmlFor="answer" className={adminLabelClass}>
+              Jawaban *
+            </label>
+            <textarea
+              id="answer"
+              required
+              value={formData.answer}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, answer: e.target.value }))
+              }
+              disabled={submitting}
+              rows={4}
+              placeholder="Tulis jawaban yang ringkas dan mudah dipahami..."
+              className={adminTextareaClass}
+            />
+            {formErrors.answer && (
+              <p className={adminErrorClass}>{formErrors.answer.join(", ")}</p>
+            )}
+          </div>
 
           <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-100 pt-4">
             <button
