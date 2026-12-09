@@ -69,14 +69,14 @@ const PRESET_ART = [
 const DEFAULT_SEEDS = [
   {
     title: "Raka — Pelari Biru",
-    eyebrow: "TIM BIRU",
+    eyebrow: "PELARI GESIT",
     tone: "dark" as const,
     imageUrl: "/art/char-biru.jpg",
     body: "Pelari gesit berikat kepala batik yang andal memancing lawan dan merebut benteng.",
   },
   {
     title: "Bima — Penjaga Merah",
-    eyebrow: "TIM MERAH",
+    eyebrow: "PENJAGA BENTENG",
     tone: "ember" as const,
     imageUrl: "/art/char-merah.jpg",
     body: "Penjaga benteng tangguh yang sigap menangkap penyusup sebelum menyentuh markas.",
@@ -103,7 +103,7 @@ export function CharactersManager() {
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState<CharacterFormData>({
     title: "",
-    eyebrow: "TIM BIRU",
+    eyebrow: "",
     body: "",
     imageUrl: "/art/char-biru.jpg",
     tone: "dark",
@@ -149,7 +149,7 @@ export function CharactersManager() {
   const startCreateNew = () => {
     setFormData({
       title: "",
-      eyebrow: "TIM BIRU",
+      eyebrow: "",
       body: "",
       imageUrl: "/art/char-biru.jpg",
       tone: "dark",
@@ -203,7 +203,7 @@ export function CharactersManager() {
       const isEditing = editingId !== null;
       const payload = {
         slot: "karakter",
-        eyebrow: formData.eyebrow.trim() || undefined,
+        eyebrow: formData.eyebrow.trim(),
         title: formData.title.trim(),
         body: formData.body.trim() || undefined,
         imageUrl: formData.imageUrl.trim() || undefined,
@@ -408,170 +408,172 @@ export function CharactersManager() {
 
       {/* Daftar Jagoan */}
       <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-              Urutan Jagoan ({items.length})
-            </h2>
-            <span className="hidden text-xs text-zinc-400 sm:inline">
-              Geser atau gunakan panah untuk mengatur urutan
-            </span>
-          </div>
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Urutan Jagoan ({items.length})
+          </h2>
+          <span className="hidden text-xs text-zinc-400 sm:inline">
+            Geser atau gunakan panah untuk mengatur urutan
+          </span>
+        </div>
 
-          {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-              <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
-              <h3 className="text-base font-semibold text-zinc-900">
-                Belum ada jagoan kustom
-              </h3>
-              <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
-                Beranda saat ini memakai 4 jagoan bawaan. Anda dapat menyalin
-                data bawaan tersebut untuk diedit langsung.
-              </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleSeedDefaults}
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Salin 4 Jagoan Bawaan</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={startCreateNew}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Buat Baru</span>
-                </button>
-              </div>
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
+            <Sparkles className="mb-3 h-7 w-7 text-zinc-400" />
+            <h3 className="text-base font-semibold text-zinc-900">
+              Belum ada jagoan kustom
+            </h3>
+            <p className="mt-1 mb-5 max-w-md text-sm text-zinc-500">
+              Beranda saat ini memakai 4 jagoan bawaan. Anda dapat menyalin data
+              bawaan tersebut untuk diedit langsung.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleSeedDefaults}
+                disabled={submitting}
+                className={adminButtonClass("primary", "md")}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Salin 4 Jagoan Bawaan</span>
+              </button>
+              <button
+                type="button"
+                onClick={startCreateNew}
+                className={adminButtonClass("secondary", "md")}
+              >
+                <Plus className="h-4 w-4" />
+                <span>Buat Baru</span>
+              </button>
             </div>
-          ) : (
-            items.map((item, idx) => {
-              const isSelected = isModalOpen && editingId === item.id;
-              const isOver = dragOverIdx === idx;
-              return (
-                <div
-                  key={item.id}
-                  draggable
-                  onDragStart={() => setDraggedIdx(idx)}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    if (draggedIdx !== null && draggedIdx !== idx)
-                      setDragOverIdx(idx);
-                  }}
-                  onDrop={(e) => void handleDrop(e, idx)}
-                  onClick={() => selectCardForEdit(item)}
-                  className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
-                    isSelected
-                      ? "border-zinc-900 ring-2 ring-zinc-900/10"
-                      : "border-zinc-200 hover:border-zinc-300"
-                  } ${isOver ? "border-dashed border-zinc-900" : ""}`}
-                >
-                  <div className="shrink-0 cursor-grab p-1 text-zinc-400 hover:text-zinc-700">
-                    <GripVertical className="h-4 w-4" />
-                  </div>
-
-                  <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
-                    {item.imageUrl ? (
-                      <Image
-                        src={
-                          resolvePublicAssetUrl(item.imageUrl) || item.imageUrl
-                        }
-                        alt={item.title}
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-zinc-400">
-                        Kosong
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
-                        {item.eyebrow || "JAGOAN"}
-                      </span>
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                          item.isPublished === 1
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-zinc-100 text-zinc-500"
-                        }`}
-                      >
-                        {item.isPublished === 1 ? "Terbit" : "Draf"}
-                      </span>
-                    </div>
-                    <h3 className="truncate text-sm font-semibold text-zinc-900">
-                      {item.title}
-                    </h3>
-                    {item.body && (
-                      <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
-                        {item.body}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex shrink-0 flex-col gap-1">
-                    <button
-                      type="button"
-                      disabled={idx === 0}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void moveItem(idx, "up");
-                      }}
-                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                      title="Naikkan urutan"
-                    >
-                      <ArrowUp className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={idx === items.length - 1}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void moveItem(idx, "down");
-                      }}
-                      className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
-                      title="Turunkan urutan"
-                    >
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        selectCardForEdit(item);
-                      }}
-                      className={adminButtonClass("secondary", "icon-sm")}
-                      title="Edit jagoan"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setDeleteTarget({ id: item.id, title: item.title });
-                      }}
-                      className={adminButtonClass("danger", "icon-sm")}
-                      title="Hapus jagoan"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+          </div>
+        ) : (
+          items.map((item, idx) => {
+            const isSelected = isModalOpen && editingId === item.id;
+            const isOver = dragOverIdx === idx;
+            return (
+              <div
+                key={item.id}
+                draggable
+                onDragStart={() => setDraggedIdx(idx)}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (draggedIdx !== null && draggedIdx !== idx)
+                    setDragOverIdx(idx);
+                }}
+                onDrop={(e) => void handleDrop(e, idx)}
+                onClick={() => selectCardForEdit(item)}
+                className={`flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3.5 transition-all ${
+                  isSelected
+                    ? "border-zinc-900 ring-2 ring-zinc-900/10"
+                    : "border-zinc-200 hover:border-zinc-300"
+                } ${isOver ? "border-dashed border-zinc-900" : ""}`}
+              >
+                <div className="shrink-0 cursor-grab p-1 text-zinc-400 hover:text-zinc-700">
+                  <GripVertical className="h-4 w-4" />
                 </div>
-              );
-            })
-          )}
+
+                <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+                  {item.imageUrl ? (
+                    <Image
+                      src={
+                        resolvePublicAssetUrl(item.imageUrl) || item.imageUrl
+                      }
+                      alt={item.title}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-zinc-400">
+                      Kosong
+                    </div>
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                    {item.eyebrow?.trim() && (
+                      <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
+                        {item.eyebrow}
+                      </span>
+                    )}
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                        item.isPublished === 1
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-zinc-100 text-zinc-500"
+                      }`}
+                    >
+                      {item.isPublished === 1 ? "Terbit" : "Draf"}
+                    </span>
+                  </div>
+                  <h3 className="truncate text-sm font-semibold text-zinc-900">
+                    {item.title}
+                  </h3>
+                  {item.body && (
+                    <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">
+                      {item.body}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex shrink-0 flex-col gap-1">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void moveItem(idx, "up");
+                    }}
+                    className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                    title="Naikkan urutan"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === items.length - 1}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void moveItem(idx, "down");
+                    }}
+                    className="rounded-lg border border-zinc-200 p-1 text-zinc-600 hover:bg-zinc-50 disabled:opacity-25"
+                    title="Turunkan urutan"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      selectCardForEdit(item);
+                    }}
+                    className={adminButtonClass("secondary", "icon-sm")}
+                    title="Edit jagoan"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDeleteTarget({ id: item.id, title: item.title });
+                    }}
+                    className={adminButtonClass("danger", "icon-sm")}
+                    title="Hapus jagoan"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
 
       {/* Modal Form Jagoan */}
@@ -584,179 +586,177 @@ export function CharactersManager() {
         size="lg"
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <div>
-                <label htmlFor="char-title" className={adminLabelClass}>
-                  Nama Jagoan *
-                </label>
-                <input
-                  id="char-title"
-                  type="text"
-                  value={formData.title}
-                  onChange={(e) =>
-                    setFormData({ ...formData, title: e.target.value })
+          <div>
+            <label htmlFor="char-title" className={adminLabelClass}>
+              Nama Jagoan *
+            </label>
+            <input
+              id="char-title"
+              type="text"
+              value={formData.title}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
+              required
+              placeholder="Contoh: Raka — Pelari Biru"
+              className={adminInputClass}
+            />
+            {formErrors.title && (
+              <p className={adminErrorClass}>{formErrors.title[0]}</p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="char-eyebrow" className={adminLabelClass}>
+                Gaya Bermain / Julukan
+              </label>
+              <input
+                id="char-eyebrow"
+                type="text"
+                value={formData.eyebrow}
+                onChange={(e) =>
+                  setFormData({ ...formData, eyebrow: e.target.value })
+                }
+                placeholder="Contoh: Pelari Cepat (opsional)"
+                className={adminInputClass}
+              />
+            </div>
+
+            <div>
+              <span className={adminLabelClass}>Aksen Kartu</span>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { key: "dark", label: "Biru" },
+                    { key: "ember", label: "Merah" },
+                    { key: "light", label: "Hijau" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, tone: opt.key })}
+                    className={`min-h-11 rounded-xl border text-xs font-semibold transition-colors ${
+                      formData.tone === opt.key
+                        ? "border-zinc-900 bg-zinc-900 text-white"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="char-desc" className={adminLabelClass}>
+              Deskripsi Singkat
+            </label>
+            <textarea
+              id="char-desc"
+              value={formData.body}
+              onChange={(e) =>
+                setFormData({ ...formData, body: e.target.value })
+              }
+              rows={3}
+              placeholder="Contoh: Pelari gesit yang andal memancing penjaga lawan..."
+              className={adminTextareaClass}
+            />
+          </div>
+
+          <div>
+            <span className={adminLabelClass}>Gambar Jagoan</span>
+            {formData.imageUrl && (
+              <div className="relative mb-2.5 h-36 w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50">
+                <Image
+                  src={
+                    resolvePublicAssetUrl(formData.imageUrl) ||
+                    formData.imageUrl
                   }
-                  required
-                  placeholder="Contoh: Raka — Pelari Biru"
-                  className={adminInputClass}
-                />
-                {formErrors.title && (
-                  <p className={adminErrorClass}>{formErrors.title[0]}</p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="char-eyebrow" className={adminLabelClass}>
-                    Peran / Tim
-                  </label>
-                  <input
-                    id="char-eyebrow"
-                    type="text"
-                    value={formData.eyebrow}
-                    onChange={(e) =>
-                      setFormData({ ...formData, eyebrow: e.target.value })
-                    }
-                    placeholder="Contoh: TIM BIRU"
-                    className={adminInputClass}
-                  />
-                </div>
-
-                <div>
-                  <span className={adminLabelClass}>Aksen Kartu</span>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {(
-                      [
-                        { key: "dark", label: "Biru" },
-                        { key: "ember", label: "Merah" },
-                        { key: "light", label: "Hijau" },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        onClick={() =>
-                          setFormData({ ...formData, tone: opt.key })
-                        }
-                        className={`min-h-11 rounded-xl border text-xs font-semibold transition-colors ${
-                          formData.tone === opt.key
-                            ? "border-zinc-900 bg-zinc-900 text-white"
-                            : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="char-desc" className={adminLabelClass}>
-                  Deskripsi Singkat
-                </label>
-                <textarea
-                  id="char-desc"
-                  value={formData.body}
-                  onChange={(e) =>
-                    setFormData({ ...formData, body: e.target.value })
-                  }
-                  rows={3}
-                  placeholder="Contoh: Pelari gesit yang andal memancing penjaga lawan..."
-                  className={adminTextareaClass}
+                  alt="Pratinjau jagoan"
+                  fill
+                  className="object-contain"
+                  unoptimized
                 />
               </div>
-
-              <div>
-                <span className={adminLabelClass}>Gambar Jagoan</span>
-                {formData.imageUrl && (
-                  <div className="relative mb-2.5 h-36 w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50">
-                    <Image
-                      src={
-                        resolvePublicAssetUrl(formData.imageUrl) ||
-                        formData.imageUrl
-                      }
-                      alt="Pratinjau jagoan"
-                      fill
-                      className="object-contain"
-                      unoptimized
-                    />
-                  </div>
-                )}
-                <AssetUploader
-                  purpose="landing-image"
-                  onUploaded={handleImageUploaded}
-                />
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 text-[11px] font-medium text-zinc-500">
-                    Gambar game:
-                  </span>
-                  {PRESET_ART.map((preset) => (
-                    <button
-                      key={preset.url}
-                      type="button"
-                      onClick={() =>
-                        setFormData({ ...formData, imageUrl: preset.url })
-                      }
-                      className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
-                        formData.imageUrl === preset.url
-                          ? "border-zinc-900 bg-zinc-900 text-white"
-                          : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
-                      }`}
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/70 px-3.5 py-2.5">
-                <span className="text-xs font-semibold text-zinc-700">
-                  Tampilkan di beranda
-                </span>
+            )}
+            <AssetUploader
+              purpose="landing-image"
+              onUploaded={handleImageUploaded}
+            />
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-medium text-zinc-500">
+                Gambar game:
+              </span>
+              {PRESET_ART.map((preset) => (
                 <button
+                  key={preset.url}
                   type="button"
-                  role="switch"
-                  aria-checked={formData.isPublished}
                   onClick={() =>
-                    setFormData({
-                      ...formData,
-                      isPublished: !formData.isPublished,
-                    })
+                    setFormData({ ...formData, imageUrl: preset.url })
                   }
-                  className={`relative h-6 w-11 cursor-pointer rounded-full p-0.5 transition-colors ${
-                    formData.isPublished ? "bg-zinc-900" : "bg-zinc-300"
+                  className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                    formData.imageUrl === preset.url
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
                   }`}
                 >
-                  <span
-                    className={`block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
-                      formData.isPublished ? "translate-x-5" : "translate-x-0"
-                    }`}
-                  />
+                  {preset.label}
                 </button>
-              </div>
+              ))}
+            </div>
+          </div>
 
-              <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  disabled={submitting}
-                  className={adminButtonClass("secondary", "md")}
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className={adminButtonClass("primary", "md")}
-                >
-                  {submitting
-                    ? "Menyimpan..."
-                    : editingId
-                      ? "Simpan Perubahan"
-                      : "Tambah Jagoan"}
-                </button>
-              </div>
-            </form>
+          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/70 px-3.5 py-2.5">
+            <span className="text-xs font-semibold text-zinc-700">
+              Tampilkan di beranda
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={formData.isPublished}
+              onClick={() =>
+                setFormData({
+                  ...formData,
+                  isPublished: !formData.isPublished,
+                })
+              }
+              className={`relative h-6 w-11 cursor-pointer rounded-full p-0.5 transition-colors ${
+                formData.isPublished ? "bg-zinc-900" : "bg-zinc-300"
+              }`}
+            >
+              <span
+                className={`block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                  formData.isPublished ? "translate-x-5" : "translate-x-0"
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex justify-end gap-2 border-t border-zinc-100 pt-4">
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={submitting}
+              className={adminButtonClass("secondary", "md")}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={adminButtonClass("primary", "md")}
+            >
+              {submitting
+                ? "Menyimpan..."
+                : editingId
+                  ? "Simpan Perubahan"
+                  : "Tambah Jagoan"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
 
       <DeleteConfirmDialog

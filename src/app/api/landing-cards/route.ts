@@ -44,7 +44,7 @@ function creator(db: Db): LandingCardCreator {
         .insert(landingCards)
         .values({
           slot: input.slot ?? "general",
-          eyebrow: input.eyebrow ?? null,
+          eyebrow: input.eyebrow || null,
           title: input.title,
           subtitle: input.subtitle ?? null,
           body: input.body ?? null,

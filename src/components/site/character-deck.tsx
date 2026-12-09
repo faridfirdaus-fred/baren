@@ -9,7 +9,7 @@ import { resolvePublicAssetUrl } from "@/lib/assets-url";
 export interface CharacterItem {
   id: string | number;
   name: string;
-  tag: string;
+  tag?: string;
   imageUrl: string;
   description?: string;
 }
@@ -25,7 +25,7 @@ const DEFAULT_CHARACTERS: CharacterItem[] = [
   {
     id: "c1",
     name: "Raka — Pelari Biru",
-    tag: "TIM BIRU",
+    tag: "PELARI GESIT",
     imageUrl: "/art/char-biru.jpg",
     description:
       "Pelari gesit berikat kepala batik yang andal memancing lawan dan merebut benteng.",
@@ -33,7 +33,7 @@ const DEFAULT_CHARACTERS: CharacterItem[] = [
   {
     id: "c2",
     name: "Bima — Penjaga Merah",
-    tag: "TIM MERAH",
+    tag: "PENJAGA BENTENG",
     imageUrl: "/art/char-merah.jpg",
     description:
       "Penjaga benteng tangguh yang sigap menangkap penyusup sebelum menyentuh markas.",
@@ -66,7 +66,7 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
       ? customCards.map((c, idx) => ({
           id: c.id,
           name: c.title,
-          tag: c.eyebrow || `JAGOAN 0${idx + 1}`,
+          tag: c.eyebrow?.trim() || undefined,
           imageUrl:
             (c.imageUrl && resolvePublicAssetUrl(c.imageUrl)) ||
             c.imageUrl ||
@@ -188,10 +188,14 @@ export function CharacterDeck({ customCards }: CharacterDeckProps) {
                     />
                   </div>
                   <div className="p-5 text-center">
-                    <span className="inline-block rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700">
-                      {item.tag}
-                    </span>
-                    <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-950">
+                    {item.tag && (
+                      <span className="inline-block rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700">
+                        {item.tag}
+                      </span>
+                    )}
+                    <h3
+                      className={`${item.tag ? "mt-2" : ""} text-lg font-bold tracking-tight text-zinc-950`}
+                    >
                       {item.name}
                     </h3>
                     {item.description && (

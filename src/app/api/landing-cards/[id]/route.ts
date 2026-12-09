@@ -58,7 +58,7 @@ function byId(db: Db): LandingCardById {
         updatedAt: Date;
       } = { updatedAt: new Date() };
       if (patch.slot !== undefined) set.slot = patch.slot;
-      if (patch.eyebrow !== undefined) set.eyebrow = patch.eyebrow ?? null;
+      if (patch.eyebrow !== undefined) set.eyebrow = patch.eyebrow || null;
       if (patch.title !== undefined) set.title = patch.title;
       if (patch.subtitle !== undefined) set.subtitle = patch.subtitle ?? null;
       if (patch.body !== undefined) set.body = patch.body ?? null;
