@@ -12,9 +12,9 @@ describe("DownloadSection Steam-only (E14-4)", () => {
     assert.doesNotMatch(content, /DISTRIBUSI/);
   });
 
-  it("hanya menampilkan kartu Steam dengan status Segera Hadir", () => {
+  it("hanya menampilkan kartu Steam tanpa badge Segera Hadir", () => {
     assert.match(content, /Steam/);
-    assert.match(content, /Segera Hadir/);
+    assert.doesNotMatch(content, /Segera Hadir/);
   });
 
   it("tidak mengandung Play Store atau App Store", () => {

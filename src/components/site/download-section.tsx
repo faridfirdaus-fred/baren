@@ -29,10 +29,6 @@ export function DownloadSection({
             </div>
 
             <div className="relative z-20 flex max-w-xl flex-col items-start gap-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#f59e0b] bg-[#f59e0b]/20 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-[#f59e0b]">
-                <span>{"//"} Segera Hadir</span> di Steam
-              </div>
-
               <h2 className="text-3xl leading-tight font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Jadilah pemain pertama
               </h2>
